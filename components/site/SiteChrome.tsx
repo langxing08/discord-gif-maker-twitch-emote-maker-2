@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -17,7 +20,8 @@ function isCurrent(href: string, path: string): boolean {
  * reach it), and the one main action at the right end — the tool. The kit
  * folds the links into a drawer when the row is narrow.
  */
-export function SiteHeader({ config, t, currentPath = "/" }: { config: SiteConfig; t: ChromeStrings; currentPath?: string }) {
+export function SiteHeader({ config, t }: { config: SiteConfig; t: ChromeStrings }) {
+  const pathname = usePathname();
   return (
     <>
       <a className="em-skip" href="#main">{t.skipToContent}</a>
@@ -25,9 +29,9 @@ export function SiteHeader({ config, t, currentPath = "/" }: { config: SiteConfi
         brand={<Brand name={config.brandName} logo={config.brandLogo} href="/" />}
         links={<>
           {config.nav.map((item) => (
-            <a key={item.href} href={item.href} aria-current={isCurrent(item.href, currentPath) ? "page" : undefined}>{item.label}</a>
+            <a key={item.href} href={item.href} aria-current={isCurrent(item.href, pathname) ? "page" : undefined}>{item.label}</a>
           ))}
-          <a href="/contact/" aria-current={isCurrent("/contact/", currentPath) ? "page" : undefined}>{t.navContact}</a>
+          <a href="/contact/" aria-current={isCurrent("/contact/", pathname) ? "page" : undefined}>{t.navContact}</a>
         </>}
         actions={<a className="ss-primary em-header-cta" href="/#tool">{t.headerCta}</a>}
         menuLabel={t.menuLabel}

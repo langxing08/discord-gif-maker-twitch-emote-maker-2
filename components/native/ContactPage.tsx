@@ -4,12 +4,12 @@ import ContactForm from "@/components/native/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
-export default function ContactPage({ route, content, config }: NativeRouteProps) {
+export default function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const ctas = content.ctas ?? [];
   return (
     <>
-      <SiteHeader config={config} t={t} currentPath={route.path} />
+      <SiteHeader config={config} t={t} />
       <main id="main">
         <article className="em-contact-doc">
         <Section id="write" level={1} title={content.h1} lead={content.heroText}>

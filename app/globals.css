@@ -21,21 +21,38 @@
 
 /* ---------------------------------------------------------------- chrome */
 
-/* Skip link: the first focusable element on every page. */
+/* Skip link: the first focusable element on every page. At rest it is
+   clipped to nothing where it sits in the gutter — an off-screen `left`
+   would put its box past the screen edge — and on keyboard focus it opens
+   as the bordered chip at the header's top-left. */
 .em-skip {
   position: absolute;
-  left: -400px;
+  left: 12px;
   top: 10px;
   z-index: 60;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   background: var(--surface);
   color: var(--text);
-  border: 2px solid var(--accent);
-  border-radius: 10px;
-  padding: 10px 16px;
   font: 700 16px/1.2 var(--font-body, Karla, sans-serif);
   text-decoration: none;
 }
-.em-skip:focus { left: 12px; }
+.em-skip:focus {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  overflow: visible;
+  clip-path: none;
+}
 
 /* Header additions: the brand mark keeps its rounded tile, and the one
    header action is the primary style at header height (same fill, same

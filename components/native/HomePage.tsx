@@ -89,7 +89,7 @@ function HomeSection({ section, t }: { section: PageSection; t: ReturnType<typeo
   );
 }
 
-export default function HomePage({ route, content, config }: NativeRouteProps) {
+export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
@@ -105,7 +105,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} t={t} currentPath={route.path} />
+      <SiteHeader config={config} t={t} />
       <main id="main">
         <EmoteTool ui={t} sampleSrc="/samples/emote-sample.png" title={content.h1} intro={content.heroText} />
         {flow.map((section) => <HomeSection key={section.id} section={section} t={t} />)}
