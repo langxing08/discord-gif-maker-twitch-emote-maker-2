@@ -98,6 +98,16 @@ section.ss-tool[data-state="working"] { animation: em-drift 1.3s linear infinite
   border-radius: var(--radius-small);
 }
 
+/* The choose-file label is the upload control: on warm paper the kit's quiet
+   1px line reads as an empty box, so it gains the button family's real edge
+   and a surface fill — a visitor sees the pressable "Choose an image" button
+   it is, with the accent border the skip link already uses. */
+label.ss-file.ss-secondary {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+
 /* The stage (result side): source framing before a run, files after it. */
 .em-stage { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
 .em-stage-board {

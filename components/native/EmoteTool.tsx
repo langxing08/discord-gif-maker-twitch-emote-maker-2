@@ -230,7 +230,13 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       const image = await loadFile(file);
       await runNow(image);
       resultRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
-    } catch { /* the error state beside the input already names what happened */ }
+    } catch {
+      // Naming what failed (the sample itself could not load) is the input's
+      // failure, not the pipeline's: show it where the tool's errors show.
+      setErrorCode("decode_failed");
+      setErrorText(ui.errDecode);
+      setPhase("error");
+    }
     setSampleBusy(false);
   }, [loadFile, runNow, sampleBusy, sampleSrc]);
 
@@ -319,13 +325,13 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       ) : null}
       {ready ? <p className="ss-hint">{ui.dragHint}</p> : null}
       <PrimaryAction
-        aria-disabled={!ready || undefined}
+        data-jtbd-action="emote-export"
         aria-busy={phase === "working" || undefined}
-        hint={ready ? undefined : ui.makeNotReady}
-        onClick={() => (ready ? runNow() : inputRef.current?.click())}
+        onClick={() => { void (ready ? runNow() : runSample()).catch(() => {}); }}
       >
         {phase === "working" ? ui.workingLine : ui.makeEmotes}
       </PrimaryAction>
+      {!ready && phase !== "working" ? <p className="ss-hint">{ui.sampleNote}</p> : null}
       {phase === "working" ? (
         <div className="em-progress" role="progressbar" aria-label={ui.progressLabel}
           aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
@@ -337,7 +343,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
   );
 
   const resultPart = phase === "success" && tiles?.length ? (
-    <div className="em-stage" ref={resultRef}>
+    <div className="em-stage" ref={resultRef} data-tool-output="" data-state="success">
       <p className="ss-hint">{ui.chatLineLabel}</p>
       <div className="em-chat">
         <span className="em-chat-avatar" aria-hidden="true">m</span>
