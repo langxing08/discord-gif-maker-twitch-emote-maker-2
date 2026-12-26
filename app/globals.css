@@ -108,6 +108,19 @@ label.ss-file.ss-secondary {
   cursor: pointer;
 }
 
+/* The pressable chip inside that label: a control a visitor can see and
+   press, filled in the secondary colour so the export button stays the
+   tool's one accent-filled action. */
+label.ss-file .ss-file-btn {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-small);
+  background: var(--secondary);
+  color: #fff;
+  font-weight: 700;
+}
+label.ss-file:hover .ss-file-btn { background: #17604F; }
+
 /* The stage (result side): source framing before a run, files after it. */
 .em-stage { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
 .em-stage-board {
@@ -128,6 +141,47 @@ label.ss-file.ss-secondary {
    fill (#E999BE) is already the quiet version of the accent, so it keeps
    full strength and stays legible. */
 .ss-primary[aria-disabled="true"] { opacity: 1; }
+
+/* The Discord preset: a real bordered control (secondary colour — the
+   export button above stays the one accent-filled action). */
+.ss-secondary.em-discord-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--secondary);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ss-secondary.em-discord-btn:hover { background: var(--surface-alt); }
+.ss-secondary.em-discord-btn:active { background: #E8DDCF; }
+
+/* The explicit completed state and the Discord result block. */
+.em-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 0;
+  font-weight: 700;
+  color: var(--secondary);
+}
+.em-done::before { content: "✓"; font-family: Fredoka, "Trebuchet MS", sans-serif; }
+.em-discord {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
 
 .em-stage-note { color: var(--em-muted); font-size: var(--step--1, 14px); text-align: center; margin-block: 0; }
 

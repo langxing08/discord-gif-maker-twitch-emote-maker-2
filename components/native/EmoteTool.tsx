@@ -19,6 +19,12 @@ const SIZES = [112, 56, 28] as const;
 const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPT = "image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp";
 const PREVIEW = 280;
+/** Discord emoji/emote limits: one 128 × 128 square under 256 KB. The
+    compressor redraws through smaller drafts to shed PNG bytes; only when
+    every draft confirms over the limit does the export report failure. */
+const DISCORD_SIZE = 128;
+const DISCORD_MAX = 256 * 1024;
+const DISCORD_DRAFTS = [128, 112, 96, 72, 56, 40, 32] as const;
 
 type Phase = "idle" | "working" | "success" | "error";
 type Tile = { size: number; url: string; blob: Blob };
@@ -71,6 +77,8 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const [sampleBusy, setSampleBusy] = useState(false);
+  const [discord, setDiscord] = useState<{ url: string; bytes: number; zoom: number; offset: { x: number; y: number } } | null>(null);
+  const [discordBusy, setDiscordBusy] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const sourceRef = useRef<HTMLImageElement | null>(null);
@@ -91,6 +99,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
     setTiles(null);
     setZip(null);
     setZipFailed(false);
+    setDiscord(null);
     setProgress(0);
   }, []);
 
@@ -143,6 +152,12 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       return;
     }
     workingRef.current = true;
+    // A Discord export framed with older zoom/pan settings is stale: drop it.
+    // An export made under the current framing survives the re-run.
+    setDiscord((current) => {
+      if (!current) return current;
+      return current.zoom === zoom && current.offset.x === offset.x && current.offset.y === offset.y ? current : null;
+    });
     setPhase("working");
     setErrorText(null);
     setErrorCode(null);
@@ -231,14 +246,101 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       await runNow(image);
       resultRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
     } catch {
-      // Naming what failed (the sample itself could not load) is the input's
-      // failure, not the pipeline's: show it where the tool's errors show.
-      setErrorCode("decode_failed");
-      setErrorText(ui.errDecode);
-      setPhase("error");
+      // The sample fetch failing (offline, missing asset) is a load failure,
+      // not a bad file: name it as such. A decode failure already set its own
+      // code inside loadFile, and the loaded picture and edits stay untouched.
+      if (!sourceRef.current) {
+        setErrorCode("sample-load");
+        setErrorText(ui.errSampleLoad);
+        setPhase("error");
+      }
     }
     setSampleBusy(false);
   }, [loadFile, runNow, sampleBusy, sampleSrc]);
+
+  /** One framed square at `size`, drawn through a smaller `draft` when
+      Discord's size limit needs the PNG compressed (the draft sheds detail
+      and bytes). Every export is awaited before its caller reports success. */
+  const drawSquare = useCallback(async (image: HTMLImageElement, size: number, atZoom: number, atOffset: { x: number; y: number }, draft: number): Promise<Blob> => {
+    let source: CanvasImageSource = image;
+    let sourceWidth = image.naturalWidth;
+    let sourceHeight = image.naturalHeight;
+    let frameZoom = atZoom;
+    let frameOffset = atOffset;
+    if (draft < size) {
+      const mid = document.createElement("canvas");
+      mid.width = draft;
+      mid.height = draft;
+      const midContext = mid.getContext("2d");
+      if (!midContext) throw new Error("canvas");
+      const frame = frameInto(image.naturalWidth, image.naturalHeight, draft, atZoom, atOffset);
+      midContext.imageSmoothingEnabled = true;
+      midContext.imageSmoothingQuality = "high";
+      midContext.drawImage(image, frame.dx, frame.dy, frame.width, frame.height);
+      source = mid;
+      sourceWidth = draft;
+      sourceHeight = draft;
+      frameZoom = 100;
+      frameOffset = { x: 0, y: 0 };
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("canvas");
+    const frame = frameInto(sourceWidth, sourceHeight, size, frameZoom, frameOffset);
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = "high";
+    context.clearRect(0, 0, size, size);
+    context.drawImage(source, frame.dx, frame.dy, frame.width, frame.height);
+    return await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((value) => (value ? resolve(value) : reject(new Error("encode"))), "image/png");
+    });
+  }, []);
+
+  /** The Discord preset: one 128 × 128 PNG under Discord's 256 KB limit.
+      On failure the picture, the edits and the last result stay untouched
+      for an in-place retry; the message names the size limit only when the
+      encoder confirmed over it at every draft. */
+  const runDiscord = useCallback(async () => {
+    const image = sourceRef.current;
+    if (!image || workingRef.current) {
+      if (!image) inputRef.current?.click();
+      return;
+    }
+    workingRef.current = true;
+    setDiscordBusy(true);
+    setPhase("working");
+    setErrorText(null);
+    setErrorCode(null);
+    try {
+      let made: { url: string; bytes: number } | null = null;
+      for (const draft of DISCORD_DRAFTS) {
+        const blob = await drawSquare(image, DISCORD_SIZE, zoom, offset, draft);
+        if (blob.size <= DISCORD_MAX) {
+          made = { url: trackUrl(URL.createObjectURL(blob)), bytes: blob.size };
+          break;
+        }
+      }
+      if (!made) {
+        setErrorCode("discord_size");
+        setErrorText(ui.discordFail);
+        setPhase("error");
+        return;
+      }
+      setDiscord({ ...made, zoom, offset });
+      setPhase("success");
+    } catch {
+      // A draw or encode failure is processing, not a bad file: the loaded
+      // picture and the edits stay as they are for an in-place retry.
+      setErrorCode("encode_failed");
+      setErrorText(ui.errEncode);
+      setPhase("error");
+    } finally {
+      workingRef.current = false;
+      setDiscordBusy(false);
+    }
+  }, [drawSquare, offset, trackUrl, ui, zoom]);
 
   /** Drag the framed picture to move it inside the square. */
   const onPanStart = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
@@ -311,7 +413,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
             over={dragOver}
             className={dragOver ? "dragover" : undefined}
             file={<input ref={inputRef} type="file" accept={ACCEPT} onChange={onPick} />}
-            choose={ui.chooseImage}
+            choose={<span className="ss-file-btn">{ui.chooseFile}</span>}
           >
             <p className="ss-hint">{ui.dropHint}</p>
           </Dropzone>
@@ -326,11 +428,24 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       {ready ? <p className="ss-hint">{ui.dragHint}</p> : null}
       <PrimaryAction
         data-jtbd-action="emote-export"
+        data-state={phase}
         aria-busy={phase === "working" || undefined}
         onClick={() => { void (ready ? runNow() : runSample()).catch(() => {}); }}
       >
         {phase === "working" ? ui.workingLine : ui.makeEmotes}
       </PrimaryAction>
+      {ready ? (
+        <button
+          type="button"
+          className="ss-secondary em-discord-btn"
+          data-jtbd-action="discord-export"
+          data-state={discordBusy ? "working" : discord ? "success" : "idle"}
+          aria-busy={discordBusy || undefined}
+          onClick={() => { void runDiscord().catch(() => {}); }}
+        >
+          {discordBusy ? ui.discordWorking : ui.discordPreset}
+        </button>
+      ) : null}
       {!ready && phase !== "working" ? <p className="ss-hint">{ui.sampleNote}</p> : null}
       {phase === "working" ? (
         <div className="em-progress" role="progressbar" aria-label={ui.progressLabel}
@@ -342,39 +457,59 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
     </>
   );
 
-  const resultPart = phase === "success" && tiles?.length ? (
-    <div className="em-stage" ref={resultRef} data-tool-output="" data-state="success">
-      <p className="ss-hint">{ui.chatLineLabel}</p>
-      <div className="em-chat">
-        <span className="em-chat-avatar" aria-hidden="true">m</span>
-        <span className="em-chat-line">
-          <span className="em-chat-handle">{ui.chatHandle}:</span>
-          <span>{ui.chatMessage}</span>
-          <img className="em-chat-emote" src={tiles.find((tile) => tile.size === 28)?.url} alt={formatMessage(ui.tileLabel, { size: 28 })} />
-        </span>
-      </div>
-      <div className="em-tiles">
-        {[...tiles].reverse().map((tile) => (
-          <div key={tile.size} className="em-tile">
-            <span className="em-tile-board em-checker" style={{ inlineSize: tile.size + 16, blockSize: tile.size + 16 }}>
-              <img src={tile.url} width={tile.size} height={tile.size} alt={formatMessage(ui.tileLabel, { size: tile.size })} />
+  const resultPart = tiles?.length || discord ? (
+    <div className="em-stage" ref={resultRef} data-tool-output="" data-state={phase}>
+      {zip && !zipFailed ? <p className="em-done" data-state="success">{ui.downloadReady}</p> : null}
+      {tiles?.length ? (
+        <>
+          <p className="ss-hint">{ui.chatLineLabel}</p>
+          <div className="em-chat">
+            <span className="em-chat-avatar" aria-hidden="true">m</span>
+            <span className="em-chat-line">
+              <span className="em-chat-handle">{ui.chatHandle}:</span>
+              <span>{ui.chatMessage}</span>
+              <img className="em-chat-emote" src={tiles.find((tile) => tile.size === 28)?.url} alt={formatMessage(ui.tileLabel, { size: 28 })} />
             </span>
-            <span className="em-tile-label">{formatMessage(ui.tileLabel, { size: tile.size })}</span>
           </div>
-        ))}
-      </div>
-      {zip && !zipFailed ? (
-        <a className="ss-primary" href={zip.url} download={zip.name}>{ui.downloadZip}</a>
+          <div className="em-tiles">
+            {[...tiles].reverse().map((tile) => (
+              <div key={tile.size} className="em-tile">
+                <span className="em-tile-board em-checker" style={{ inlineSize: tile.size + 16, blockSize: tile.size + 16 }}>
+                  <img src={tile.url} width={tile.size} height={tile.size} alt={formatMessage(ui.tileLabel, { size: tile.size })} />
+                </span>
+                <span className="em-tile-label">{formatMessage(ui.tileLabel, { size: tile.size })}</span>
+              </div>
+            ))}
+          </div>
+          {zip && !zipFailed ? (
+            <a className="ss-primary" href={zip.url} download={zip.name} data-jtbd-action="emote-download" data-state="success">{ui.downloadZip}</a>
+          ) : null}
+          {zipFailed ? <p className="em-error">{ui.errZip}</p> : null}
+          <div className="em-downloads">
+            {tiles.map((tile) => (
+              <a key={tile.size} className="ss-secondary" href={tile.url}
+                download={`${fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "emote"}-${tile.size}.png`}
+                data-jtbd-action={`emote-download-${tile.size}`} data-state="success">
+                {formatMessage(ui.downloadOne, { size: tile.size })}
+              </a>
+            ))}
+          </div>
+        </>
       ) : null}
-      {zipFailed ? <p className="em-error">{ui.errZip}</p> : null}
-      <div className="em-downloads">
-        {tiles.map((tile) => (
-          <a key={tile.size} className="ss-secondary" href={tile.url}
-            download={`${fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "emote"}-${tile.size}.png`}>
-            {formatMessage(ui.downloadOne, { size: tile.size })}
+      {discord ? (
+        <div className="em-discord">
+          <span className="em-tile-board em-checker" style={{ inlineSize: 144, blockSize: 144 }}>
+            <img src={discord.url} width={128} height={128}
+              alt={formatMessage(ui.discordTileLabel, { kb: Math.max(1, Math.round(discord.bytes / 1024)) })} />
+          </span>
+          <span className="em-tile-label">{formatMessage(ui.discordTileLabel, { kb: Math.max(1, Math.round(discord.bytes / 1024)) })}</span>
+          <a className="ss-secondary" href={discord.url}
+            download={`${fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "emote"}-discord-128.png`}
+            data-jtbd-action="discord-download" data-state="success">
+            {ui.discordDownload}
           </a>
-        ))}
-      </div>
+        </div>
+      ) : null}
     </div>
   ) : ready ? (
     <div className="em-stage">
