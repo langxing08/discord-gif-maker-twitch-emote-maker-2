@@ -1,0 +1,402 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { zipSync } from "fflate";
+import { HeroTool, ToolFrame, Dropzone, PrimaryAction, Field } from "@/components/Layout";
+import { formatBytes } from "@/lib/capability-runtime";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+/**
+ * The Twitch Emote Maker workbench: one picture in, three upload-ready PNGs
+ * out (112 / 56 / 28 px), previewed at true scale on the transparency
+ * checkerboard, packed into one ZIP. Everything runs in the visitor's
+ * browser; the picture never leaves the page. The framing preview, the
+ * canvas pipeline and the ZIP packing use the same geometry function, so
+ * what the visitor frames is exactly what they download.
+ */
+
+const SIZES = [112, 56, 28] as const;
+const MAX_BYTES = 10 * 1024 * 1024;
+const ACCEPT = "image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp";
+const PREVIEW = 280;
+
+type Phase = "idle" | "working" | "success" | "error";
+type Tile = { size: number; url: string; blob: Blob };
+
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+
+/** Shared square-crop geometry: cover-fit, zoomed, then panned. */
+function frameInto(sourceWidth: number, sourceHeight: number, size: number, zoom: number, offset: { x: number; y: number }) {
+  const base = Math.max(size / sourceWidth, size / sourceHeight);
+  const scale = base * (zoom / 100);
+  const width = sourceWidth * scale;
+  const height = sourceHeight * scale;
+  const slackX = Math.max(0, (width - size) / 2);
+  const slackY = Math.max(0, (height - size) / 2);
+  return {
+    width,
+    height,
+    dx: (size - width) / 2 + offset.x * slackX,
+    dy: (size - height) / 2 + offset.y * slackY,
+  };
+}
+
+function decodeImage(url: string): Promise<HTMLImageElement> {
+  const image = new Image();
+  image.src = url;
+  if (typeof image.decode === "function") return image.decode().then(() => image);
+  return new Promise((resolve, reject) => {
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("decode"));
+  });
+}
+
+export default function EmoteTool({ ui, sampleSrc, title, intro }: {
+  ui: UiStrings;
+  sampleSrc: string;
+  title: string;
+  intro: string;
+}) {
+  const [fileName, setFileName] = useState("");
+  const [fileSize, setFileSize] = useState(0);
+  const [sourceUrl, setSourceUrl] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(100);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [errorText, setErrorText] = useState<string | null>(null);
+  const [tiles, setTiles] = useState<Tile[] | null>(null);
+  const [zip, setZip] = useState<{ url: string; name: string } | null>(null);
+  const [zipFailed, setZipFailed] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [dragOver, setDragOver] = useState(false);
+  const [sampleBusy, setSampleBusy] = useState(false);
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const sourceRef = useRef<HTMLImageElement | null>(null);
+  const workingRef = useRef(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const createdUrls = useRef<string[]>([]);
+
+  const trackUrl = useCallback((url: string) => {
+    createdUrls.current.push(url);
+    return url;
+  }, []);
+
+  useEffect(() => () => {
+    for (const url of createdUrls.current) URL.revokeObjectURL(url);
+  }, []);
+
+  const clearResult = useCallback(() => {
+    setTiles(null);
+    setZip(null);
+    setZipFailed(false);
+    setProgress(0);
+  }, []);
+
+  /** Load a visitor's (or the sample's) picture: validate, decode, frame it. */
+  const loadFile = useCallback((file: File): Promise<HTMLImageElement> => {
+    const looksLikeImage = ["image/png", "image/jpeg", "image/webp"].includes(file.type)
+      || /\.(png|jpe?g|webp)$/i.test(file.name);
+    if (!looksLikeImage) {
+      setErrorCode("unsupported_format");
+      setErrorText(ui.errUnsupported);
+      setPhase("error");
+      return Promise.reject(new Error("unsupported"));
+    }
+    if (file.size > MAX_BYTES) {
+      setErrorCode("file_too_large");
+      setErrorText(ui.errTooLarge);
+      setPhase("error");
+      return Promise.reject(new Error("too-large"));
+    }
+    clearResult();
+    setErrorText(null);
+    setErrorCode(null);
+    setFileName(file.name);
+    setFileSize(file.size);
+    const url = URL.createObjectURL(file);
+    return decodeImage(url).then((image) => {
+      sourceRef.current = image;
+      setSourceUrl((previous) => {
+        if (previous && previous !== url) URL.revokeObjectURL(previous);
+        return url;
+      });
+      setZoom(100);
+      setOffset({ x: 0, y: 0 });
+      setPhase("idle");
+      return image;
+    }).catch(() => {
+      URL.revokeObjectURL(url);
+      setErrorCode("decode_failed");
+      setErrorText(ui.errDecode);
+      setPhase("error");
+      throw new Error("decode");
+    });
+  }, [clearResult, ui]);
+
+  /** The real pipeline: draw 112 / 56 / 28, then pack the ZIP. */
+  const runNow = useCallback(async (source?: HTMLImageElement) => {
+    const image = source ?? sourceRef.current;
+    if (!image || workingRef.current) {
+      if (!image) inputRef.current?.click();
+      return;
+    }
+    workingRef.current = true;
+    setPhase("working");
+    setErrorText(null);
+    setErrorCode(null);
+    setProgress(8);
+    try {
+      const made: Tile[] = [];
+      for (const size of SIZES) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("canvas");
+        const { width, height, dx, dy } = frameInto(image.naturalWidth, image.naturalHeight, size, zoom, offset);
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = "high";
+        context.clearRect(0, 0, size, size);
+        context.drawImage(image, dx, dy, width, height);
+        const blob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob((value) => (value ? resolve(value) : reject(new Error("encode"))), "image/png");
+        });
+        made.push({ size, url: trackUrl(URL.createObjectURL(blob)), blob });
+        setTiles([...made]);
+        setProgress(10 + Math.round(((made.length) / SIZES.length) * 50));
+      }
+      let packed: { url: string; name: string } | null = null;
+      try {
+        const stem = fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "emote";
+        const files: Record<string, Uint8Array> = {};
+        for (const tile of made) files[`${stem}-${tile.size}.png`] = new Uint8Array(await tile.blob.arrayBuffer());
+        const zipped = zipSync(files, { level: 0 });
+        packed = { url: trackUrl(URL.createObjectURL(new Blob([zipped], { type: "application/zip" }))), name: `${stem}-emotes.zip` };
+        setZip(packed);
+        setZipFailed(false);
+      } catch {
+        setZipFailed(true);
+      }
+      setProgress(100);
+      setPhase("success");
+    } catch {
+      setErrorCode("encode_failed");
+      setErrorText(ui.errEncode);
+      setPhase("error");
+    } finally {
+      workingRef.current = false;
+    }
+  }, [fileName, offset, trackUrl, ui, zoom]);
+
+  const onPick = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) loadFile(file).catch(() => {});
+    event.target.value = "";
+  }, [loadFile]);
+
+  const onDrop = useCallback((event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setDragOver(false);
+    const file = event.dataTransfer.files?.[0];
+    if (file) loadFile(file).catch(() => {});
+  }, [dragOver, loadFile]);
+
+  const reset = useCallback(() => {
+    sourceRef.current = null;
+    setSourceUrl((previous) => {
+      if (previous) URL.revokeObjectURL(previous);
+      return null;
+    });
+    setFileName("");
+    setFileSize(0);
+    setZoom(100);
+    setOffset({ x: 0, y: 0 });
+    clearResult();
+    setErrorText(null);
+    setErrorCode(null);
+    setPhase("idle");
+  }, [clearResult]);
+
+  /** The sample: the same pipeline on the bundled picture, run on the spot. */
+  const runSample = useCallback(async () => {
+    if (sampleBusy || workingRef.current) return;
+    setSampleBusy(true);
+    try {
+      const response = await fetch(sampleSrc);
+      const blob = await response.blob();
+      const file = new File([blob], "emote-sample.png", { type: "image/png" });
+      const image = await loadFile(file);
+      await runNow(image);
+      resultRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+    } catch { /* the error state beside the input already names what happened */ }
+    setSampleBusy(false);
+  }, [loadFile, runNow, sampleBusy, sampleSrc]);
+
+  /** Drag the framed picture to move it inside the square. */
+  const onPanStart = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (!sourceUrl) return;
+    const board = event.currentTarget;
+    const start = { x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y };
+    const move = (moveEvent: PointerEvent) => {
+      const width = board.getBoundingClientRect().width || PREVIEW;
+      setOffset({
+        x: clamp(start.ox + ((moveEvent.clientX - start.x) / width) * 2, -1, 1),
+        y: clamp(start.oy + ((moveEvent.clientY - start.y) / width) * 2, -1, 1),
+      });
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }, [offset.x, offset.y, sourceUrl]);
+
+  const onPanKey = useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = 0.1;
+    if (event.key === "ArrowLeft") { setOffset((value) => ({ ...value, x: clamp(value.x - step, -1, 1) })); event.preventDefault(); }
+    if (event.key === "ArrowRight") { setOffset((value) => ({ ...value, x: clamp(value.x + step, -1, 1) })); event.preventDefault(); }
+    if (event.key === "ArrowUp") { setOffset((value) => ({ ...value, y: clamp(value.y - step, -1, 1) })); event.preventDefault(); }
+    if (event.key === "ArrowDown") { setOffset((value) => ({ ...value, y: clamp(value.y + step, -1, 1) })); event.preventDefault(); }
+  }, []);
+
+  const preview = (() => {
+    const image = sourceRef.current;
+    if (!image) return null;
+    const { width, height, dx, dy } = frameInto(image.naturalWidth, image.naturalHeight, PREVIEW, zoom, offset);
+    return (
+      <div
+        className="em-stage-board em-checker em-draggable"
+        onPointerDown={onPanStart}
+        onKeyDown={onPanKey}
+        tabIndex={0}
+        role="img"
+        aria-label={`${ui.stageReady}. ${ui.dragHint}`}
+      >
+        <div
+          className="em-stage-source"
+          style={{ inlineSize: PREVIEW, blockSize: PREVIEW, backgroundImage: `url(${sourceUrl ?? ""})`, backgroundSize: `${width}px ${height}px`, backgroundPosition: `${dx}px ${dy}px` }}
+        />
+      </div>
+    );
+  })();
+
+  const ready = Boolean(sourceUrl);
+
+  const inputPart = (
+    <>
+      {ready ? (
+        <div className="em-source">
+          <span className="em-source-chip em-checker"><img src={sourceUrl ?? undefined} alt="" /></span>
+          <span className="em-filechip">{fileName} · {formatBytes(fileSize)}</span>
+          <button type="button" className="ss-secondary" onClick={() => inputRef.current?.click()}>{ui.replaceImage}</button>
+          <button type="button" className="ss-secondary" onClick={reset}>{ui.startOver}</button>
+        </div>
+      ) : (
+        <div
+          onDragEnter={(event) => { event.preventDefault(); setDragOver(true); }}
+          onDragOver={(event) => { event.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={onDrop}
+        >
+          <Dropzone
+            over={dragOver}
+            className={dragOver ? "dragover" : undefined}
+            file={<input ref={inputRef} type="file" accept={ACCEPT} onChange={onPick} />}
+            choose={ui.chooseImage}
+          >
+            <p className="ss-hint">{ui.dropHint}</p>
+          </Dropzone>
+        </div>
+      )}
+      {ready ? (
+        <Field label={ui.zoomLabel} htmlFor="em-zoom" value={`${zoom}%`}>
+          <input id="em-zoom" type="range" min={100} max={300} step={10} value={zoom}
+            onChange={(event) => setZoom(Number(event.target.value))} aria-valuetext={`${zoom}%`} />
+        </Field>
+      ) : null}
+      {ready ? <p className="ss-hint">{ui.dragHint}</p> : null}
+      <PrimaryAction
+        aria-disabled={!ready || undefined}
+        aria-busy={phase === "working" || undefined}
+        hint={ready ? undefined : ui.makeNotReady}
+        onClick={() => (ready ? runNow() : inputRef.current?.click())}
+      >
+        {phase === "working" ? ui.workingLine : ui.makeEmotes}
+      </PrimaryAction>
+      {phase === "working" ? (
+        <div className="em-progress" role="progressbar" aria-label={ui.progressLabel}
+          aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
+          <span style={{ inlineSize: `${progress}%` }} />
+        </div>
+      ) : null}
+      {errorText ? <p className="em-error">{errorText}</p> : null}
+    </>
+  );
+
+  const resultPart = phase === "success" && tiles?.length ? (
+    <div className="em-stage" ref={resultRef}>
+      <p className="ss-hint">{ui.chatLineLabel}</p>
+      <div className="em-chat">
+        <span className="em-chat-avatar" aria-hidden="true">m</span>
+        <span className="em-chat-line">
+          <span className="em-chat-handle">{ui.chatHandle}:</span>
+          <span>{ui.chatMessage}</span>
+          <img className="em-chat-emote" src={tiles.find((tile) => tile.size === 28)?.url} alt={formatMessage(ui.tileLabel, { size: 28 })} />
+        </span>
+      </div>
+      <div className="em-tiles">
+        {[...tiles].reverse().map((tile) => (
+          <div key={tile.size} className="em-tile">
+            <span className="em-tile-board em-checker" style={{ inlineSize: tile.size + 16, blockSize: tile.size + 16 }}>
+              <img src={tile.url} width={tile.size} height={tile.size} alt={formatMessage(ui.tileLabel, { size: tile.size })} />
+            </span>
+            <span className="em-tile-label">{formatMessage(ui.tileLabel, { size: tile.size })}</span>
+          </div>
+        ))}
+      </div>
+      {zip && !zipFailed ? (
+        <a className="ss-primary" href={zip.url} download={zip.name}>{ui.downloadZip}</a>
+      ) : null}
+      {zipFailed ? <p className="em-error">{ui.errZip}</p> : null}
+      <div className="em-downloads">
+        {tiles.map((tile) => (
+          <a key={tile.size} className="ss-secondary" href={tile.url}
+            download={`${fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "emote"}-${tile.size}.png`}>
+            {formatMessage(ui.downloadOne, { size: tile.size })}
+          </a>
+        ))}
+      </div>
+    </div>
+  ) : ready ? (
+    <div className="em-stage">
+      {preview}
+      <p className="em-stage-note">{ui.stageReady}</p>
+    </div>
+  ) : null;
+
+  return (
+    <HeroTool
+      id="tool"
+      title={title}
+      intro={intro}
+      examples={
+        <figure className="em-sample" data-shipsite-sample>
+          <img className="em-sample-src em-checker" src={sampleSrc} alt={ui.sampleAlt} />
+          <div className="em-sample-body">
+            <button type="button" className="ss-secondary" onClick={runSample} aria-busy={sampleBusy || undefined}>
+              {ui.sampleFigureAction}
+            </button>
+            <figcaption>{ui.sampleCaption}</figcaption>
+          </div>
+        </figure>
+      }
+    >
+      <div data-capability="emote-export" data-operation="file-transform">
+        <ToolFrame id="emote-maker" label={ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
+      </div>
+    </HeroTool>
+  );
+}

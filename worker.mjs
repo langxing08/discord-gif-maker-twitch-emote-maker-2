@@ -196,12 +196,110 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// ── The site's own API ──────────────────────────────────────────────────
+// POST /api/contact stores a contact message in the site's D1 database
+// (binding DB, table shipsite_contact_messages, per owner-accounts.md).
+// POST /api/_site/events accepts the event kit's single
+// {name, path, props, sid} in aggregate mode: the event is stored with no
+// session or attempt identifiers retained. GET /api/contact redirects a
+// visitor to the contact page instead of answering raw JSON.
+
+const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+
+const jsonResponse = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+
+const randomId = (prefix) => {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return prefix + [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+};
+
+const safePath = (value) => (typeof value === "string" && value.startsWith("/") && value.length <= 300 ? value : "/");
+
+async function handleSiteApi(request, env) {
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch {
+    return null;
+  }
+  const path = url.pathname;
+
+  if (path === "/api/contact") {
+    if (request.method === "GET" || request.method === "HEAD") {
+      return Response.redirect(new URL("/contact/", url).toString(), 302);
+    }
+    if (request.method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405);
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse({ error: "invalid_json" }, 400);
+    }
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const name = typeof body.name === "string" ? body.name.trim().slice(0, 200) : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 300) return jsonResponse({ error: "invalid_email" }, 400);
+    if (!message || message.length > 10000) return jsonResponse({ error: "missing_message" }, 400);
+    if (!env.DB) return jsonResponse({ error: "storage_unavailable" }, 503);
+    const payload = JSON.stringify({ name, email, message });
+    try {
+      await env.DB
+        .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+        .bind(randomId("msg_"), safePath(typeof body.path === "string" ? body.path : "/"), payload, new Date().toISOString())
+        .run();
+    } catch (error) {
+      console.warn("contact-store-failed " + (error && error.message ? error.message : ""));
+      return jsonResponse({ error: "storage_unavailable" }, 503);
+    }
+    return jsonResponse({ ok: true });
+  }
+
+  if (path === "/api/_site/events") {
+    if (request.method !== "POST") return null; // a visitor opening it gets the built 404 page
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse({ ok: true });
+    }
+    const name = typeof body.name === "string" ? body.name.slice(0, 120) : "";
+    if (!name) return jsonResponse({ ok: true });
+    const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? { ...body.props } : {};
+    // Aggregate mode: keep the event, retain no identifiers.
+    for (const key of ["sid", "attempt_id", "attemptId", "session_ref"]) delete props[key];
+    let propsJson = "{}";
+    try {
+      propsJson = JSON.stringify(props).slice(0, 4000);
+    } catch {}
+    if (!env.DB) return jsonResponse({ ok: true, stored: false });
+    try {
+      await env.DB
+        .prepare("INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(randomId("evt_"), name, safePath(typeof body.path === "string" ? body.path : "/"), propsJson, new Date().toISOString())
+        .run();
+    } catch (error) {
+      // Events are best-effort; never fail a page because of one.
+      console.warn("event-store-failed " + (error && error.message ? error.message : ""));
+    }
+    return jsonResponse({ ok: true });
+  }
+
+  return null;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // The site's own API: the contact form's storage and the event intake.
+    // Both run before the asset pass and answer JSON, so a stray GET to an
+    // unknown API path still falls through to the built 404 page.
+    const api = await handleSiteApi(request, env);
+    if (api) return api;
+
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

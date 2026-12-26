@@ -1,1 +1,6 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="48" height="48" rx="12" fill="#D6246E"/><rect x="20" y="20" width="24" height="24" rx="6" fill="#FFF9F4"/><rect x="28" y="28" width="8" height="8" rx="2" fill="#33241D"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Twitch Emote Maker">
+  <!-- The size ladder: three nested rounded squares, 28 / 56 / 112 scaled down -->
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="none" stroke="#D6246E" stroke-width="2.5"/>
+  <rect x="7.5" y="7.5" width="17" height="17" rx="5" fill="none" stroke="#1F7A6D" stroke-width="2.5"/>
+  <rect x="12" y="12" width="8" height="8" rx="2.5" fill="#D6246E"/>
+</svg>

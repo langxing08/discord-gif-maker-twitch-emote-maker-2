@@ -75,8 +75,8 @@
   {
     "path": "/privacy/",
     "contentKey": "privacy",
-    "title": "Privacy Policy – Twitch Emote Maker",
-    "description": "How Twitch Emote Maker handles what you give it: images are processed in your own browser and are never uploaded or stored.",
+    "title": "Privacy Policy — Twitch Emote Maker",
+    "description": "Privacy Policy for Twitch Emote Maker: data practices, commitments, and how to reach the operator.",
     "index": false,
     "canonical": "/privacy/",
     "navLabel": "Privacy Policy",
@@ -131,11 +131,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Cookie Notice – Twitch Emote Maker",
-    "description": "Which cookies Twitch Emote Maker sets: only what the page needs to work. No advertising or tracking cookies.",
+    "title": "Cookie Policy — Twitch Emote Maker",
+    "description": "Cookie Policy for Twitch Emote Maker: data practices, commitments, and how to reach the operator.",
     "index": false,
     "canonical": "/cookies/",
-    "navLabel": "Cookie Notice – Twitch Emote Maker",
+    "navLabel": "Cookie Policy",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
     "publicExposure": true,
@@ -552,7 +552,7 @@
         "href": "/terms/"
       },
       {
-        "label": "Cookie Notice",
+        "label": "Cookie Policy",
         "href": "/cookies/"
       }
     ]

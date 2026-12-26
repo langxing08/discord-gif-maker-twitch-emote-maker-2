@@ -1,44 +1,25 @@
 {
-  "title": "Cookie Notice – Twitch Emote Maker",
-  "description": "Which cookies Twitch Emote Maker sets: only what the page needs to work. No advertising or tracking cookies.",
-  "h1": "Cookie Notice",
-  "heroText": "This site keeps cookies to the minimum the page needs to work.",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Twitch Emote Maker",
+  "description": "Cookie Policy for Twitch Emote Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Twitch Emote Maker. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cookie-categories",
-      "title": "What is set",
-      "body": "Only essential cookies exist here.",
-      "items": [
-        {
-          "title": "Essential cookies",
-          "body": "These keep the page working as you use the tool. Without them the page cannot function, so they need no consent."
-        },
-        {
-          "title": "No advertising or tracking",
-          "body": "No analytics trackers, ad cookies or cross-site identifiers are set."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "withdrawal",
-      "title": "Withdrawing consent",
-      "body": "You can clear this site's cookies at any time in your browser settings. The tool keeps working in your browser either way."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice – Twitch Emote Maker",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Twitch Emote Maker"
-    }
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-26"
   }
 }

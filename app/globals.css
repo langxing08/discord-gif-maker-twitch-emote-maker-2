@@ -1,45 +1,257 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+/* Twitch Emote Maker — "Checker Workbench".
+   The design's tokens and control colours live in the recipe sheet
+   (components/native/recipe-styles.ts, linked by PageRenderer into every
+   page's head): warm paper #FFF9F4, magenta #D6246E, teal #1F7A6D, Fredoka
+   headings, Karla body, radius 14/10, and the .ss-primary / .ss-secondary /
+   .ss-drop / .ss-tool base looks with their states.
+   This sheet carries everything the recipe does not own: the site's chrome,
+   the tool's furniture (stage, tiles, chat line, progress, ladder), the
+   section pieces this site adds, the legal document and the contact form.
+   It sets no property the recipe or the kit already sets, so stylesheet
+   order between them never changes a look. */
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+:root {
+  --em-muted: rgba(51, 36, 29, 0.72);
+  --em-error: #a3154f;
+  --em-checker: url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2712%27%20height=%2712%27%3E%3Crect%20width=%2712%27%20height=%2712%27%20fill=%27%23F1E7DC%27/%3E%3Crect%20width=%276%27%20height=%276%27%20fill=%27%23FAF3EB%27/%3E%3Crect%20x=%276%27%20y=%276%27%20width=%276%27%20height=%276%27%20fill=%27%23FAF3EB%27/%3E%3C/svg%3E);
 }
+
+/* ---------------------------------------------------------------- chrome */
+
+/* Skip link: the first focusable element on every page. */
+.em-skip {
+  position: absolute;
+  left: -400px;
+  top: 10px;
+  z-index: 60;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font: 700 16px/1.2 var(--font-body, Karla, sans-serif);
+  text-decoration: none;
+}
+.em-skip:focus { left: 12px; }
+
+/* Header additions: the brand mark keeps its rounded tile, and the one
+   header action is the primary style at header height (same fill, same
+   radius — one button family across the site). */
+/* The brand mark keeps its rounded tile (the kit sizes it to 32px). */
+.ss-brand-mark > img { border-radius: 8px; }
+.em-header-cta { min-height: 40px; padding: 6px 18px; font-size: 16px; }
+
+/* On a phone the header keeps brand + menu only — the page's own tool is the
+   action — and the kit's 30% brand cap would clip the name it is sized for. */
+@media (max-width: 559px) {
+  .em-header-cta { display: none; }
+  .ss-header-row > .ss-brand { max-inline-size: 55%; }
+}
+
+/* Footer: the kit lays out .ss-footer-columns; the group headings are ours. */
+.em-footer-title {
+  font-family: Fredoka, "Trebuchet MS", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+.ss-footer-small a { color: var(--secondary); }
+
+/* ------------------------------------------------- the tool's furniture */
+
+/* The workbench card: the recipe paints it (surface + 28px transparency
+   checker at soft-light); here it gains its edge and inner room, and the
+   checker drifts while the tool works. */
+section.ss-tool { border: 1px solid var(--line); padding: clamp(18px, 2.4vw, 28px); }
+@keyframes em-drift {
+  from { background-position: 0 0; }
+  to { background-position: 28px 28px; }
+}
+section.ss-tool[data-state="working"] { animation: em-drift 1.3s linear infinite; }
+
+/* The transparency checker as a material for anything showing an emote:
+   preview stage, size tiles, source chip, sample input. */
+.em-checker {
+  background: var(--em-checker);
+  background-size: 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+/* The stage (result side): source framing before a run, files after it. */
+.em-stage { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
+.em-stage-board {
+  inline-size: 280px;
+  block-size: 280px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.em-stage-board.em-draggable { cursor: grab; touch-action: none; }
+.em-stage-board.em-draggable:active { cursor: grabbing; }
+.em-stage-source {
+  background-repeat: no-repeat;
+  image-rendering: auto;
+}
+/* The kit fades a not-ready primary to 55%; the recipe's pink not-ready
+   fill (#E999BE) is already the quiet version of the accent, so it keeps
+   full strength and stays legible. */
+.ss-primary[aria-disabled="true"] { opacity: 1; }
+
+.em-stage-note { color: var(--em-muted); font-size: var(--step--1, 14px); text-align: center; margin-block: 0; }
+
+/* The result: three size tiles at true relative scale, rising in. */
+.em-tiles { display: flex; align-items: flex-end; justify-content: center; gap: clamp(12px, 3vw, 22px); flex-wrap: wrap; }
+.em-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; animation: em-rise 0.4s ease both; }
+.em-tile:nth-child(2) { animation-delay: 0.07s; }
+.em-tile:nth-child(3) { animation-delay: 0.14s; }
+.em-tile-board { display: grid; place-items: center; }
+.em-tile-board img { display: block; image-rendering: pixelated; }
+.em-tile-label { font-size: var(--step--1, 14px); color: var(--em-muted); font-variant-numeric: tabular-nums; }
+@keyframes em-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Downloads under the tiles: one equal row of the three size files. */
+.em-downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+/* The 28px chat line: the emote in place, at chat size. */
+.em-chat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.em-chat-avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font: 700 13px/1 var(--font-body, Karla, sans-serif);
+}
+.em-chat-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-inline-size: 0; }
+.em-chat-handle { color: var(--secondary); font-weight: 700; }
+.em-chat-emote { width: 28px; height: 28px; image-rendering: pixelated; display: inline-block; }
+
+/* Working state: a readable progress bar under the input. */
+.em-progress { width: 100%; height: 8px; border-radius: 4px; background: var(--surface-alt); overflow: hidden; }
+.em-progress > span { display: block; height: 100%; background: var(--accent); transition: width 0.25s ease; }
+.em-working-line { display: flex; align-items: center; gap: 10px; }
+
+/* Errors land by the control that caused them. */
+.em-error { color: var(--em-error); font-weight: 600; margin-block: 0; }
+
+/* The loaded source row: chip + name, with Replace and Start over near it. */
+.em-source { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-inline-size: 0; }
+.em-source-chip {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  background-size: 8px 8px;
+}
+.em-source-chip img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.em-filechip { overflow-wrap: anywhere; color: var(--em-muted); font-size: var(--step--1, 14px); }
+
+/* The zoom slider (a kit Field row): custom track and thumb, value beside it. */
+.ss-field input[type="range"] {
+  appearance: none;
+  inline-size: 100%;
+  min-height: 44px;
+  background: transparent;
+  accent-color: var(--accent);
+}
+.ss-field input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--surface-alt); border: 1px solid var(--line); }
+.ss-field input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+.ss-field input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--surface-alt); border: 1px solid var(--line); }
+.ss-field input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+
+/* The dropzone's inner layout is the kit's (.ss-drop: grid, centred, 12rem
+   min, padding); the recipe paints its dashed accent edge. */
+
+/* The quiet sample action lives under the primary, never competing. */
+
+/* --------------------------------------------- the home page's sections */
+
+/* How-it-works uses the kit's Points (ordered); no custom step styles. */
+
+/* The spec table: a real table, lines only where tables have them. */
+.ss-scroll table { width: 100%; border-collapse: collapse; font-size: var(--step--1, 15px); }
+.ss-scroll th, .ss-scroll td { text-align: left; padding: 10px 16px; border-block-end: 1px solid var(--line); vertical-align: top; }
+.ss-scroll thead th { font-family: Fredoka, "Trebuchet MS", sans-serif; font-weight: 600; }
+.ss-scroll tbody tr:last-child th, .ss-scroll tbody tr:last-child td { border-block-end: 0; }
+.em-table-note { color: var(--em-muted); font-size: var(--step--1, 14px); margin-block: 10px 0; }
+
+/* The size-ladder artwork: one abstract SVG, true relative scale. */
+.em-ladder { margin-block: 0; }
+.em-ladder svg { width: 100%; height: auto; display: block; }
+.em-ladder figcaption { margin-block: 8px 0; color: var(--em-muted); font-size: var(--step--1, 14px); }
+
+/* The sample figure under the tool: original input, honest caption. */
+.em-sample { margin-block: 0; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.em-sample-src { flex: none; width: 96px; height: 96px; padding: 6px; }
+.em-sample-src img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.em-sample-body { max-width: 34rem; }
+.em-sample-body figcaption { margin-block: 6px 0; color: var(--em-muted); font-size: var(--step--1, 14px); }
+
+/* ------------------------------------------- one section edge, all pages */
+/* The kit centres long-form reading sections on wide screens; this site's
+   pages keep every section's box on the container's left edge instead, so
+   heading, prose, table, questions and closing share one line. Prose and
+   lists inside stay capped at the kit's reading measure. */
+main > .ss-section > .ss-container { grid-column: feature; inline-size: auto; margin-inline: 0; }
+main > .ss-section .ss-flow > .ss-faq { max-inline-size: var(--ss-measure, 80ch); }
+
+/* -------------------------------------------------------- legal pages */
+.em-legal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-inline-size: var(--ss-measure, 80ch); }
+.em-legal-list h3 { margin-block: 0 4px; font-size: 1.05rem; }
+.em-legal-list p { margin-block: 0; }
+.em-legal-meta { color: var(--em-muted); font-size: var(--step--1, 14px); margin-block: 0; }
+
+/* -------------------------------------------------------- contact form */
+/* The contact form's grid, inputs and focus rings are the kit's
+   (form[data-shipsite-contact]); labels, the optional mark and the primary
+   submit are ours. */
+form[data-shipsite-contact] label { font-weight: 600; }
+.em-optional { color: var(--em-muted); font-weight: 400; }
+form[data-shipsite-contact] button.ss-primary { border: 0; }
+.em-status { margin-block: 0; font-weight: 600; min-height: 1.3em; }
+.em-status[data-ok="true"] { color: var(--secondary); }
+.em-status[data-ok="false"] { color: var(--em-error); }
+.ss-primary:disabled, .ss-primary[aria-busy="true"] { cursor: progress; }
+.ss-primary:disabled { opacity: 0.85; }
+
+/* ------------------------------------------------------------- motion */
+@media (prefers-reduced-motion: reduce) {
+  section.ss-tool[data-state="working"] { animation: none; }
+  .em-tile { animation: none; }
+}
+
+/* ------------------------------------------------------------- phone */
+@media (max-width: 720px) {
+  .em-chat { flex-wrap: wrap; }
+  .em-sample { align-items: flex-start; }
+  .ss-scroll th, .ss-scroll td { padding-inline: 10px; }
+  .em-downloads { grid-template-columns: 1fr; }
+}
+
+/* The kit rules its FAQ like a contents list; the design system separates
+   sections by space, not lines. */
+.ss-faq { border-block-start: 0; gap: 10px; }
+:where(.ss-faq-item, main details:not([class], .ss-tool details)) { border-block-end: 0; }
+
+/* Reading lines keep to the measure everywhere in main. */
+main :where(p) { max-inline-size: 68ch; }
