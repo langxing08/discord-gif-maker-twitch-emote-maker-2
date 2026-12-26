@@ -1,0 +1,191 @@
+{
+  "title": "Twitch Emote Maker – Free, No Sign-Up, All Sizes at Once",
+  "description": "Turn any image into upload-ready Twitch emotes in your browser. All three required sizes in one ZIP download. Free, no sign-up, no watermark.",
+  "h1": "Twitch Emote Maker",
+  "heroText": "Drop in a picture and this twitch emote maker turns it into the files Twitch asks for when you upload an emote. Free to use, no account, no watermark — and your image is processed in your own browser, so nothing is sent to a server.",
+  "ctas": [
+    {
+      "label": "Make my emote",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From picture to upload-ready files",
+      "body": "One image in, one download out. The whole job takes about a minute.",
+      "steps": [
+        {
+          "title": "Add your image",
+          "body": "Use artwork you own or have permission to use — a face, a pet, an inside joke. A PNG with a transparent background keeps the edges clean."
+        },
+        {
+          "title": "Frame it in the square",
+          "body": "Emotes are square. Move and zoom your picture until the expression sits close to the center, where chat will actually see it."
+        },
+        {
+          "title": "Check it at chat size",
+          "body": "Emotes render tiny in a live chat. Look at the small preview before you commit, so a detail you love at full size does not turn into mush at 28 pixels."
+        },
+        {
+          "title": "Download one ZIP",
+          "body": "You get every required size as a separate PNG file in a single ZIP. Unzip it and match each file to the upload field on [Twitch's emote guidelines page](https://help.twitch.tv/s/article/emote-guidelines)."
+        }
+      ]
+    },
+    {
+      "id": "emote-sizes",
+      "title": "Every size Twitch asks for",
+      "body": "Twitch's [official emote guidelines](https://help.twitch.tv/s/article/emote-guidelines) set one static size set for manually uploaded emotes. This tool exports all of them from a single square crop, as transparent PNGs.",
+      "table": {
+        "caption": "Official Twitch image dimensions for static emotes",
+        "columns": [
+          "Asset",
+          "Small",
+          "Medium",
+          "Large",
+          "Format"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Static emote (manual upload)",
+              "28 × 28",
+              "56 × 56",
+              "112 × 112",
+              "PNG"
+            ],
+            "status": "working",
+            "recordKey": "twitch-static-emote-specs",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://help.twitch.tv/s/article/emote-guidelines"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "privacy",
+      "title": "Your images stay with you",
+      "body": "The tool runs in your browser. Your picture is never uploaded, stored or seen by anyone but you — close the tab and it is gone.",
+      "items": [
+        {
+          "title": "No uploads",
+          "body": "The cropping and sizing happen on your own device."
+        },
+        {
+          "title": "No account",
+          "body": "There is nothing to register, and nothing asks for your email."
+        },
+        {
+          "title": "No watermark",
+          "body": "The files you download are yours, clean and unmarked."
+        }
+      ]
+    },
+    {
+      "id": "get-started",
+      "title": "Make an emote now",
+      "body": "Your picture is one drop away from chat-ready."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Twitch Emote Maker really free?",
+      "answer": "Yes. Every export, every size, no cap and no sign-up. The site is supported by a few unobtrusive ads, which is why the tool itself costs nothing."
+    },
+    {
+      "question": "Do I need a Twitch account to use this?",
+      "answer": "No. You can build and download your emote files without logging in anywhere. You only sign in to Twitch itself when you upload the finished files on their Creator Dashboard."
+    },
+    {
+      "question": "How do I add the finished emotes to my channel?",
+      "answer": "Download the ZIP, unzip it, then open your Creator Dashboard and upload each PNG to the matching size field. Twitch reviews new emotes before they go live in your chat."
+    },
+    {
+      "question": "Is this site affiliated with Twitch or Discord?",
+      "answer": "No. Twitch Emote Maker is an independent, unofficial tool. The sizes and formats it exports follow Twitch's published emote guidelines, but the site is not endorsed by or connected to Twitch or Discord. Our [terms of use](/terms/) say more."
+    },
+    {
+      "question": "Something about my emote looks wrong. Can you help?",
+      "answer": "Yes — write to us through the form on our [contact page](/contact/). Tell us what image you started from, what you expected, and what you got, and we will look into it."
+    },
+    {
+      "question": "Do you use tracking cookies?",
+      "answer": "Only the cookies the page needs to work. There are no advertising or tracking cookies, and the [cookie notice](/cookies/) explains how to clear what is set."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Twitch Emote Maker",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "description": "Free browser tool that turns an image into upload-ready Twitch emote files at all required sizes (28, 56 and 112 px PNG in one ZIP), with no sign-up and no uploads.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Twitch Emote Maker"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Twitch Emote Maker really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every export, every size, no cap and no sign-up. The site is supported by a few unobtrusive ads, which is why the tool itself costs nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a Twitch account to use this?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can build and download your emote files without logging in anywhere. You only sign in to Twitch itself when you upload the finished files on their Creator Dashboard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I add the finished emotes to my channel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the ZIP, unzip it, then open your Creator Dashboard and upload each PNG to the matching size field. Twitch reviews new emotes before they go live in your chat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this site affiliated with Twitch or Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Twitch Emote Maker is an independent, unofficial tool. The sizes and formats it exports follow Twitch's published emote guidelines, but the site is not endorsed by or connected to Twitch or Discord."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Something about my emote looks wrong. Can you help?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — write to us through the form on our contact page. Tell us what image you started from, what you expected, and what you got, and we will look into it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you use tracking cookies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only the cookies the page needs to work. There are no advertising or tracking cookies."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

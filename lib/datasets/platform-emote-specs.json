@@ -1,0 +1,230 @@
+{
+ "collection": "platform-emote-specs",
+ "observedAt": "2026-12-26T09:26:28.933Z",
+ "recordCount": 22,
+ "records": [
+  {
+   "name": "Twitch Emote",
+   "fields": {
+    "required-sizes": "112×112, 56×56, 28×28",
+    "max-file-size": "1 MB (112px), 100 KB (56px), 25 KB (28px)",
+    "formats": "PNG, GIF",
+    "size-count": "three mandatory sizes (3x, 2x, 1x)",
+    "animated-support": "supported for Partners",
+    "affiliate-emote-slots": "1 by default",
+    "partner-emote-slots": "up to 60",
+    "review-time": "approved within 48 hours after upload",
+    "upload-path": "Twitch Creator Dashboard → Viewer Rewards → Emotes"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Twitch Badge",
+   "fields": {
+    "required-sizes": "72×72, 36×36, 18×18",
+    "max-file-size": "25 KB each",
+    "formats": "PNG"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "YouTube Emote",
+   "fields": {
+    "required-sizes": "112×112, 48×48",
+    "max-file-size": "1 MB",
+    "formats": "PNG, GIF"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Kick Emote",
+   "fields": {
+    "required-sizes": "500×500",
+    "max-file-size": "1 MB",
+    "formats": "PNG, GIF",
+    "animated-support": "static emotes only"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Discord Emoji",
+   "fields": {
+    "required-sizes": "128×128",
+    "max-file-size": "256 KB",
+    "formats": "PNG, GIF",
+    "animated-support": "supported with Nitro"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Discord Sticker",
+   "fields": {
+    "required-sizes": "320×320",
+    "max-file-size": "500 KB",
+    "formats": "PNG, APNG"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "BTTV Emote",
+   "fields": {
+    "required-sizes": "112×112, 56×56, 28×28",
+    "max-file-size": "1 MB",
+    "formats": "PNG, GIF",
+    "animated-support": "supported"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "FFZ Emote",
+   "fields": {
+    "required-sizes": "128×128, 64×64, 32×32",
+    "max-file-size": "1 MB",
+    "formats": "PNG, GIF",
+    "animated-support": "supported"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "7TV Emote",
+   "fields": {
+    "required-sizes": "128×128, 96×96, 64×64, 32×32",
+    "max-file-size": "1 MB",
+    "formats": "PNG, GIF, WEBP",
+    "animated-support": "supported"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Slack Emoji",
+   "fields": {
+    "required-sizes": "128×128",
+    "max-file-size": "128 KB",
+    "formats": "PNG, GIF",
+    "animated-support": "static emotes only"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Telegram Sticker",
+   "fields": {
+    "required-sizes": "512×512",
+    "max-file-size": "512 KB",
+    "formats": "PNG, WEBM",
+    "animated-support": "supported (WEBM for video stickers)"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Telegram Emoji",
+   "fields": {
+    "required-sizes": "100×100",
+    "max-file-size": "512 KB",
+    "formats": "PNG, WEBM",
+    "animated-support": "supported"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Twitch",
+   "fields": {
+    "type": "Emote",
+    "required-sizes": "112 112 56 56 28 28",
+    "max-file-size": "1 MB (112px), 100 KB (56px), 25 KB (28px)",
+    "formats": "PNG GIF"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "YouTube",
+   "fields": {
+    "type": "Emote",
+    "required-sizes": "112 112 48 48",
+    "max-file-size": "1 MB",
+    "formats": "PNG GIF"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Kick",
+   "fields": {
+    "type": "Emote",
+    "required-sizes": "500 500",
+    "max-file-size": "1 MB",
+    "formats": "PNG GIF"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Discord",
+   "fields": {
+    "type": "Emoji",
+    "required-sizes": "128 128",
+    "max-file-size": "256 KB",
+    "formats": "PNG GIF"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "BTTV",
+   "fields": {
+    "type": "Emote",
+    "required-sizes": "112 112 56 56 28 28",
+    "max-file-size": "1 MB",
+    "formats": "PNG GIF"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "FFZ",
+   "fields": {
+    "type": "Emote",
+    "required-sizes": "128 128 64 64 32 32",
+    "max-file-size": "1 MB",
+    "formats": "PNG GIF"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "7TV",
+   "fields": {
+    "type": "Emote",
+    "required-sizes": "128 128 96 96 64 64 32 32",
+    "max-file-size": "1 MB",
+    "formats": "PNG GIF WEBP"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Slack",
+   "fields": {
+    "type": "Emoji",
+    "required-sizes": "128 128",
+    "max-file-size": "128 KB",
+    "formats": "PNG GIF"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "Telegram",
+   "fields": {
+    "type": "Sticker",
+    "required-sizes": "512 512",
+    "max-file-size": "512 KB",
+    "formats": "PNG WEBM"
+   },
+   "sourceUrl": "https://kudos.tv/pages/twitch-emote-maker"
+  },
+  {
+   "name": "The right size. Every time.",
+   "fields": {
+    "asset": "Static emote Manual upload",
+    "small": "28 × 28",
+    "medium": "56 × 56",
+    "large": "112 × 112",
+    "format": "PNG"
+   },
+   "sourceUrl": "https://emotemint.com/"
+  }
+ ]
+}

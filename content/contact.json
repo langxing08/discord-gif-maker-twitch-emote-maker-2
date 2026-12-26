@@ -1,0 +1,58 @@
+{
+  "title": "Contact Twitch Emote Maker",
+  "description": "Write to Twitch Emote Maker about a result that looks wrong, a missing feature, or a privacy request. Every message through the form reaches the site's owner.",
+  "h1": "Contact Twitch Emote Maker",
+  "heroText": "This site is run by its owner, and the form below goes straight to them. Tell us what you need and include enough detail to act on.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "Most messages fall into one of these. Whichever it is, the more specific you are, the faster we can help.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what image you started from, what you expected, and what you got instead. If you can, attach the file you downloaded."
+        },
+        {
+          "title": "A missing feature or a suggestion",
+          "body": "Tell us the job you were trying to finish, not just the button you looked for. Real use cases decide what gets built next."
+        },
+        {
+          "title": "A privacy or deletion question",
+          "body": "Ask about anything in the [privacy policy](/privacy/). Because images are processed in your own browser, there is normally nothing stored for us to delete."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "This is an independent tool site, not Twitch support.",
+      "items": [
+        {
+          "title": "Your Twitch channel or upload review",
+          "body": "Questions about your channel, emote approval times or account issues go to Twitch's own support. We only make the files."
+        },
+        {
+          "title": "Artwork disputes",
+          "body": "We cannot judge or settle who owns an image. Only upload artwork you own or have permission to use."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Twitch Emote Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Twitch Emote Maker"
+    }
+  }
+}

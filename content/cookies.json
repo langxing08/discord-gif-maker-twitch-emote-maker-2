@@ -1,0 +1,44 @@
+{
+  "title": "Cookie Notice – Twitch Emote Maker",
+  "description": "Which cookies Twitch Emote Maker sets: only what the page needs to work. No advertising or tracking cookies.",
+  "h1": "Cookie Notice",
+  "heroText": "This site keeps cookies to the minimum the page needs to work.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookie-categories",
+      "title": "What is set",
+      "body": "Only essential cookies exist here.",
+      "items": [
+        {
+          "title": "Essential cookies",
+          "body": "These keep the page working as you use the tool. Without them the page cannot function, so they need no consent."
+        },
+        {
+          "title": "No advertising or tracking",
+          "body": "No analytics trackers, ad cookies or cross-site identifiers are set."
+        }
+      ]
+    },
+    {
+      "id": "withdrawal",
+      "title": "Withdrawing consent",
+      "body": "You can clear this site's cookies at any time in your browser settings. The tool keeps working in your browser either way."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice – Twitch Emote Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Twitch Emote Maker"
+    }
+  }
+}

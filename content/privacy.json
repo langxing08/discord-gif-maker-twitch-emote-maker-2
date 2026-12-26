@@ -1,0 +1,49 @@
+{
+  "title": "Privacy Policy – Twitch Emote Maker",
+  "description": "How Twitch Emote Maker handles what you give it: images are processed in your own browser and are never uploaded or stored.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what the site handles, where the work happens, and what you can ask us to do about it.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-handle",
+      "title": "What you give the tool",
+      "body": "The files, text and settings you enter are used only to do the job you asked for.",
+      "items": [
+        {
+          "title": "Where the work happens",
+          "body": "Your image is processed entirely in your own browser. It is not uploaded to a server, not kept after the request, and not visible to anyone but you."
+        },
+        {
+          "title": "Retention",
+          "body": "Nothing you give the tool is stored once you close or refresh the page."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site sets only the cookies the page needs to work. There are no advertising or tracking cookies, and our [cookie notice](/cookies/) lists what exists and how to clear it."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to reach us",
+      "body": "You can ask questions or make a privacy request through the form on our [contact page](/contact/). We answer every message."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy – Twitch Emote Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Twitch Emote Maker"
+    }
+  }
+}

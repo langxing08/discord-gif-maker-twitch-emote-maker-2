@@ -1,0 +1,59 @@
+{
+  "title": "Terms of Use – Twitch Emote Maker",
+  "description": "The rules for using Twitch Emote Maker: acceptable use, what the tool does not promise, and the limits of our liability.",
+  "h1": "Terms of Use",
+  "heroText": "By using this site you agree to the terms below. They are short on purpose.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool only for images you own or have permission to use.",
+      "items": [
+        {
+          "title": "Your artwork is your responsibility",
+          "body": "Do not upload material you have no right to use, and do not use the tool to make anything unlawful or harassing."
+        },
+        {
+          "title": "Independence",
+          "body": "This site is independent and is not affiliated with, endorsed by, or sponsored by Twitch, Discord, or any other brand it names. Platform names are used descriptively."
+        }
+      ]
+    },
+    {
+      "id": "warranty-and-liability",
+      "title": "No warranty, limited liability",
+      "body": "The tool is provided as is, without any promise of specific results.",
+      "items": [
+        {
+          "title": "What we do not promise",
+          "body": "We do not guarantee that every export is error-free or that any platform will accept a file. Always check the result before you upload it."
+        },
+        {
+          "title": "Liability",
+          "body": "To the extent the law allows, the site's owner is not liable for losses that come from using or being unable to use the tool."
+        }
+      ]
+    },
+    {
+      "id": "termination",
+      "title": "Changes and termination",
+      "body": "We may change or discontinue the tool at any time, and these terms may be updated. Continued use after a change means you accept it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use – Twitch Emote Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Twitch Emote Maker"
+    }
+  }
+}
