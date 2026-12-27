@@ -2,7 +2,7 @@
   "title": "Twitch Emote Maker – Free Browser Emote Creator",
   "description": "Turn any image into upload-ready Twitch, Discord and 7TV emotes in your browser. All sizes at once, free, no account, no watermark, nothing uploaded.",
   "brandName": "Twitch Emote Maker",
-  "domain": "discord-gif-maker-twitch-emote-maker-2.shipsite-preview.dev",
+  "domain": "emotemaker.org",
   "language": "en",
   "locales": [],
   "routes": [
@@ -573,7 +573,8 @@
   "footerNote": "Twitch Emote Maker is an independent tool, not affiliated with Twitch, Discord or 7TV. Emote requirements follow each platform's published specifications. Your images are processed in your own browser and never uploaded.",
   "attribution": false,
   "analyticsTags": {
-    "ga4": "G-9KK0EX6TF3"
+    "ga4": "G-9KK0EX6TF3",
+    "clarity": "zzmvermsns"
   },
   "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
