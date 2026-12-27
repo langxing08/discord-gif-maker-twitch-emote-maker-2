@@ -268,7 +268,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // else about the composition contract changes per locale.
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
-  const ga4Id = preview ? null : config.analyticsTags?.ga4 || null;
+  const analyticsTags = preview ? null : config.analyticsTags || null;
   // No analytics, ads, sign-in or checkout script, preview notice or skip
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
@@ -393,12 +393,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
-        {/* GA4 (owner requests orq_re5obvv1f8 / orq_r1apl7h01n): the standard
-            gtag.js snippet, read from the site's analyticsTags, mounted by a
-            client component that appends it to the head. On the production
-            site only — a preview build never reports. No id, no snippet.
-            lib/shipsite-events.ts reuses the same window.gtag. */}
-        {!preview && ga4Id ? <SiteAnalytics ga4={ga4Id} /> : null}
+        {/* Every analytics tag the site is configured with (GA4, Microsoft
+            Clarity, GTM, Cloudflare Web Analytics, Plausible), read from the
+            site's analyticsTags by one client component that renders nothing
+            and appends each tag to the head from a useEffect. Mounted once in
+            the rendered body; on the production build only — a preview build
+            never reports. lib/shipsite-events.ts reuses window.gtag and
+            window.clarity. */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
@@ -431,6 +432,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body data-composition="native-authored">
+        {analyticsTags ? <SiteAnalytics tags={analyticsTags} /> : null}
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
