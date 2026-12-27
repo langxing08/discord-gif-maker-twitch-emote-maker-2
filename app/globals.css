@@ -261,7 +261,10 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
 .ss-field input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
 
 /* The dropzone's inner layout is the kit's (.ss-drop: grid, centred, 12rem
-   min, padding); the recipe paints its dashed accent edge. */
+   min, padding); the recipe paints its dashed accent edge. The corners stay
+   square so the drop frame reads as a frame, not a card nested in the tool
+   card (specificity beats both the kit's and the recipe's .ss-drop radius). */
+.ss-tool .ss-drop { border-radius: 2px; }
 
 /* The quiet sample action lives under the primary, never competing. */
 
