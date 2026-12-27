@@ -57,11 +57,15 @@ function decodeImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
-export default function EmoteTool({ ui, sampleSrc, title, intro }: {
+export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twitch" }: {
   ui: UiStrings;
   sampleSrc: string;
   title: string;
   intro: string;
+  /** "discord" (the /discord-emoji-maker/ page): the primary action is the
+      Discord square export; the 28/56/112 set stays reachable as a quiet
+      switch. "twitch" (the home page) is unchanged. */
+  variant?: "twitch" | "discord";
 }) {
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState(0);
@@ -261,29 +265,6 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
     setPhase("idle");
   }, [clearResult]);
 
-  /** The sample: the same pipeline on the bundled picture, run on the spot. */
-  const runSample = useCallback(async () => {
-    if (sampleBusy || workingRef.current) return;
-    setSampleBusy(true);
-    try {
-      const response = await fetch(sampleSrc);
-      const blob = await response.blob();
-      const file = new File([blob], "emote-sample.png", { type: "image/png" });
-      const image = await loadFile(file);
-      await runNow(image);
-      resultRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
-    } catch {
-      // A failed sample run must always end in a visible error: fetch
-      // failures get the sample-load message; a decode failure already set
-      // its own more specific code inside loadFile, which stays. The loaded
-      // picture and edits are never touched by a failed run.
-      setErrorCode((code) => code ?? "sample-load");
-      setErrorText((text) => text ?? ui.errSampleLoad);
-      setPhase("error");
-    }
-    setSampleBusy(false);
-  }, [loadFile, runNow, sampleBusy, sampleSrc]);
-
   /** One framed square at `size`, drawn through a smaller `draft` when
       Discord's size limit needs the PNG compressed (the draft sheds detail
       and bytes). Every export is awaited before its caller reports success. */
@@ -367,6 +348,30 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       setDiscordBusy(false);
     }
   }, [drawSquare, offset, trackUrl, ui, zoom]);
+
+  /** The sample: the same pipeline on the bundled picture, run on the spot. */
+  const runSample = useCallback(async (kind: "emotes" | "discord" = "emotes") => {
+    if (sampleBusy || workingRef.current) return;
+    setSampleBusy(true);
+    try {
+      const response = await fetch(sampleSrc);
+      const blob = await response.blob();
+      const file = new File([blob], "emote-sample.png", { type: "image/png" });
+      await loadFile(file);
+      if (kind === "discord") await runDiscord();
+      else await runNow(sourceRef.current ?? undefined);
+      resultRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+    } catch {
+      // A failed sample run must always end in a visible error: fetch
+      // failures get the sample-load message; a decode failure already set
+      // its own more specific code inside loadFile, which stays. The loaded
+      // picture and edits are never touched by a failed run.
+      setErrorCode((code) => code ?? "sample-load");
+      setErrorText((text) => text ?? ui.errSampleLoad);
+      setPhase("error");
+    }
+    setSampleBusy(false);
+  }, [loadFile, runDiscord, runNow, sampleBusy, sampleSrc]);
 
   /** Drag the framed picture to move it inside the square. */
   const onPanStart = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
@@ -453,22 +458,46 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       ) : null}
       {ready ? <p className="ss-hint">{ui.dragHint}</p> : null}
       <PrimaryAction
-        data-jtbd-action="emote-export"
+        data-jtbd-action={variant === "discord" ? "discord-export" : "emote-export"}
         data-state={phase}
         aria-busy={phase === "working" || undefined}
-        onClick={() => { void (ready ? runNow() : runSample()).catch(() => {
-          // The action handler never swallows a rejection: a run that throws
-          // without setting its own terminal state still lands on "error".
-          if (phaseRef.current !== "error") {
-            setErrorCode("unknown");
-            setErrorText(ui.errUnknown);
-            setPhase("error");
-          }
-        }); }}
+        onClick={() => {
+          const run = ready
+            ? (variant === "discord" ? runDiscord() : runNow())
+            : runSample(variant === "discord" ? "discord" : "emotes");
+          void run.catch(() => {
+            // The action handler never swallows a rejection: a run that throws
+            // without setting its own terminal state still lands on "error".
+            if (phaseRef.current !== "error") {
+              setErrorCode("unknown");
+              setErrorText(ui.errUnknown);
+              setPhase("error");
+            }
+          });
+        }}
       >
-        {phase === "working" ? ui.workingLine : ui.makeEmotes}
+        {variant === "discord"
+          ? (phase === "working" || discordBusy ? ui.discordWorking : ui.discordPreset)
+          : (phase === "working" ? ui.workingLine : ui.makeEmotes)}
       </PrimaryAction>
-      {ready ? (
+      {ready && variant === "discord" ? (
+        <button
+          type="button"
+          className="ss-secondary"
+          data-jtbd-action="emote-export"
+          data-state={phase}
+          onClick={() => { void runNow().catch(() => {
+            if (phaseRef.current !== "error") {
+              setErrorCode("unknown");
+              setErrorText(ui.errUnknown);
+              setPhase("error");
+            }
+          }); }}
+        >
+          {ui.makeEmotes}
+        </button>
+      ) : null}
+      {ready && variant === "twitch" ? (
         <button
           type="button"
           className="ss-secondary em-discord-btn"
@@ -561,7 +590,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
         <figure className="em-sample" data-shipsite-sample>
           <img className="em-sample-src em-checker" src={sampleSrc} alt={ui.sampleAlt} />
           <div className="em-sample-body">
-            <button type="button" className="ss-secondary" onClick={runSample} aria-busy={sampleBusy || undefined}>
+            <button type="button" className="ss-secondary" onClick={() => { void runSample(variant === "discord" ? "discord" : "emotes"); }} aria-busy={sampleBusy || undefined}>
               {ui.sampleFigureAction}
             </button>
             <figcaption>{ui.sampleCaption}</figcaption>

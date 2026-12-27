@@ -58,6 +58,8 @@ const primary = {
   sampleCaption: "Sample image drawn for this site and released into the public domain — any use permitted, no attribution required.",
   sampleFigureAction: "Make this sample's emotes",
   sampleAlt: "The sample picture: a blocky magenta emote face on a transparent background",
+  backToTool: "Back to the Discord emoji maker",
+  discordSquareCaption: "The 128 × 128 square every Discord emoji sits in, drawn at true scale on the transparency checkerboard.",
 
   // the home page's own furniture
   sizesCheckedOn: "Sizes and limits checked {date} against each platform's published requirements.",

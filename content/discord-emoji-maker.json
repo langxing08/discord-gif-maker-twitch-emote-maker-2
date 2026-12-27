@@ -1,0 +1,75 @@
+{
+  "title": "Discord Emoji Maker – One Image, Upload-Ready PNG",
+  "description": "Turn any picture into a Discord-upload-ready static emoji PNG right in your browser. Drop an image, frame the square, download the exact size Discord asks for.",
+  "h1": "Discord Emoji Maker",
+  "heroText": "Drop a picture, get Discord's static emoji PNG. The square-crop engine on this page is preset for Discord's emoji spec: frame your image, download a transparent PNG at the exact size and weight Discord asks for, and upload it straight to a server. Nothing leaves your device.",
+  "ctas": [
+    {
+      "label": "Twitch emote maker",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "spec",
+      "title": "The Discord emoji size and file cap, from Discord's own documentation",
+      "body": "Discord's official emoji documentation asks two things of every custom emoji: an image of 128×128 pixels, and a file no heavier than 256 KB. Both figures were verified against Discord's official emoji support page on 2026-12-26, and the checked date on this page always reflects the most recent verification — if Discord ever changes the spec, this section is updated before anything else. The tool above ships preset to those exact figures: its square crop exports at 128×128 and the downloaded PNG is a format and weight that clears the file cap, so what you download is what Discord accepts, with no second resizing or compressing step on your side."
+    },
+    {
+      "id": "steps",
+      "title": "Three steps, one file",
+      "body": "The whole job happens in the tool at the top of this page, in your browser — there is no account, no upload to a server and no watermark between your picture and your file.",
+      "items": [
+        {
+          "title": "Drop a picture",
+          "body": "Drag any photo or graphic onto the canvas, or click to pick one from your device. A photo of a face, a pet, a logo or a drawing all work — the tool takes the image as it is."
+        },
+        {
+          "title": "Frame the square",
+          "body": "Drag and zoom until your subject sits inside the square crop, the shape Discord displays every emoji in. What falls outside the square stays transparent in the export."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "One click exports your framed image as a transparent PNG at the size Discord's documentation asks for. The file saves straight to your device, ready to upload."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A worked example you can edit right now",
+      "body": "The tool loads with a real sample photo already in place, so you can watch the full journey before touching your own image. The picture sits on the canvas; the square crop is dragged until the subject's face fills the frame, with the corners of the square falling away to transparent. Hit download and the result appears as the finished file at its exported size: a crisp 128×128 PNG, light enough to clear the cap, with soft transparent edges where the square cuts nothing away. That file on your disk is exactly the file you will hand to Discord. When you are done looking, clear the sample and drop your own picture in — the sample is fully editable and nothing about the steps changes."
+    },
+    {
+      "id": "upload",
+      "title": "Where the file goes in Discord",
+      "body": "Discord's own interface is where your finished PNG lands. Open the server you want the emoji on, click the server name at the top of the channel list, choose Server Settings, then open the Emoji section and select Upload Emoji. Pick the file you downloaded, give the emoji a name of at least two characters, and save — it appears in that server's emoji picker, usable by everyone in it as :name:. This path is described as it appears in Discord's own interface and documentation. Twitch Emote Maker is an independent tool and is not made by, affiliated with, sponsored by or endorsed by Discord. Discord and its logo are trademarks of Discord Inc."
+    },
+    {
+      "id": "start",
+      "title": "Make your Discord emoji",
+      "body": "That is the entire task: one picture, one square, one PNG, one upload. Scroll back to the tool, drop your picture into the Discord emoji maker and download your file — the preset is already set to Discord's spec, so the only decision left is what the emoji shows."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will my emoji keep a transparent background?",
+      "answer": "Yes. The download is a transparent PNG: everything outside your square crop stays transparent, and any transparency already in your original image is carried through. Discord renders emoji on any chat background, so the transparent edges are what make it sit cleanly in a message."
+    },
+    {
+      "question": "What is the Discord emoji upload size and file cap?",
+      "answer": "The figures come straight from Discord's official emoji documentation and are listed, with the date they were last verified, in the spec section above. The tool's preset matches them exactly, so a file you download here uploads without being resized or recompressed first."
+    },
+    {
+      "question": "Does this make a static or an animated emoji?",
+      "answer": "The tool produces a Discord static emoji PNG. Animated emojis are a separate Discord upload type with their own file requirements, so a still picture is the right input here — nothing is animated, faked or approximated. If you want movement, that is a different tool and a different file."
+    },
+    {
+      "question": "Can I use a discord emote png made here on Twitch too?",
+      "answer": "The downloaded file is an ordinary PNG, so nothing stops you from reusing the artwork — but Twitch's emote spec asks for a set of three pixel sizes rather than Discord's single square. To make discord emojis for Discord and a compliant Twitch set from the same picture, run the image through the Twitch emote maker on the home page as well."
+    },
+    {
+      "question": "Do I need an account or any software to make discord emojis here?",
+      "answer": "No. The tool runs entirely in your browser, is free without an account, and never sends your picture to a server — the crop and export happen on your own device, and there is no watermark on the finished file."
+    }
+  ]
+}

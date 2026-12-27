@@ -154,12 +154,27 @@
       "copyContractRef": "copy:8c254d7fabff8cc18843dc00b9ef80642cbadf917636069873d17d5fb31f255c",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/discord-emoji-maker/",
+      "contentKey": "discord-emoji-maker",
+      "role": "tool_variant",
+      "title": "Discord Emoji Maker – One Image, Upload-Ready PNG",
+      "description": "Turn any picture into a Discord-upload-ready static emoji PNG right in your browser. Drop an image, frame the square, download the exact size Discord asks for.",
+      "index": true,
+      "navLabel": "Discord emoji maker",
+      "lastModified": "2026-12-27",
+      "canonical": "/discord-emoji-maker/"
     }
   ],
   "nav": [
     {
       "label": "Emote Maker",
       "href": "/"
+    },
+    {
+      "label": "Discord emoji maker",
+      "href": "/discord-emoji-maker/"
     }
   ],
   "navGroups": [],
@@ -540,6 +555,10 @@
         {
           "label": "Twitch Emote Maker",
           "href": "/"
+        },
+        {
+          "label": "Discord Emoji Maker",
+          "href": "/discord-emoji-maker/"
         }
       ]
     },

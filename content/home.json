@@ -117,7 +117,7 @@
     },
     {
       "question": "Is this site affiliated with Twitch or Discord?",
-      "answer": "No. Twitch Emote Maker is an independent, unofficial tool. The sizes and formats it exports follow Twitch's published emote guidelines, but the site is not endorsed by or connected to Twitch or Discord. Our [terms of use](/terms/) say more."
+      "answer": "No. Twitch Emote Maker is an independent, unofficial tool. The sizes and formats it exports follow Twitch's published emote guidelines, but the site is not endorsed by or connected to Twitch or Discord. Want the same picture sized for Discord instead? The [Discord emoji maker](/discord-emoji-maker/) exports its exact 128 × 128 PNG. Our [terms of use](/terms/) say more."
     },
     {
       "question": "Something about my emote looks wrong. Can you help?",
