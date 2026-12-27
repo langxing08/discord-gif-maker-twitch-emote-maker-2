@@ -69,6 +69,11 @@
       }
     },
     {
+      "id": "resize-existing",
+      "title": "Resize an existing image or emote",
+      "body": "Already have the artwork — a finished PNG, a commission, a sticker you use everywhere? This twitch emote resizer takes the image you already have and exports the exact set: 28 × 28, 56 × 56 and 112 × 112, each a transparent PNG, packed into one ZIP. The flow is the same as making an emote from scratch: drop the file in, frame the square, glance at the small-size preview, download. Since the resizing runs entirely in your browser, a commissioned piece never leaves your device. For the sharpest large file, start from an image at least 112 pixels on its longer side — anything smaller is upscaled and softens. [Open the tool](#tool) and your first resized set takes under a minute."
+    },
+    {
       "id": "privacy",
       "title": "Your images stay with you",
       "body": "The tool runs in your browser. Your picture is never uploaded, stored or seen by anyone but you — close the tab and it is gone.",
@@ -105,6 +110,10 @@
     {
       "question": "How do I add the finished emotes to my channel?",
       "answer": "Download the ZIP, unzip it, then open your Creator Dashboard and upload each PNG to the matching size field. Twitch reviews new emotes before they go live in your chat."
+    },
+    {
+      "question": "Can I resize an existing emote?",
+      "answer": "Yes. The tool works on any image you already have, including emotes you made elsewhere: drop the file in, frame it in the square, and download the full 28 × 28, 56 × 56 and 112 × 112 set as transparent PNGs in one ZIP. For the sharpest results, start from an image at least 112 pixels on its longer side — smaller sources are upscaled and lose a little detail."
     },
     {
       "question": "Is this site affiliated with Twitch or Discord?",
@@ -158,6 +167,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Download the ZIP, unzip it, then open your Creator Dashboard and upload each PNG to the matching size field. Twitch reviews new emotes before they go live in your chat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I resize an existing emote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool works on any image you already have, including emotes you made elsewhere: drop the file in, frame it in the square, and download the full 28 × 28, 56 × 56 and 112 × 112 set as transparent PNGs in one ZIP. For the sharpest results, start from an image at least 112 pixels on its longer side — smaller sources are upscaled and lose a little detail."
             }
           },
           {

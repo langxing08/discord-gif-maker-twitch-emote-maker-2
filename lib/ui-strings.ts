@@ -72,6 +72,8 @@ const primary = {
   errSampleLoad: "The sample picture could not load — check your connection and try again.",
   errZip: "The ZIP could not be packed in this browser — download the sizes one by one instead.",
   errUnknown: "Something went wrong making the emotes. Try again.",
+  errTimeout: "The export took too long and was stopped — check your connection, then run it again.",
+  errNoImage: "Choose a picture first — the export needs an image to frame.",
 
   // contact form
   contactFormTitle: "Your message",
