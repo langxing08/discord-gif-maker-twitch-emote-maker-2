@@ -571,7 +571,9 @@
     }
   ],
   "footerNote": "Twitch Emote Maker is an independent tool, not affiliated with Twitch, Discord or 7TV. Emote requirements follow each platform's published specifications. Your images are processed in your own browser and never uploaded.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-9KK0EX6TF3"
-  }
+  },
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
