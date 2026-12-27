@@ -90,6 +90,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
   const phaseRef = useRef(phase);
   const resultRef = useRef<HTMLDivElement>(null);
   const createdUrls = useRef<string[]>([]);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { phaseRef.current = phase; }, [phase]);
 
@@ -109,6 +110,52 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
     }, 8000);
     return () => window.clearTimeout(timer);
   }, [phase, ui]);
+
+  // Hydration-independent fallback: a click on the primary action must always
+  // move data-state. If 1.5s after a click the button still carries no
+  // terminal or working state (React's handler never fired — hydration
+  // delayed), this DOM-side listener takes over: it marks the button
+  // "working", tries a synthetic click (which fires the React handler once
+  // hydration has landed), and if the state is still stuck after another 1.5s
+  // sets "error" with a visible retry note. The attribute is never left
+  // without a value.
+  useEffect(() => {
+    const root = rootRef.current;
+    const button = root?.querySelector<HTMLButtonElement>("button.ss-primary");
+    if (!root || !button) return;
+    let settle: number | undefined;
+    const clear = () => {
+      if (settle !== undefined) window.clearTimeout(settle);
+      settle = undefined;
+      delete button.dataset.fallbackArmed;
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || (target !== button && !button.contains(target))) return;
+      if (button.dataset.fallbackArmed === "1") return;
+      button.dataset.fallbackArmed = "1";
+      settle = window.setTimeout(() => {
+        const state = button.getAttribute("data-state");
+        if (state === "success" || state === "error" || state === "working") { clear(); return; }
+        button.setAttribute("data-state", "working");
+        button.click();
+        settle = window.setTimeout(() => {
+          const state2 = button.getAttribute("data-state");
+          if (state2 !== "success" && state2 !== "error") {
+            button.setAttribute("data-state", "error");
+            const note = root.querySelector<HTMLElement>("#em-retry-note");
+            if (note) note.hidden = false;
+          }
+          clear();
+        }, 1500);
+      }, 1500);
+    };
+    root.addEventListener("click", onClick, true);
+    return () => {
+      root.removeEventListener("click", onClick, true);
+      clear();
+    };
+  }, []);
 
   const trackUrl = useCallback((url: string) => {
     createdUrls.current.push(url);
@@ -180,7 +227,13 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
       setPhase("error");
       return;
     }
-    if (workingRef.current) return;
+    if (workingRef.current) {
+      if (phaseRef.current === "working") return; // genuinely in flight — the watchdog owns it
+      setErrorCode("unknown");
+      setErrorText(ui.errUnknown);
+      setPhase("error");
+      return;
+    }
 
     workingRef.current = true;
     // A Discord export framed with older zoom/pan settings is stale: drop it.
@@ -311,8 +364,25 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
       encoder confirmed over it at every draft. */
   const runDiscord = useCallback(async () => {
     const image = sourceRef.current;
-    if (!image || workingRef.current) {
-      if (!image) inputRef.current?.click();
+    if (!image) {
+      // No picture to frame: open the picker for the visitor AND still land
+      // the button on a terminal state — never a silent early-return.
+      setErrorCode("no_image");
+      setErrorText(ui.errNoImage);
+      setPhase("error");
+      inputRef.current?.click();
+      return;
+    }
+    // A stale busy flag from a run that never settled must not strand the
+    // button: clear it when no "working" phase backs it. A click while a run
+    // is genuinely in flight is owned by the watchdog; anything else still
+    // lands on a terminal state.
+    if (workingRef.current && phaseRef.current !== "working") workingRef.current = false;
+    if (workingRef.current) {
+      if (phaseRef.current === "working") return;
+      setErrorCode("unknown");
+      setErrorText(ui.errUnknown);
+      setPhase("error");
       return;
     }
     workingRef.current = true;
@@ -351,7 +421,18 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
 
   /** The sample: the same pipeline on the bundled picture, run on the spot. */
   const runSample = useCallback(async (kind: "emotes" | "discord" = "emotes") => {
-    if (sampleBusy || workingRef.current) return;
+    // A stale busy flag from a run that never settled must not strand the
+    // button: clear it when no "working" phase backs it. Any blocked click
+    // still lands on a terminal state — a run genuinely in flight is owned
+    // by the watchdog; everything else becomes a visible error.
+    if (workingRef.current && phaseRef.current !== "working") workingRef.current = false;
+    if (sampleBusy || workingRef.current) {
+      if (phaseRef.current === "working") return;
+      setErrorCode("unknown");
+      setErrorText(ui.errUnknown);
+      setPhase("error");
+      return;
+    }
     setSampleBusy(true);
     try {
       const response = await fetch(sampleSrc);
@@ -371,7 +452,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
       setPhase("error");
     }
     setSampleBusy(false);
-  }, [loadFile, runDiscord, runNow, sampleBusy, sampleSrc]);
+  }, [loadFile, runDiscord, runNow, sampleBusy, sampleSrc, ui]);
 
   /** Drag the framed picture to move it inside the square. */
   const onPanStart = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
@@ -462,12 +543,23 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
         data-state={phase}
         aria-busy={phase === "working" || undefined}
         onClick={() => {
+          // Synchronous terminal path: the state moves on this click
+          // itself, before any await, so the attribute always changes
+          // immediately even if the async body stalls — the 8s watchdog
+          // then guarantees "error". The run functions run after the
+          // state is set so their own error branches (last set wins)
+          // overwrite it in the same tick when they short-circuit.
+          setErrorText(null);
+          setErrorCode(null);
+          if (ready && variant === "discord") setDiscordBusy(true);
+          if (!ready) setSampleBusy(true);
+          setPhase("working");
           const run = ready
             ? (variant === "discord" ? runDiscord() : runNow())
             : runSample(variant === "discord" ? "discord" : "emotes");
           void run.catch(() => {
-            // The action handler never swallows a rejection: a run that throws
-            // without setting its own terminal state still lands on "error".
+            // The action handler never swallows a rejection: land on the
+            // terminal error unless the run already reported one.
             if (phaseRef.current !== "error") {
               setErrorCode("unknown");
               setErrorText(ui.errUnknown);
@@ -504,7 +596,13 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
           data-jtbd-action="discord-export"
           data-state={discordBusy ? "working" : discord ? "success" : "idle"}
           aria-busy={discordBusy || undefined}
-          onClick={() => { void runDiscord().catch(() => {}); }}
+          onClick={() => { void runDiscord().catch(() => {
+            if (phaseRef.current !== "error") {
+              setErrorCode("unknown");
+              setErrorText(ui.errUnknown);
+              setPhase("error");
+            }
+          }); }}
         >
           {discordBusy ? ui.discordWorking : ui.discordPreset}
         </button>
@@ -517,6 +615,9 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
         </div>
       ) : null}
       {errorText ? <p className="em-error">{errorText}</p> : null}
+      {/* Hydration fallback target: the DOM-side listener (pre-hydration)
+          unhides this when even the synthetic retry could not settle a run. */}
+      <p id="em-retry-note" className="em-error" hidden>{ui.errUnknown}</p>
     </>
   );
 
@@ -573,6 +674,12 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
           </a>
         </div>
       ) : null}
+      {phase === "error" ? <p className="em-error" data-state="error">{errorText ?? ui.errUnknown}</p> : null}
+    </div>
+  ) : phase === "error" ? (
+    <div className="em-stage" ref={resultRef} data-tool-output="" data-state="error">
+      {preview}
+      <p className="em-error" data-state="error">{errorText ?? ui.errUnknown}</p>
     </div>
   ) : ready ? (
     <div className="em-stage">
@@ -598,7 +705,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twit
         </figure>
       }
     >
-      <div data-capability="emote-export" data-operation="file-transform">
+      <div ref={rootRef} data-capability="emote-export" data-operation="file-transform">
         <ToolFrame id="emote-maker" label={ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
       </div>
     </HeroTool>
