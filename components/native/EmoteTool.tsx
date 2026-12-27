@@ -83,8 +83,28 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
   const inputRef = useRef<HTMLInputElement>(null);
   const sourceRef = useRef<HTMLImageElement | null>(null);
   const workingRef = useRef(false);
+  const phaseRef = useRef(phase);
   const resultRef = useRef<HTMLDivElement>(null);
   const createdUrls = useRef<string[]>([]);
+
+  useEffect(() => { phaseRef.current = phase; }, [phase]);
+
+  // Watchdog: a run whose promise never settles must not leave the button
+  // spinning with no feedback. Whenever the phase becomes "working", an
+  // 8-second timer turns a still-"working" phase into a visible, retryable
+  // error (a successful or failed run clears the timer by leaving the phase).
+  useEffect(() => {
+    if (phase !== "working") return;
+    const timer = window.setTimeout(() => {
+      workingRef.current = false;
+      setSampleBusy(false);
+      setDiscordBusy(false);
+      setErrorCode("timeout");
+      setErrorText(ui.errTimeout);
+      setPhase("error");
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [phase, ui]);
 
   const trackUrl = useCallback((url: string) => {
     createdUrls.current.push(url);
@@ -147,10 +167,17 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
   /** The real pipeline: draw 112 / 56 / 28, then pack the ZIP. */
   const runNow = useCallback(async (source?: HTMLImageElement) => {
     const image = source ?? sourceRef.current;
-    if (!image || workingRef.current) {
-      if (!image) inputRef.current?.click();
+    // A stale run that never settled leaves workingRef true with no "working"
+    // phase behind it: clear it so the next click can start.
+    if (workingRef.current && phaseRef.current !== "working") workingRef.current = false;
+    if (!image) {
+      setErrorCode("no_image");
+      setErrorText(ui.errNoImage);
+      setPhase("error");
       return;
     }
+    if (workingRef.current) return;
+
     workingRef.current = true;
     // A Discord export framed with older zoom/pan settings is stale: drop it.
     // An export made under the current framing survives the re-run.
@@ -246,14 +273,13 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       await runNow(image);
       resultRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
     } catch {
-      // The sample fetch failing (offline, missing asset) is a load failure,
-      // not a bad file: name it as such. A decode failure already set its own
-      // code inside loadFile, and the loaded picture and edits stay untouched.
-      if (!sourceRef.current) {
-        setErrorCode("sample-load");
-        setErrorText(ui.errSampleLoad);
-        setPhase("error");
-      }
+      // A failed sample run must always end in a visible error: fetch
+      // failures get the sample-load message; a decode failure already set
+      // its own more specific code inside loadFile, which stays. The loaded
+      // picture and edits are never touched by a failed run.
+      setErrorCode((code) => code ?? "sample-load");
+      setErrorText((text) => text ?? ui.errSampleLoad);
+      setPhase("error");
     }
     setSampleBusy(false);
   }, [loadFile, runNow, sampleBusy, sampleSrc]);
@@ -430,7 +456,15 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
         data-jtbd-action="emote-export"
         data-state={phase}
         aria-busy={phase === "working" || undefined}
-        onClick={() => { void (ready ? runNow() : runSample()).catch(() => {}); }}
+        onClick={() => { void (ready ? runNow() : runSample()).catch(() => {
+          // The action handler never swallows a rejection: a run that throws
+          // without setting its own terminal state still lands on "error".
+          if (phaseRef.current !== "error") {
+            setErrorCode("unknown");
+            setErrorText(ui.errUnknown);
+            setPhase("error");
+          }
+        }); }}
       >
         {phase === "working" ? ui.workingLine : ui.makeEmotes}
       </PrimaryAction>

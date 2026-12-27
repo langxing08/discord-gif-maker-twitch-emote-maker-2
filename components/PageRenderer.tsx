@@ -10,6 +10,7 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import SiteAnalytics from "./SiteAnalytics";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 // A late import can fail during export. Capture edits before handlers clear
@@ -267,6 +268,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // else about the composition contract changes per locale.
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
+  const ga4Id = preview ? null : config.analyticsTags?.ga4 || null;
   // No analytics, ads, sign-in or checkout script, preview notice or skip
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
@@ -391,6 +393,12 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
+        {/* GA4 (owner requests orq_re5obvv1f8 / orq_r1apl7h01n): the standard
+            gtag.js snippet, read from the site's analyticsTags, mounted by a
+            client component that appends it to the head. On the production
+            site only — a preview build never reports. No id, no snippet.
+            lib/shipsite-events.ts reuses the same window.gtag. */}
+        {!preview && ga4Id ? <SiteAnalytics ga4={ga4Id} /> : null}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
