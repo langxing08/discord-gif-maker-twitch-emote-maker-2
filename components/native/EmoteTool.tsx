@@ -569,7 +569,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
         </figure>
       }
     >
-      <div data-capability="emote-export" data-operation="file-transform">
+      <div data-capability="emote-export" data-operation="file-transform" data-state={phase} data-error={phase === "error" ? (errorCode ?? "error") : undefined}>
         <ToolFrame id="emote-maker" label={ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
       </div>
     </HeroTool>
