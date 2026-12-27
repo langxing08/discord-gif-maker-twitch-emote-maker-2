@@ -16,6 +16,8 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
  */
 
 const SIZES = [112, 56, 28] as const;
+/** 7TV's recommended emote size: one 256 × 256 square, exported as a single PNG. */
+const SEVENTV_SIZE = 256;
 const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPT = "image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp";
 const PREVIEW = 280;
@@ -57,12 +59,16 @@ function decodeImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
-export default function EmoteTool({ ui, sampleSrc, title, intro }: {
+export default function EmoteTool({ ui, sampleSrc, title, intro, variant = "twitch" }: {
   ui: UiStrings;
   sampleSrc: string;
   title: string;
   intro: string;
+  /** "sevenTv" exports one 256 px PNG (7TV's recommended emote size);
+      the default keeps the three-size Twitch ZIP. */
+  variant?: "twitch" | "sevenTv";
 }) {
+  const sevenTv = variant === "sevenTv";
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState(0);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
@@ -191,7 +197,8 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
     setProgress(8);
     try {
       const made: Tile[] = [];
-      for (const size of SIZES) {
+      const sizes = sevenTv ? [SEVENTV_SIZE] : SIZES;
+      for (const size of sizes) {
         const canvas = document.createElement("canvas");
         canvas.width = size;
         canvas.height = size;
@@ -207,19 +214,22 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
         });
         made.push({ size, url: trackUrl(URL.createObjectURL(blob)), blob });
         setTiles([...made]);
-        setProgress(10 + Math.round(((made.length) / SIZES.length) * 50));
+        setProgress(10 + Math.round(((made.length) / sizes.length) * 50));
       }
-      let packed: { url: string; name: string } | null = null;
-      try {
-        const stem = fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "emote";
-        const files: Record<string, Uint8Array> = {};
-        for (const tile of made) files[`${stem}-${tile.size}.png`] = new Uint8Array(await tile.blob.arrayBuffer());
-        const zipped = zipSync(files, { level: 0 });
-        packed = { url: trackUrl(URL.createObjectURL(new Blob([zipped], { type: "application/zip" }))), name: `${stem}-emotes.zip` };
-        setZip(packed);
-        setZipFailed(false);
-      } catch {
-        setZipFailed(true);
+      // The Twitch preset packs the ZIP; the 7TV variant ships one PNG and skips it.
+      if (!sevenTv) {
+        let packed: { url: string; name: string } | null = null;
+        try {
+          const stem = fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "emote";
+          const files: Record<string, Uint8Array> = {};
+          for (const tile of made) files[`${stem}-${tile.size}.png`] = new Uint8Array(await tile.blob.arrayBuffer());
+          const zipped = zipSync(files, { level: 0 });
+          packed = { url: trackUrl(URL.createObjectURL(new Blob([zipped], { type: "application/zip" }))), name: `${stem}-emotes.zip` };
+          setZip(packed);
+          setZipFailed(false);
+        } catch {
+          setZipFailed(true);
+        }
       }
       setProgress(100);
       setPhase("success");
@@ -230,7 +240,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
     } finally {
       workingRef.current = false;
     }
-  }, [fileName, offset, trackUrl, ui, zoom]);
+  }, [fileName, offset, sevenTv, trackUrl, ui, zoom]);
 
   const onPick = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -418,6 +428,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
   })();
 
   const ready = Boolean(sourceUrl);
+  const stem = fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "emote";
 
   const inputPart = (
     <>
@@ -493,18 +504,23 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
 
   const resultPart = tiles?.length || discord ? (
     <div className="em-stage" ref={resultRef} data-tool-output="" data-state={phase}>
-      {zip && !zipFailed ? <p className="em-done" data-state="success">{ui.downloadReady}</p> : null}
+      {zip && !zipFailed ? <p className="em-done" data-state="success">{ui.downloadReady}</p>
+        : sevenTv && tiles?.length ? <p className="em-done" data-state="success">{ui.downloadReady}</p> : null}
       {tiles?.length ? (
         <>
-          <p className="ss-hint">{ui.chatLineLabel}</p>
-          <div className="em-chat">
-            <span className="em-chat-avatar" aria-hidden="true">m</span>
-            <span className="em-chat-line">
-              <span className="em-chat-handle">{ui.chatHandle}:</span>
-              <span>{ui.chatMessage}</span>
-              <img className="em-chat-emote" src={tiles.find((tile) => tile.size === 28)?.url} alt={formatMessage(ui.tileLabel, { size: 28 })} />
-            </span>
-          </div>
+          {tiles.some((tile) => tile.size === 28) ? (
+            <>
+              <p className="ss-hint">{ui.chatLineLabel}</p>
+              <div className="em-chat">
+                <span className="em-chat-avatar" aria-hidden="true">m</span>
+                <span className="em-chat-line">
+                  <span className="em-chat-handle">{ui.chatHandle}:</span>
+                  <span>{ui.chatMessage}</span>
+                  <img className="em-chat-emote" src={tiles.find((tile) => tile.size === 28)?.url} alt={formatMessage(ui.tileLabel, { size: 28 })} />
+                </span>
+              </div>
+            </>
+          ) : null}
           <div className="em-tiles">
             {[...tiles].reverse().map((tile) => (
               <div key={tile.size} className="em-tile">
@@ -522,7 +538,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
           <div className="em-downloads">
             {tiles.map((tile) => (
               <a key={tile.size} className="ss-secondary" href={tile.url}
-                download={`${fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "emote"}-${tile.size}.png`}
+                download={sevenTv ? `${stem}-7tv-${SEVENTV_SIZE}.png` : `${stem}-${tile.size}.png`}
                 data-jtbd-action={`emote-download-${tile.size}`} data-state="success">
                 {formatMessage(ui.downloadOne, { size: tile.size })}
               </a>
@@ -570,7 +586,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       }
     >
       <div data-capability="emote-export" data-operation="file-transform">
-        <ToolFrame id="emote-maker" label={ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
+        <ToolFrame id="emote-maker" label={sevenTv ? ui.sevenTvToolLabel : ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
       </div>
     </HeroTool>
   );

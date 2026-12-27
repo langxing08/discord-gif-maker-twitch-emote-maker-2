@@ -1,0 +1,72 @@
+{
+  "title": "7TV Emote Maker – Upload-Ready 7TV Emote PNG in Your Browser",
+  "description": "Turn one picture into a 7TV-upload-ready emote PNG at 7TV's recommended size, right in your browser. Official size sourced and dated, with a worked example.",
+  "h1": "7TV Emote Maker",
+  "heroText": "Drop a picture into the tool below and download one 7TV-upload-ready transparent PNG — free, no account, and your image never leaves your device. This is an independent, unofficial tool, not made by or affiliated with 7TV.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "7tv-preset-loaded",
+      "title": "7TV Preset Loaded",
+      "body": "This page runs the same emote engine as the rest of the site, opened with the 7TV preset already chosen: it square-crops your picture and exports one transparent PNG download at 7TV's recommended emote size. The two numbers that define the preset are 7TV's own, not ours, so they are stated with their source. Specs can change, so check 7TV's own pages before an upload that matters.",
+      "items": [
+        {
+          "title": "Recommended emote size",
+          "body": "7TV's official documentation recommends 256×256 pixels for uploaded emotes (checked 26 December 2026 at https://7tv.app/help). The preset on this page exports exactly this size."
+        },
+        {
+          "title": "File size cap",
+          "body": "The same documentation, checked the same day, sets a maximum file size of 256 KB per uploaded emote. Your downloaded file needs to sit at or under that cap, and 7TV rejects larger files at upload."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Three Steps to a 7tv Emote",
+      "body": "The 7tv emote maker above does the sizing for you, so the whole job is three moves. Everything runs in your browser; your picture is never uploaded anywhere.",
+      "items": [
+        {
+          "title": "Drop a picture",
+          "body": "Drag a photo or illustration onto the tool, or tap it to pick a file from your device. One picture is all the tool needs."
+        },
+        {
+          "title": "Frame the square",
+          "body": "Move and scale the image inside the square crop so the face or expression sits near the center. Emotes are read at a glance in a busy chat window, so a centered expression survives the shrink best."
+        },
+        {
+          "title": "Download the 7tv emote png",
+          "body": "Press download and you get a single transparent PNG at the preset size — no ZIP to unpack, no second file to rename."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked Example: From One Photo to an Upload-Ready File",
+      "body": "The tool ships with a real sample photo so you can follow along — it is editable, not a screenshot. Drop it in with the 7TV preset loaded, scale the crop until the face fills the middle of the square, and press download. What comes out is exactly what 7TV asks for: one transparent PNG named for the 7TV preset, exported at 256×256. Nothing else happens in between — no signup, no watermark, no waiting. Try it with the sample first, then your own picture."
+    },
+    {
+      "id": "where-the-file-goes",
+      "title": "Where the File Goes",
+      "body": "On 7TV, emotes are added through their emote management flow: 7TV's documentation shows that a broadcaster — and any editors they have added — uploads emotes for their channel there. The exact buttons and screens belong to 7TV and change on their schedule, so this page points to their help center rather than restating their interface step by step: https://7tv.app/help. Take the PNG you downloaded above straight into that flow."
+    },
+    {
+      "id": "make-yours",
+      "title": "Make Your 7tv Emote",
+      "body": "Everything on this page came from one picture and the preset already loaded in the tool at the top. Drop a picture in, center the expression, and download the PNG — that is the whole path from photo to 7TV upload."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the exported PNG keep transparency?",
+      "answer": "Yes. The download is a transparent PNG and the tool adds no background of its own, so a cut-out picture keeps its transparent edges and blends into chat."
+    },
+    {
+      "question": "What is the 7tv emote size and upload limit?",
+      "answer": "Both the recommended pixel size and the file cap are stated with their source and checked date in the 7TV Preset Loaded section above — and the tool on this page is already preset to both, so you do not have to set anything."
+    },
+    {
+      "question": "Are 7TV emotes the same as Twitch emotes?",
+      "answer": "They appear in Twitch chat, but they are not Twitch emotes: they do not use Twitch's emote slots and viewers see them through the 7TV extension, which is why a channel's 7TV set can grow well beyond what Twitch's own tiers allow. Use the 7tv emote maker above for the 7TV set; for the three-size Twitch set itself, the homepage Twitch emote maker exports a ZIP with all slot sizes in one go."
+    }
+  ]
+}

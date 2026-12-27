@@ -26,6 +26,10 @@ const primary = {
 
   // the emote tool
   toolLabel: "Twitch emote maker",
+  sevenTvToolLabel: "7TV emote maker",
+  relatedTitle: "Related tool",
+  sevenTvRelated: "This page makes Twitch's own three-size emote set. For the 7TV set, the {tool} exports one 256 × 256 transparent PNG from the same engine.",
+  sevenTvLinkLabel: "7TV emote maker",
   chooseImage: "Choose an image",
   dropHint: "Drop a PNG, JPG or WebP here, or choose a file. It never leaves your browser.",
   dropOver: "Drop it in",

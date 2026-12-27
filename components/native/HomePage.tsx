@@ -89,6 +89,18 @@ function HomeSection({ section, t }: { section: PageSection; t: ReturnType<typeo
   );
 }
 
+function RelatedLine({ template, href, label }: { template: string; href: string; label: string }) {
+  const at = template.indexOf("{tool}");
+  if (at < 0) return <p>{inline(template)}</p>;
+  return (
+    <p>
+      {inline(template.slice(0, at))}
+      <a href={href}>{label}</a>
+      {inline(template.slice(at + "{tool}".length))}
+    </p>
+  );
+}
+
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const sections = content.sections ?? [];
@@ -109,6 +121,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main">
         <EmoteTool ui={t} sampleSrc="/samples/emote-sample.png" title={content.h1} intro={content.heroText} />
         {flow.map((section) => <HomeSection key={section.id} section={section} t={t} />)}
+        <Section id="related-tools" title={t.relatedTitle}>
+          <RelatedLine template={t.sevenTvRelated} href="/7tv-emote-maker/" label={t.sevenTvLinkLabel} />
+        </Section>
         {faq.length ? (
           <Section id="faq" title={t.faqTitle}>
             <Faq items={faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />

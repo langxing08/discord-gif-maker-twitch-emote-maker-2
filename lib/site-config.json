@@ -154,12 +154,27 @@
       "copyContractRef": "copy:8c254d7fabff8cc18843dc00b9ef80642cbadf917636069873d17d5fb31f255c",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/7tv-emote-maker/",
+      "contentKey": "7tv-emote-maker",
+      "role": "tool_variant",
+      "title": "7TV Emote Maker – Upload-Ready 7TV Emote PNG in Your Browser",
+      "description": "Turn one picture into a 7TV-upload-ready emote PNG at 7TV's recommended size, right in your browser. Official size sourced and dated, with a worked example.",
+      "index": true,
+      "navLabel": "7TV emote maker",
+      "lastModified": "2026-12-27",
+      "canonical": "/7tv-emote-maker/"
     }
   ],
   "nav": [
     {
       "label": "Emote Maker",
       "href": "/"
+    },
+    {
+      "label": "7TV emote maker",
+      "href": "/7tv-emote-maker/"
     }
   ],
   "navGroups": [],
@@ -540,6 +555,10 @@
         {
           "label": "Twitch Emote Maker",
           "href": "/"
+        },
+        {
+          "label": "7TV emote maker",
+          "href": "/7tv-emote-maker/"
         }
       ]
     },
