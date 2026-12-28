@@ -574,7 +574,12 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-9KK0EX6TF3",
-    "clarity": "zzmvermsns"
+    "clarity": "zzmvermsns",
+    "gtm": "GTM-PHXR8ZMC",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "emotemaker.org"
+    }
   },
   "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
