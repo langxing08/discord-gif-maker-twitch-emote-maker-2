@@ -1,18 +1,22 @@
 import { Section, Points } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/native/ContactForm";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 export default function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const ctas = content.ctas ?? [];
+  // The same last-updated marker the legal pages render (LegalDoc), driven by
+  // the page's own schema.dateModified.
+  const modified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
   return (
     <>
       <SiteHeader config={config} t={t} />
       <main id="main">
         <article className="em-contact-doc">
         <Section id="write" level={1} title={content.h1} lead={content.heroText}>
+          {modified ? <p className="em-legal-meta">{formatMessage(t.lastUpdated, { date: modified })}</p> : null}
           {ctas.length ? (
             <p className="em-legal-actions">
               {ctas.map((cta) => <a key={cta.href} className="ss-primary" href="#contact-form">{cta.label}</a>)}
