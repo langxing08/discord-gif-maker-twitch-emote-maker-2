@@ -63,6 +63,8 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** ISO date rendered as a visible "Last updated" marker (7TV sizes). */
+  lastUpdated?: string;
 };
 
 export type PageContent = {

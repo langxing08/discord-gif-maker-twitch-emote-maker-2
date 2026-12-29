@@ -27,7 +27,7 @@ const primary = {
   // the emote tool
   toolLabel: "Twitch emote maker",
   chooseImage: "Choose an image",
-  dropHint: "Drop a PNG, JPG or WebP here, or choose a file. It never leaves your browser.",
+  dropHint: "Drop a PNG, JPG or WebP here. It never leaves your browser.",
   dropOver: "Drop it in",
   replaceImage: "Replace image",
   startOver: "Start over",

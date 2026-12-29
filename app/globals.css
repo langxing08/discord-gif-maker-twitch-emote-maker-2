@@ -296,6 +296,8 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
 /* The size-ladder artwork: one abstract SVG, true relative scale. */
 .em-ladder { margin-block: 0; }
 .em-ladder svg { width: 100%; height: auto; display: block; }
+.em-section-figure { max-inline-size: 40rem; }
+.em-section-figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line, #E2D4C8); border-radius: 10px; background: #fff; }
 .em-ladder figcaption { margin-block: 8px 0; color: var(--em-muted); font-size: var(--step--1, 14px); }
 
 /* The sample figure under the tool: original input, honest caption. */
@@ -311,10 +313,10 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
    heading, prose, table, questions and closing share one line. Prose and
    lists inside stay capped at the kit's reading measure. */
 main > .ss-section > .ss-container { grid-column: feature; inline-size: auto; margin-inline: 0; }
-main > .ss-section .ss-flow > .ss-faq { max-inline-size: var(--ss-measure, 80ch); }
+main > .ss-section .ss-flow > .ss-faq { max-inline-size: 40rem; }
 
 /* -------------------------------------------------------- legal pages */
-.em-legal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-inline-size: var(--ss-measure, 80ch); }
+.em-legal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-inline-size: 40rem; }
 .em-legal-list h3 { margin-block: 0 4px; font-size: 1.05rem; }
 .em-legal-list p { margin-block: 0; }
 .em-legal-meta { color: var(--em-muted); font-size: var(--step--1, 14px); margin-block: 0; }
@@ -351,5 +353,18 @@ form[data-shipsite-contact] button.ss-primary { border: 0; }
 .ss-faq { border-block-start: 0; gap: 10px; }
 :where(.ss-faq-item, main details:not([class], .ss-tool details)) { border-block-end: 0; }
 
-/* Reading lines keep to the measure everywhere in main. */
-main :where(p) { max-inline-size: 68ch; }
+/* One measure for reading text, and one for headings, on every page: each
+   block here wins the kit's per-context widths (.ss-flow children at 80ch,
+   leads at --ss-lead, hero intro at its own measure), so right edges stop
+   jumping between blocks. 40rem ≈ 72 body characters per line. */
+/* One reading measure for body text (≈70 chars), one for headings, site-wide. */
+main :is(p, ul, ol, dl, blockquote, .ss-lead, .lead) { max-inline-size: 36rem; }
+main :is(h1, h2, h3, h4) { max-inline-size: 40rem; }
+/* The frame's wide hero-following sections set .ss-head > .ss-lead to
+   min(100%, var(--ss-measure), 48rem); re-point the token so those leads take
+   the same measure as the rest of the body text. */
+main .ss-head > .ss-lead { --ss-measure: 36rem; }
+/* Same-width headings there too: this mirrors the frame's own wide-section h2
+   rule (same specificity, this sheet loads after the frame's) at the shared
+   heading measure instead of 100%. */
+main>.ss-hero:has(.ss-tool)~.ss-section:not(.ss-band,.ss-closing)>.ss-container:not(:has(.ss-cards,.ss-body[data-aside],.ss-tool,.ss-closing-action,img,video,.ss-grid,.ss-sidebar,.ss-switcher,.ss-cluster,.ss-repel,>.ss-body>.ss-flow>:not(p,.ss-set,.ss-figure,.ss-scroll))):has(>.ss-head>h2+.ss-lead)>.ss-head>h2 { max-inline-size: 40rem; }

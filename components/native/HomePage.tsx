@@ -38,6 +38,8 @@ function LadderFigure({ caption }: { caption: string }) {
 }
 
 /** Sections render in the content array's order; each one's shape picks its presentation. */
+type SectionImage = { src: string; alt: string; caption?: string };
+
 function HomeSection({ section, t }: { section: PageSection; t: ReturnType<typeof uiStringsFor> }) {
   if (section.steps?.length) {
     return (
@@ -80,9 +82,16 @@ function HomeSection({ section, t }: { section: PageSection; t: ReturnType<typeo
     );
   }
   if (section.items?.length) {
+    const image = (section as PageSection & { image?: SectionImage }).image;
     return (
       <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
         <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+        {image ? (
+          <figure className="em-ladder em-section-figure">
+            <img src={image.src} alt={image.alt} width={1200} height={640} loading="lazy" decoding="async" />
+            {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+          </figure>
+        ) : null}
       </Section>
     );
   }

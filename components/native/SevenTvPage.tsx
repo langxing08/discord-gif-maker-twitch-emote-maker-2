@@ -46,6 +46,14 @@ export default function SevenTvPage({ content, config }: NativeRouteProps) {
     return (
       <Section key={section.id} id={section.id} title={section.title}>
         <p>{inline(section.body)}</p>
+        {section.lastUpdated ? (
+          <p className="em-table-note">
+            Last updated{" "}
+            <time dateTime={section.lastUpdated}>
+              {new Date(`${section.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+            </time>
+          </p>
+        ) : null}
       </Section>
     );
   };

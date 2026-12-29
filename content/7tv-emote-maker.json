@@ -31,7 +31,8 @@
     {
       "id": "sizes",
       "title": "7TV Emote Sizes",
-      "body": "Per 7TV's official emote guidelines, an emote image must be at least 64px and can be up to 256px. These specs were verified against that source on 26 December 2026. This page only publishes sizes confirmed against that guideline: the 7TV preset exports one 64px file and one 256px file, both inside the accepted range, bundled into one ZIP. Anything not confirmed by that source — file formats, file-size limits, animated-emote support — is deliberately not claimed here."
+      "body": "Per 7TV's official emote guidelines, an emote image must be at least 64px and can be up to 256px. These specs were verified against that source on 26 December 2026. This page only publishes sizes confirmed against that guideline: the 7TV preset exports one 64px file and one 256px file, both inside the accepted range, bundled into one ZIP. Anything not confirmed by that source — file formats, file-size limits, animated-emote support — is deliberately not claimed here.",
+      "lastUpdated": "2026-12-26"
     },
     {
       "id": "7tv-vs-twitch",
@@ -81,5 +82,11 @@
       "question": "How do I upload the downloaded files to 7TV?",
       "answer": "Unzip the download, open 7TV's emote editor for your channel, and upload one of the files — either exported size is within the range 7TV accepts. Give the emote its code, save it, and it becomes available in your channel's chat."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "7TV Emote Maker",
+    "dateModified": "2026-12-26"
+  }
 }
