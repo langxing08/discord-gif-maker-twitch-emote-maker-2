@@ -72,6 +72,10 @@ function HomeSection({ section, t }: { section: PageSection; t: ReturnType<typeo
             <a href={TWITCH_EMOTE_GUIDELINES} target="_blank" rel="noreferrer">{t.sizesSourceLabel}</a>
           </p>
         ) : null}
+        <p className="em-table-note">
+          {t.need7tv}{" "}
+          <a href="/7tv-emote-maker/">{t.open7tv}</a>
+        </p>
       </Section>
     );
   }

@@ -186,6 +186,20 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
 .em-stage-note { color: var(--em-muted); font-size: var(--step--1, 14px); text-align: center; margin-block: 0; }
 
 /* The result: three size tiles at true relative scale, rising in. */
+.em-preset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.em-preset-label { font-size: 0.9rem; font-weight: 700; color: var(--em-muted, #6B5A50); }
+.em-preset-btn {
+  min-block-size: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #E2D4C8);
+  background: var(--surface, #ffffff);
+  font: inherit;
+  font-size: 0.9rem;
+  color: inherit;
+  cursor: pointer;
+}
+.em-preset-btn.is-active { border-color: var(--accent, #D6246E); color: var(--accent, #D6246E); font-weight: 700; }
 .em-tiles { display: flex; align-items: flex-end; justify-content: center; gap: clamp(12px, 3vw, 22px); flex-wrap: wrap; }
 .em-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; animation: em-rise 0.4s ease both; }
 .em-tile:nth-child(2) { animation-delay: 0.07s; }

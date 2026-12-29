@@ -16,6 +16,10 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
  */
 
 const SIZES = [112, 56, 28] as const;
+/** 7TV accepts 64–256px square emotes; this preset exports both ends of
+    the range into one ZIP (chat-size preview at 64px). */
+const SIZES_7TV = [256, 64] as const;
+type Preset = "twitch" | "7tv";
 const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPT = "image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp";
 const PREVIEW = 280;
@@ -57,11 +61,14 @@ function decodeImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
-export default function EmoteTool({ ui, sampleSrc, title, intro }: {
+export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }: {
   ui: UiStrings;
   sampleSrc: string;
   title: string;
   intro: string;
+  /** The preset the tool opens on; a quiet in-card switch can change it
+      without clearing the loaded picture or the framing edits. */
+  defaultPreset?: Preset;
 }) {
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState(0);
@@ -79,6 +86,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
   const [sampleBusy, setSampleBusy] = useState(false);
   const [discord, setDiscord] = useState<{ url: string; bytes: number; zoom: number; offset: { x: number; y: number } } | null>(null);
   const [discordBusy, setDiscordBusy] = useState(false);
+  const [preset, setPreset] = useState<Preset>(defaultPreset === "7tv" ? "7tv" : "twitch");
 
   const inputRef = useRef<HTMLInputElement>(null);
   const sourceRef = useRef<HTMLImageElement | null>(null);
@@ -164,7 +172,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
     });
   }, [clearResult, ui]);
 
-  /** The real pipeline: draw 112 / 56 / 28, then pack the ZIP. */
+  /** The real pipeline: draw the active preset's sizes, then pack the ZIP. */
   const runNow = useCallback(async (source?: HTMLImageElement) => {
     const image = source ?? sourceRef.current;
     // A stale run that never settled leaves workingRef true with no "working"
@@ -191,7 +199,8 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
     setProgress(8);
     try {
       const made: Tile[] = [];
-      for (const size of SIZES) {
+      const sizes = preset === "7tv" ? SIZES_7TV : SIZES;
+      for (const size of sizes) {
         const canvas = document.createElement("canvas");
         canvas.width = size;
         canvas.height = size;
@@ -207,7 +216,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
         });
         made.push({ size, url: trackUrl(URL.createObjectURL(blob)), blob });
         setTiles([...made]);
-        setProgress(10 + Math.round(((made.length) / SIZES.length) * 50));
+        setProgress(10 + Math.round(((made.length) / sizes.length) * 50));
       }
       let packed: { url: string; name: string } | null = null;
       try {
@@ -215,7 +224,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
         const files: Record<string, Uint8Array> = {};
         for (const tile of made) files[`${stem}-${tile.size}.png`] = new Uint8Array(await tile.blob.arrayBuffer());
         const zipped = zipSync(files, { level: 0 });
-        packed = { url: trackUrl(URL.createObjectURL(new Blob([zipped], { type: "application/zip" }))), name: `${stem}-emotes.zip` };
+        packed = { url: trackUrl(URL.createObjectURL(new Blob([zipped], { type: "application/zip" }))), name: preset === "7tv" ? `${stem}-7tv-emotes.zip` : `${stem}-emotes.zip` };
         setZip(packed);
         setZipFailed(false);
       } catch {
@@ -230,7 +239,19 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
     } finally {
       workingRef.current = false;
     }
-  }, [fileName, offset, trackUrl, ui, zoom]);
+  }, [fileName, offset, preset, trackUrl, ui, zoom]);
+
+  /** Switch the export preset without touching the loaded picture or the
+      framing edits; only the stale result (the other preset's sizes) clears.
+      A switch is ignored while a run is in flight. */
+  const switchPreset = useCallback((next: Preset) => {
+    if (next === preset || workingRef.current) return;
+    setPreset(next);
+    clearResult();
+    setErrorText(null);
+    setErrorCode(null);
+    setPhase("idle");
+  }, [clearResult, preset]);
 
   const onPick = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -452,6 +473,11 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
         </Field>
       ) : null}
       {ready ? <p className="ss-hint">{ui.dragHint}</p> : null}
+      <div className="em-preset" role="group" aria-label={ui.presetLabel}>
+        <span className="em-preset-label">{ui.presetLabel}</span>
+        <button type="button" className={`em-preset-btn${preset === "twitch" ? " is-active" : ""}`} aria-pressed={preset === "twitch"} onClick={() => switchPreset("twitch")}>{ui.presetTwitch}</button>
+        <button type="button" className={`em-preset-btn${preset === "7tv" ? " is-active" : ""}`} aria-pressed={preset === "7tv"} onClick={() => switchPreset("7tv")}>{ui.preset7tv}</button>
+      </div>
       <PrimaryAction
         data-jtbd-action="emote-export"
         data-state={phase}
@@ -468,7 +494,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       >
         {phase === "working" ? ui.workingLine : ui.makeEmotes}
       </PrimaryAction>
-      {ready ? (
+      {ready && preset === "twitch" ? (
         <button
           type="button"
           className="ss-secondary em-discord-btn"
@@ -502,7 +528,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
             <span className="em-chat-line">
               <span className="em-chat-handle">{ui.chatHandle}:</span>
               <span>{ui.chatMessage}</span>
-              <img className="em-chat-emote" src={tiles.find((tile) => tile.size === 28)?.url} alt={formatMessage(ui.tileLabel, { size: 28 })} />
+              <img className="em-chat-emote" style={preset === "7tv" ? { inlineSize: 64, blockSize: 64 } : undefined} src={tiles.find((tile) => tile.size === (preset === "7tv" ? 64 : 28))?.url} alt={formatMessage(ui.tileLabel, { size: preset === "7tv" ? 64 : 28 })} />
             </span>
           </div>
           <div className="em-tiles">
@@ -516,7 +542,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
             ))}
           </div>
           {zip && !zipFailed ? (
-            <a className="ss-primary" href={zip.url} download={zip.name} data-jtbd-action="emote-download" data-state="success">{ui.downloadZip}</a>
+            <a className="ss-primary" href={zip.url} download={zip.name} data-jtbd-action="emote-download" data-state="success">{preset === "7tv" ? ui.downloadZip7tv : ui.downloadZip}</a>
           ) : null}
           {zipFailed ? <p className="em-error">{ui.errZip}</p> : null}
           <div className="em-downloads">
@@ -570,7 +596,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro }: {
       }
     >
       <div data-capability="emote-export" data-operation="file-transform" data-state={phase} data-error={phase === "error" ? (errorCode ?? "error") : undefined}>
-        <ToolFrame id="emote-maker" label={ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
+        <ToolFrame id="emote-maker" label={preset === "7tv" ? ui.toolLabel7tv : ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
       </div>
     </HeroTool>
   );

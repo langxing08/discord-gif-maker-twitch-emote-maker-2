@@ -154,14 +154,23 @@
       "copyContractRef": "copy:8c254d7fabff8cc18843dc00b9ef80642cbadf917636069873d17d5fb31f255c",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/7tv-emote-maker/",
+      "contentKey": "7tv-emote-maker",
+      "role": "tool_variant",
+      "title": "7TV Emote Maker – Free, No Sign-Up, One-Crop Export",
+      "description": "Turn any image into upload-ready 7TV emotes in your browser. Export 7TV sizes from 64px to 256px, preview at chat size, download one ZIP. Free, no sign-up.",
+      "index": true,
+      "navLabel": "7TV Emote Maker",
+      "lastModified": "2026-12-29",
+      "canonical": "/7tv-emote-maker/"
     }
   ],
   "nav": [
-    {
-      "label": "Emote Maker",
-      "href": "/"
-    }
-  ],
+      { "label": "Emote Maker", "href": "/" },
+      { "label": "7TV Emote Maker", "href": "/7tv-emote-maker/" }
+    ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -540,6 +549,10 @@
         {
           "label": "Twitch Emote Maker",
           "href": "/"
+        },
+        {
+          "label": "7TV Emote Maker",
+          "href": "/7tv-emote-maker/"
         }
       ]
     },
