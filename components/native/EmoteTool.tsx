@@ -19,9 +19,13 @@ const SIZES = [112, 56, 28] as const;
 /** 7TV accepts 64–256px square emotes; this preset exports both ends of
     the range into one ZIP (chat-size preview at 64px). */
 const SIZES_7TV = [256, 64] as const;
-type Preset = "twitch" | "7tv";
+/** Discord emoji: a 128px square for use anywhere and 32px for the picker,
+    each file under Discord's 256 KB cap; an animated GIF source keeps its
+    animation, packed into the same ZIP byte-for-byte. */
+const SIZES_DISCORD = [128, 32] as const;
+type Preset = "twitch" | "7tv" | "discord";
 const MAX_BYTES = 10 * 1024 * 1024;
-const ACCEPT = "image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp";
+const ACCEPT = "image/png,image/jpeg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif";
 const PREVIEW = 280;
 /** Discord emoji/emote limits: one 128 × 128 square under 256 KB. The
     compressor redraws through smaller drafts to shed PNG bytes; only when
@@ -61,6 +65,48 @@ function decodeImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
+/** One framed square at `size`, drawn through a smaller `draft` when
+    Discord's size limit needs the PNG compressed (the draft sheds detail
+    and bytes). Module-level and pure: the run pipeline, the Discord preset
+    export and the compressor all draw through this one function, so every
+    export matches the framing the visitor set. */
+async function drawSquareBlob(image: HTMLImageElement, size: number, atZoom: number, atOffset: { x: number; y: number }, draft: number): Promise<Blob> {
+  let source: CanvasImageSource = image;
+  let sourceWidth = image.naturalWidth;
+  let sourceHeight = image.naturalHeight;
+  let frameZoom = atZoom;
+  let frameOffset = atOffset;
+  if (draft < size) {
+    const mid = document.createElement("canvas");
+    mid.width = draft;
+    mid.height = draft;
+    const midContext = mid.getContext("2d");
+    if (!midContext) throw new Error("canvas");
+    const frame = frameInto(image.naturalWidth, image.naturalHeight, draft, atZoom, atOffset);
+    midContext.imageSmoothingEnabled = true;
+    midContext.imageSmoothingQuality = "high";
+    midContext.drawImage(image, frame.dx, frame.dy, frame.width, frame.height);
+    source = mid;
+    sourceWidth = draft;
+    sourceHeight = draft;
+    frameZoom = 100;
+    frameOffset = { x: 0, y: 0 };
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("canvas");
+  const frame = frameInto(sourceWidth, sourceHeight, size, frameZoom, frameOffset);
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = "high";
+  context.clearRect(0, 0, size, size);
+  context.drawImage(source, frame.dx, frame.dy, frame.width, frame.height);
+  return await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((value) => (value ? resolve(value) : reject(new Error("encode"))), "image/png");
+  });
+}
+
 export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }: {
   ui: UiStrings;
   sampleSrc: string;
@@ -81,14 +127,18 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
   const [tiles, setTiles] = useState<Tile[] | null>(null);
   const [zip, setZip] = useState<{ url: string; name: string } | null>(null);
   const [zipFailed, setZipFailed] = useState(false);
+  const [gifIncluded, setGifIncluded] = useState(false);
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const [sampleBusy, setSampleBusy] = useState(false);
   const [discord, setDiscord] = useState<{ url: string; bytes: number; zoom: number; offset: { x: number; y: number } } | null>(null);
   const [discordBusy, setDiscordBusy] = useState(false);
-  const [preset, setPreset] = useState<Preset>(defaultPreset === "7tv" ? "7tv" : "twitch");
+  const [preset, setPreset] = useState<Preset>(defaultPreset === "7tv" || defaultPreset === "discord" ? defaultPreset : "twitch");
 
   const inputRef = useRef<HTMLInputElement>(null);
+  // An animated GIF source keeps its own bytes: the Discord preset packs the
+  // original GIF into the ZIP beside the static PNGs so the emoji animates.
+  const gifRef = useRef<File | null>(null);
   const sourceRef = useRef<HTMLImageElement | null>(null);
   const workingRef = useRef(false);
   const phaseRef = useRef(phase);
@@ -127,14 +177,15 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
     setTiles(null);
     setZip(null);
     setZipFailed(false);
+    setGifIncluded(false);
     setDiscord(null);
     setProgress(0);
   }, []);
 
   /** Load a visitor's (or the sample's) picture: validate, decode, frame it. */
   const loadFile = useCallback((file: File): Promise<HTMLImageElement> => {
-    const looksLikeImage = ["image/png", "image/jpeg", "image/webp"].includes(file.type)
-      || /\.(png|jpe?g|webp)$/i.test(file.name);
+    const looksLikeImage = ["image/png", "image/jpeg", "image/webp", "image/gif"].includes(file.type)
+      || /\.(png|jpe?g|webp|gif)$/i.test(file.name);
     if (!looksLikeImage) {
       setErrorCode("unsupported_format");
       setErrorText(ui.errUnsupported);
@@ -148,6 +199,9 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
       return Promise.reject(new Error("too-large"));
     }
     clearResult();
+    // The original file's bytes stay only for an animated GIF: the static
+    // presets never need them, and the Discord preset packs them unchanged.
+    gifRef.current = file.type === "image/gif" || /\.gif$/i.test(file.name) ? file : null;
     setErrorText(null);
     setErrorCode(null);
     setFileName(file.name);
@@ -199,21 +253,25 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
     setProgress(8);
     try {
       const made: Tile[] = [];
-      const sizes = preset === "7tv" ? SIZES_7TV : SIZES;
+      const sizes = preset === "discord" ? SIZES_DISCORD : preset === "7tv" ? SIZES_7TV : SIZES;
       for (const size of sizes) {
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const context = canvas.getContext("2d");
-        if (!context) throw new Error("canvas");
-        const { width, height, dx, dy } = frameInto(image.naturalWidth, image.naturalHeight, size, zoom, offset);
-        context.imageSmoothingEnabled = true;
-        context.imageSmoothingQuality = "high";
-        context.clearRect(0, 0, size, size);
-        context.drawImage(image, dx, dy, width, height);
-        const blob = await new Promise<Blob>((resolve, reject) => {
-          canvas.toBlob((value) => (value ? resolve(value) : reject(new Error("encode"))), "image/png");
-        });
+        let blob: Blob | null = null;
+        if (preset === "discord") {
+          // Discord caps every emoji file at 256 KB: draw through smaller
+          // drafts until one fits, and fail visibly only past the last one.
+          for (const draft of DISCORD_DRAFTS) {
+            const candidate = await drawSquareBlob(image, size, zoom, offset, draft);
+            if (candidate.size <= DISCORD_MAX) { blob = candidate; break; }
+          }
+          if (!blob) {
+            setErrorCode("discord_size");
+            setErrorText(ui.discordFail);
+            setPhase("error");
+            return;
+          }
+        } else {
+          blob = await drawSquareBlob(image, size, zoom, offset, size);
+        }
         made.push({ size, url: trackUrl(URL.createObjectURL(blob)), blob });
         setTiles([...made]);
         setProgress(10 + Math.round(((made.length) / sizes.length) * 50));
@@ -223,8 +281,19 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
         const stem = fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "emote";
         const files: Record<string, Uint8Array> = {};
         for (const tile of made) files[`${stem}-${tile.size}.png`] = new Uint8Array(await tile.blob.arrayBuffer());
+        // The Discord preset packs an animated GIF source unchanged beside
+        // the static PNGs; a pack failure still ships the static files and
+        // is never surfaced as an error.
+        let animated = false;
+        if (preset === "discord" && gifRef.current) {
+          try {
+            files[`${stem}.gif`] = new Uint8Array(await gifRef.current.arrayBuffer());
+            animated = true;
+          } catch { /* static-only fallback */ }
+        }
         const zipped = zipSync(files, { level: 0 });
-        packed = { url: trackUrl(URL.createObjectURL(new Blob([zipped], { type: "application/zip" }))), name: preset === "7tv" ? `${stem}-7tv-emotes.zip` : `${stem}-emotes.zip` };
+        packed = { url: trackUrl(URL.createObjectURL(new Blob([zipped], { type: "application/zip" }))), name: preset === "discord" ? `${stem}-discord-emoji.zip` : preset === "7tv" ? `${stem}-7tv-emotes.zip` : `${stem}-emotes.zip` };
+        setGifIncluded(animated);
         setZip(packed);
         setZipFailed(false);
       } catch {
@@ -268,6 +337,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
 
   const reset = useCallback(() => {
     sourceRef.current = null;
+    gifRef.current = null;
     setSourceUrl((previous) => {
       if (previous) URL.revokeObjectURL(previous);
       return null;
@@ -308,42 +378,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
   /** One framed square at `size`, drawn through a smaller `draft` when
       Discord's size limit needs the PNG compressed (the draft sheds detail
       and bytes). Every export is awaited before its caller reports success. */
-  const drawSquare = useCallback(async (image: HTMLImageElement, size: number, atZoom: number, atOffset: { x: number; y: number }, draft: number): Promise<Blob> => {
-    let source: CanvasImageSource = image;
-    let sourceWidth = image.naturalWidth;
-    let sourceHeight = image.naturalHeight;
-    let frameZoom = atZoom;
-    let frameOffset = atOffset;
-    if (draft < size) {
-      const mid = document.createElement("canvas");
-      mid.width = draft;
-      mid.height = draft;
-      const midContext = mid.getContext("2d");
-      if (!midContext) throw new Error("canvas");
-      const frame = frameInto(image.naturalWidth, image.naturalHeight, draft, atZoom, atOffset);
-      midContext.imageSmoothingEnabled = true;
-      midContext.imageSmoothingQuality = "high";
-      midContext.drawImage(image, frame.dx, frame.dy, frame.width, frame.height);
-      source = mid;
-      sourceWidth = draft;
-      sourceHeight = draft;
-      frameZoom = 100;
-      frameOffset = { x: 0, y: 0 };
-    }
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("canvas");
-    const frame = frameInto(sourceWidth, sourceHeight, size, frameZoom, frameOffset);
-    context.imageSmoothingEnabled = true;
-    context.imageSmoothingQuality = "high";
-    context.clearRect(0, 0, size, size);
-    context.drawImage(source, frame.dx, frame.dy, frame.width, frame.height);
-    return await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((value) => (value ? resolve(value) : reject(new Error("encode"))), "image/png");
-    });
-  }, []);
+  const drawSquare = useCallback(drawSquareBlob, []);
 
   /** The Discord preset: one 128 × 128 PNG under Discord's 256 KB limit.
       On failure the picture, the edits and the last result stay untouched
@@ -477,6 +512,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
         <span className="em-preset-label">{ui.presetLabel}</span>
         <button type="button" className={`em-preset-btn${preset === "twitch" ? " is-active" : ""}`} aria-pressed={preset === "twitch"} onClick={() => switchPreset("twitch")}>{ui.presetTwitch}</button>
         <button type="button" className={`em-preset-btn${preset === "7tv" ? " is-active" : ""}`} aria-pressed={preset === "7tv"} onClick={() => switchPreset("7tv")}>{ui.preset7tv}</button>
+        <button type="button" className={`em-preset-btn${preset === "discord" ? " is-active" : ""}`} aria-pressed={preset === "discord"} onClick={() => switchPreset("discord")}>{ui.presetDiscord}</button>
       </div>
       <PrimaryAction
         data-jtbd-action="emote-export"
@@ -528,7 +564,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
             <span className="em-chat-line">
               <span className="em-chat-handle">{ui.chatHandle}:</span>
               <span>{ui.chatMessage}</span>
-              <img className="em-chat-emote" style={preset === "7tv" ? { inlineSize: 64, blockSize: 64 } : undefined} src={tiles.find((tile) => tile.size === (preset === "7tv" ? 64 : 28))?.url} alt={formatMessage(ui.tileLabel, { size: preset === "7tv" ? 64 : 28 })} />
+              <img className="em-chat-emote" style={preset === "7tv" ? { inlineSize: 64, blockSize: 64 } : preset === "discord" ? { inlineSize: 32, blockSize: 32 } : undefined} src={tiles.find((tile) => tile.size === (preset === "7tv" ? 64 : preset === "discord" ? 32 : 28))?.url} alt={formatMessage(ui.tileLabel, { size: preset === "7tv" ? 64 : preset === "discord" ? 32 : 28 })} />
             </span>
           </div>
           <div className="em-tiles">
@@ -542,8 +578,9 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
             ))}
           </div>
           {zip && !zipFailed ? (
-            <a className="ss-primary" href={zip.url} download={zip.name} data-jtbd-action="emote-download" data-state="success">{preset === "7tv" ? ui.downloadZip7tv : ui.downloadZip}</a>
+            <a className="ss-primary" href={zip.url} download={zip.name} data-jtbd-action="emote-download" data-state="success">{preset === "discord" ? ui.downloadZipDiscord : preset === "7tv" ? ui.downloadZip7tv : ui.downloadZip}</a>
           ) : null}
+          {preset === "discord" && gifIncluded ? <p className="ss-hint">{ui.discordGifNote}</p> : null}
           {zipFailed ? <p className="em-error">{ui.errZip}</p> : null}
           <div className="em-downloads">
             {tiles.map((tile) => (
@@ -596,7 +633,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
       }
     >
       <div data-capability="emote-export" data-operation="file-transform" data-state={phase} data-error={phase === "error" ? (errorCode ?? "error") : undefined}>
-        <ToolFrame id="emote-maker" label={preset === "7tv" ? ui.toolLabel7tv : ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
+        <ToolFrame id="emote-maker" label={preset === "discord" ? ui.toolLabelDiscord : preset === "7tv" ? ui.toolLabel7tv : ui.toolLabel} input={inputPart} result={resultPart} state={phase} error={errorCode ?? undefined} />
       </div>
     </HeroTool>
   );

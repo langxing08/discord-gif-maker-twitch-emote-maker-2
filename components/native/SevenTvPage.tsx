@@ -63,6 +63,10 @@ export default function SevenTvPage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} t={t} />
       <main id="main">
         <EmoteTool ui={t} sampleSrc="/samples/emote-sample.png" defaultPreset="7tv" title={content.h1} intro={content.heroText} />
+        <p className="em-table-note">
+          {t.needDiscord}{" "}
+          <a href="/discord-emoji-maker/">{t.openDiscord}</a>
+        </p>
         {flow.map(renderSection)}
         {faq.length ? (
           <Section id="faq" title={t.faqTitle}>

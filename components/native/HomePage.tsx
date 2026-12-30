@@ -78,6 +78,10 @@ function HomeSection({ section, t }: { section: PageSection; t: ReturnType<typeo
           {t.need7tv}{" "}
           <a href="/7tv-emote-maker/">{t.open7tv}</a>
         </p>
+        <p className="em-table-note">
+          {t.needDiscord}{" "}
+          <a href="/discord-emoji-maker/">{t.openDiscord}</a>
+        </p>
       </Section>
     );
   }

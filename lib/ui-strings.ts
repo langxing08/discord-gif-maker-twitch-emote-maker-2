@@ -27,7 +27,7 @@ const primary = {
   // the emote tool
   toolLabel: "Twitch emote maker",
   chooseImage: "Choose an image",
-  dropHint: "Drop a PNG, JPG or WebP here. It never leaves your browser.",
+  dropHint: "Drop a PNG, JPG, WebP or GIF here. It never leaves your browser.",
   dropOver: "Drop it in",
   replaceImage: "Replace image",
   startOver: "Start over",
@@ -52,6 +52,12 @@ const primary = {
   need7tv: "Need 7TV emotes (64 & 256 px) instead?",
   open7tv: "Open the 7TV Emote Maker",
   downloadZip7tv: "Download the 64 px and 256 px files (ZIP)",
+  toolLabelDiscord: "Discord emoji maker",
+  presetDiscord: "Discord (32 & 128 px)",
+  downloadZipDiscord: "Download the 32 px and 128 px files (ZIP)",
+  discordGifNote: "Your animated GIF is packed into this ZIP unchanged, so the emoji can animate on Discord.",
+  needDiscord: "Need Discord emoji (32 & 128 px) instead?",
+  openDiscord: "Open the Discord Emoji Maker",
   discordWorking: "Making the Discord emote…",
   discordTileLabel: "Discord · 128 × 128 px · {kb} KB",
   discordDownload: "Download the Discord emote (128 × 128 PNG)",
@@ -72,7 +78,7 @@ const primary = {
   ladderCaption: "The three Twitch emote sizes at true relative scale: 112, 56 and 28 pixels.",
 
   // tool errors (each names the fix)
-  errUnsupported: "Choose a PNG, JPEG or WebP image.",
+  errUnsupported: "Choose a PNG, JPEG, WebP or GIF image.",
   errTooLarge: "That image is over 10 MB — choose a smaller one.",
   errDecode: "This browser could not read that image. Try another file.",
   errEncode: "This browser could not write the emote files. Try another picture.",

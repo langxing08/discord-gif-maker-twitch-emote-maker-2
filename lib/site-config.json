@@ -165,12 +165,33 @@
       "navLabel": "7TV Emote Maker",
       "lastModified": "2026-12-29",
       "canonical": "/7tv-emote-maker/"
+    },
+    {
+      "path": "/discord-emoji-maker/",
+      "contentKey": "discord-emoji-maker",
+      "role": "tool_variant",
+      "title": "Discord Emoji Maker – 32px & 128px, Animated, No Sign-Up",
+      "description": "Turn any image into upload-ready Discord emoji in your browser. 32px and 128px files in one export, animated GIF support, free with no sign-up or watermark.",
+      "index": true,
+      "navLabel": "Discord emoji maker",
+      "lastModified": "2026-12-30",
+      "canonical": "/discord-emoji-maker/"
     }
   ],
   "nav": [
-      { "label": "Emote Maker", "href": "/" },
-      { "label": "7TV Emote Maker", "href": "/7tv-emote-maker/" }
-    ],
+    {
+      "label": "Emote Maker",
+      "href": "/"
+    },
+    {
+      "label": "7TV Emote Maker",
+      "href": "/7tv-emote-maker/"
+    },
+    {
+      "label": "Discord emoji maker",
+      "href": "/discord-emoji-maker/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -553,6 +574,10 @@
         {
           "label": "7TV Emote Maker",
           "href": "/7tv-emote-maker/"
+        },
+        {
+          "label": "Discord Emoji Maker",
+          "href": "/discord-emoji-maker/"
         }
       ]
     },
