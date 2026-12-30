@@ -71,13 +71,17 @@
     {
       "id": "resize-existing",
       "title": "Resize an existing image or emote",
-      "body": "Already have the artwork — a finished PNG, a commission, a sticker you use everywhere? Drop it in: this twitch emote resizer exports the exact set — 28 × 28, 56 × 56 and 112 × 112, each a transparent PNG, packed into one ZIP. [Open the tool](#tool) and your first resized set takes under a minute.",
+      "body": "Already have the artwork — a finished PNG, a commission, a sticker you use everywhere? Drop it in: this twitch emote resizer exports the exact set Twitch asks for. [Open the tool](#tool) and your first resized set takes under a minute.",
       "image": {
         "src": "/images/checker-ladder.png",
         "alt": "Diagram of one framed square exported at 112, 56 and 28 pixels, drawn to scale on a transparency checkerboard",
         "caption": "One crop, every file: the 28 / 56 / 112 ladder at true relative scale, on the transparency checkerboard every export keeps."
       },
       "items": [
+        {
+          "title": "One ZIP, every size",
+          "body": "The export is the exact set — 28 × 28, 56 × 56 and 112 × 112, each a transparent PNG, packed into one ZIP."
+        },
         {
           "title": "Same flow as making one from scratch",
           "body": "Drop the file in, frame the square, glance at the small-size preview, download."
@@ -93,6 +97,33 @@
         {
           "title": "Free either way",
           "body": "Resizing an existing emote costs nothing: this stays a free emote maker, with no sign-up and no watermark, whatever you start from."
+        }
+      ]
+    },
+    {
+      "id": "other-formats",
+      "title": "Discord, stickers, GIFs and other formats",
+      "body": "Emotes are only one of the file types chat platforms use. Where this tool fits, and where it stops:",
+      "items": [
+        {
+          "title": "The Discord emoji size",
+          "body": "Discord emoji size is 128 × 128 pixels. The Discord preset button on this page exports exactly that: one square PNG sized for Discord, ready to upload as an emoji."
+        },
+        {
+          "title": "Animated emotes and gif export",
+          "body": "This maker exports static PNG files only — there is no gif export. An animated emote, including an animated Discord emoji, is a different kind of file, built from animation frames or an animated GIF upload."
+        },
+        {
+          "title": "Background removal",
+          "body": "The tool is not a background remover: it keeps the transparency your file already has and never erases pixels. Start from a transparent PNG for clean edges."
+        },
+        {
+          "title": "Discord stickers and BTTV emotes",
+          "body": "Discord stickers are a separate upload with their own file spec, and BTTV emotes go through BetterTTV's own emote editor — neither takes the same upload set Twitch asks for."
+        },
+        {
+          "title": "Twitch affiliate emotes",
+          "body": "Emote slots open up when your channel reaches Affiliate or Partner status. The files are the same either way, so prepare your Twitch affiliate emotes here long before you qualify."
         }
       ]
     },

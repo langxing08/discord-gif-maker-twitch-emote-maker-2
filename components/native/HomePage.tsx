@@ -84,14 +84,21 @@ function HomeSection({ section, t }: { section: PageSection; t: ReturnType<typeo
   if (section.items?.length) {
     const image = (section as PageSection & { image?: SectionImage }).image;
     return (
-      <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+      <Section
+        key={section.id}
+        id={section.id}
+        title={section.title}
+        lead={section.body}
+        aside={
+          image ? (
+            <figure className="em-ladder em-section-figure">
+              <img src={image.src} alt={image.alt} width={1200} height={640} decoding="async" />
+              {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+            </figure>
+          ) : undefined
+        }
+      >
         <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
-        {image ? (
-          <figure className="em-ladder em-section-figure">
-            <img src={image.src} alt={image.alt} width={1200} height={640} loading="lazy" decoding="async" />
-            {image.caption ? <figcaption>{image.caption}</figcaption> : null}
-          </figure>
-        ) : null}
       </Section>
     );
   }

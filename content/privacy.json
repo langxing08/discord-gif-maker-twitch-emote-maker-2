@@ -8,7 +8,17 @@
     {
       "id": "data-categories",
       "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "This site processes the following categories of data. No personal data beyond what is listed here is collected.",
+      "items": [
+        {
+          "title": "What a visitor gives the tool",
+          "body": "Files, text and settings. Source: the visitor. Purpose: to do the job the visitor asked for. Retention: only for the request — not kept after it unless the visitor saves it. Processor: the visitor's own browser. Legal basis: contract."
+        },
+        {
+          "title": "Aggregate page counts",
+          "body": "To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device. Individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+        }
+      ]
     },
     {
       "id": "processors",

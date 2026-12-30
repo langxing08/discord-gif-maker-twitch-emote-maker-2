@@ -1,4 +1,4 @@
-import { Section, Points } from "@/components/Layout";
+import { Section, Points, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/native/ContactForm";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
@@ -15,7 +15,8 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} t={t} />
       <main id="main">
         <article className="em-contact-doc">
-        <Section id="write" level={1} title={content.h1} lead={content.heroText}>
+        <Section id="write" level={1} title={content.h1}>
+          <p>{inline(content.heroText)}</p>
           {modified ? <p className="em-legal-meta">{formatMessage(t.lastUpdated, { date: modified })}</p> : null}
           {ctas.length ? (
             <p className="em-legal-actions">
