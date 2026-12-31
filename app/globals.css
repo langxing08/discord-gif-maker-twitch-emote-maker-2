@@ -338,6 +338,27 @@ label.ss-file:hover .ss-file-btn { background: #463840; }
    heading, prose, table, questions and closing share one line. Prose and
    lists inside stay capped at the kit's reading measure. */
 main > .ss-section > .ss-container { grid-column: feature; inline-size: auto; margin-inline: 0; }
+/* The kit wraps any div that directly holds a Section in the full-bleed track
+   (:has(> .ss-lines)); this site's worked-examples/specs pair is a content row,
+   so it stays on the container edge and its halves sit flush on their columns. */
+main > .em-duo { grid-column: feature; }
+.em-duo > .ss-section > .ss-container { grid-column: full; inline-size: auto; margin-inline: 0; }
+/* The guide page's reading-column + rail pair is the same content-row shape as
+   .em-duo: it goes back on the feature track and its sections lose the
+   container's width cap and centring, so text reads from the one left edge. */
+main > .em-guide-grid { grid-column: feature; margin-inline: 0; }
+.em-guide-grid > .em-guide-main > .ss-section > .ss-container { inline-size: auto; margin-inline: 0; }
+/* The kit centres plain explanations below a tool on its own 64rem reading
+   edge; every section box on this site reads from the one left edge instead.
+   Same selector as the kit's, later sheet — only the centring is undone. */
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+)):has(> .ss-head > h2 + .ss-lead) {
+  inline-size: auto;
+  margin-inline: 0;
+}
 main > .ss-section .ss-flow > .ss-faq { max-inline-size: 40rem; }
 
 /* ------------------------------------- the animated tool's furniture */

@@ -278,7 +278,7 @@ export default function HowToMakeTwitchEmotesPage({ content, config }: NativeRou
             ))}
           </div>
         </Section>
-        <div className="ss-container em-guide-grid">
+        <div className="em-guide-grid">
           <div className="em-guide-main">{sections.map(renderSection)}</div>
           <nav className="em-guide-rail" aria-label={t.guideTocLabel}>
             <p>{t.guideTocLabel}</p>
