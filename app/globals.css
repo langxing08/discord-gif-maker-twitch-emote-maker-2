@@ -347,7 +347,7 @@ main > .em-duo { grid-column: feature; }
    .em-duo: it goes back on the feature track and its sections lose the
    container's width cap and centring, so text reads from the one left edge. */
 main > .em-guide-grid { grid-column: feature; margin-inline: 0; }
-.em-guide-grid > .em-guide-main > .ss-section > .ss-container { inline-size: auto; margin-inline: 0; }
+.em-guide-grid > .em-guide-main > .ss-section > .ss-container { grid-column: full; inline-size: auto; margin-inline: 0; }
 /* The kit centres plain explanations below a tool on its own 64rem reading
    edge; every section box on this site reads from the one left edge instead.
    Same selector as the kit's, later sheet — only the centring is undone. */
