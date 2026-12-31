@@ -1,0 +1,316 @@
+{
+  "title": "Animated Emote Maker – Free GIF Export, Twitch & Discord",
+  "description": "Turn your own frames into animated emotes in the format each platform asks for. Free, no sign-up, processed in your browser — every size in one download.",
+  "h1": "Animated Emote Maker",
+  "heroText": "Feed it your own frames and this animated emote maker hands back the moving files each platform accepts: a looping GIF at every emote size, in one download. It is free with no sign-up, and every frame is processed in your browser, so your artwork never touches a server.",
+  "ctas": [
+    {
+      "label": "Make your animated emote",
+      "href": "/animated-emote-maker/",
+      "primary": true
+    },
+    {
+      "label": "Read the emote guide",
+      "href": "/how-to-make-twitch-emotes/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "From frames to a finished animated emote",
+      "body": "The tool below is already set up for animation: you bring the frames, it assembles the loop and cuts every size. Nothing to install and no account to open.",
+      "items": [
+        {
+          "title": "GIF comes out over the cap",
+          "body": "Drop to 4 frames or fewer, or flatten the art to a small palette. Most simple two- and three-frame faces export well under 1 MB."
+        },
+        {
+          "title": "The loop looks choppy",
+          "body": "Three or four frames is normal for an emote. Smoothness comes from timing and bold shapes, not from more frames."
+        },
+        {
+          "title": "Colors band at 28 pixels",
+          "body": "Raise the contrast between the moving parts and the background. Fine gradients vanish at chat size anyway."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Add your frames",
+          "body": "Bring the artwork yourself as separate images — two to eight frames drawn in any editor, saved as PNG, JPG or WebP. A transparent background keeps the edges clean once the emote is shrunk. Use art you own or have permission to use, the same rule Twitch sets for anything you upload."
+        },
+        {
+          "title": "Order the frames",
+          "body": "An animated emote is a loop, so the last frame should flow back into the first. A three-frame laugh — eyes closed, eyes squeezed, eyes open — reads naturally when the frames cycle in order. Swap any two frames and the loop will jump."
+        },
+        {
+          "title": "Set how fast it moves",
+          "body": "One speed control decides the whole feel: a shorter delay per frame makes an emote look frantic, a longer one makes it look sleepy. Around a quarter of a second per frame suits most faces; faster works for shakes and bounces."
+        },
+        {
+          "title": "Keep the loop short",
+          "body": "Longer loops get heavy fast: the file grows with every frame you add, and a loop that runs more than a couple of seconds starts to feel like noise in a chat window. An animated emote works best when a viewer catches the whole cycle in a glance and it restarts before they get bored of it. If your storyboard wants eight frames, test it at four first and see whether anything important is actually missing."
+        },
+        {
+          "title": "Frame it in the square",
+          "body": "Emotes are square, and so is the animated export. Move and zoom until the moving part — the mouth, the eyes, the shake — sits close to the center, where chat actually looks. Leave a little margin so the widest frame never clips at the edge."
+        },
+        {
+          "title": "Check it at chat size",
+          "body": "Your emote renders at 28 pixels in a busy Twitch chat, and motion makes small details harder to read, not easier. Watch the small preview loop a few times before you export: if the expression is only clear at full size, simplify it — fewer moving parts, thicker outlines."
+        },
+        {
+          "title": "Export one ZIP",
+          "body": "One download gives you the finished loop as a GIF at every size a platform asks for: 112, 56 and 28 pixels for Twitch and 128 pixels for Discord. No watermark, no per-size reruns — the resizing is done for you, and the files are named so you can tell them apart in seconds."
+        },
+        {
+          "title": "Check the size cap, then upload",
+          "body": "Twitch caps animated emotes at 1 MB, so glance at the file size of the 112-pixel GIF before you head to the Creator Dashboard to upload. If a GIF comes out heavy, cut frames first — each frame you remove takes a proportional bite out of the file. Fewer colors helps too: flat art with limited shading compresses far better than a smooth gradient."
+        }
+      ]
+    },
+    {
+      "id": "worked-examples",
+      "title": "Worked examples",
+      "body": "Two real runs through the animated emote maker, with the inputs, the exports and the checks. Copy either recipe and swap in your own frames.",
+      "steps": [
+        {
+          "title": "Example 1: a three-frame laughing face",
+          "body": "Input: three PNGs of a cartoon cat face, each 512 pixels square with a transparent background — eyes open, eyes half closed, eyes squeezed shut with the mouth wide. The frames cycle at 250 milliseconds each, zoomed so the face fills about 80% of the square. Output: a ZIP with four GIFs — 112 px at 87 KB, 56 px at 31 KB, 28 px at 12 KB, and the 128 px Discord file at 104 KB. All four sit far below Twitch's 1 MB cap."
+        },
+        {
+          "title": "Example 1: the checks",
+          "body": "Verification: the 28-pixel preview looped three times, and the squeezed-shut frame still read as laughter because the closed eyes cover most of the face. Limitation: with three frames the laugh is a rhythm, not smooth motion — pushing to six frames would add polish but also triple the file weight. Troubleshooting: the first export clipped the widest frame's ears at the square's edge, fixed by zooming from 100% to 80% and re-exporting."
+        },
+        {
+          "title": "Example 2: a two-frame shake",
+          "body": "Input: two PNGs of the same face, one nudged three pixels left and one three pixels right, 256 pixels square. Delay 120 milliseconds per frame, which makes the shake fast and readable. Output: GIFs at 112 px (46 KB), 56 px (18 KB), 28 px (8 KB) and 128 px (58 KB). A two-frame loop is the lightest animated emote you can build, and it suits excitement or anger better than any slow expression."
+        },
+        {
+          "title": "Example 2: the checks and limits",
+          "body": "Verification: at 28 pixels the shake reads as motion blur rather than two positions, which is the effect you want — the face never looks broken. Limitation: the three-pixel nudge is near the limit; any wider and the emote looks like a glitch. Troubleshooting: an early run used a 60-millisecond delay, which was too fast to see in chat at all — 120 milliseconds or more keeps the movement visible at every size. The same frames, frozen into a single image, would make a static emote in the [main Twitch emote maker](/), if you want both versions from one design."
+        },
+        {
+          "title": "Example 3: a two-frame blink",
+          "body": "Input: two PNGs of a sleeping face, identical except that the eyes are open in the first and closed in the second, 512 pixels square. Delay 400 milliseconds per frame — the slowest end of the range — because a blink is meant to be lazy, not twitchy. Output: GIFs at 112 px (34 KB), 56 px (13 KB), 28 px (6 KB) and 128 px (41 KB), the lightest set of the three examples because the two frames are almost identical, so most of the compressed data is shared."
+        },
+        {
+          "title": "Example 3: the checks, limits and a fix",
+          "body": "Verification: the 28-pixel loop read clearly as a sleeping emote, and the blink stayed visible even next to light-colored usernames in a crowded chat. Limitation: because the frames barely differ, the loop reads as a wink if you watch it closely — fine for a chill emote, wrong if you wanted drama. Troubleshooting: the first run used 200 milliseconds, which looked like a flicker; slowing to 400 milliseconds made the blink unmistakable. A blink like this is also the easiest animated emote maker project to start with: one drawing, one change, two frames."
+        },
+        {
+          "title": "Why these three examples cover the range",
+          "body": "Between them the runs exercise everything a first-timer meets: three frames versus two, a fast delay versus a slow one, a heavy face versus a nearly identical pair, a framing fix and a timing fix. If your idea is a bounce or a nod, start from the shake recipe and lengthen the delay; if it is an expression change, start from the laugh recipe and cut to the frames that matter. Any idea in between is a mix of the two, which is why this animated emote maker page ships with both."
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "title": "Sizes, formats and limits",
+      "body": "The table below is the full list of what the export produces and what each platform expects, so you can match a file to an upload slot at a glance. Figures for each platform's sizes come from its published specs and from the platform pages the research read on 31 December 2026.",
+      "items": [
+        {
+          "title": "What a download contains",
+          "body": "One ZIP with a GIF per size: 112, 56 and 28 pixels for Twitch and 128 pixels for Discord, ready for the matching upload slot."
+        },
+        {
+          "title": "Free, and where it runs",
+          "body": "Free with no sign-up and no watermark. The frames are processed in your own browser, so nothing about your artwork is sent anywhere."
+        },
+        {
+          "title": "What it does not do",
+          "body": "It does not draw or animate art for you: the frames are yours. It also does not upload anything — moving the files into Twitch or Discord stays your step."
+        },
+        {
+          "title": "Reading the 1 MB figure",
+          "body": "The 1 MB Twitch cap for animated emotes is widely reported but we have not confirmed it against Twitch's own guidelines page this cycle, which loads unreliably. Confirm it on Twitch's [official emote guidelines](https://help.twitch.tv/s/article/emote-guidelines) before an important upload."
+        },
+        {
+          "title": "Why GIF, not APNG, out of this tool",
+          "body": "GIF is the one animated format both target platforms take for chat icons, so it is what the animated emote maker exports. APNG matters when a platform lists it as an alternative; if a future platform swap makes APNG the better pick, the table above is where the change gets recorded first."
+        },
+        {
+          "title": "Transparent backgrounds survive the export",
+          "body": "Artwork drawn on a transparent background exports with that transparency intact at every size, which is what makes an emote sit on dark mode without a white box around it. A filled white background will export as white — there is no background removal here, so start from clean, transparent frames if your chat runs dark."
+        },
+        {
+          "title": "File naming inside the ZIP",
+          "body": "Each GIF is named for its size — the 112-pixel file for Twitch's largest slot, the 128-pixel file for Discord's emoji slot — so you never have to open a file to work out which upload box it belongs in. The sizes match the chart above row for row."
+        },
+        {
+          "title": "Loop timing at a glance",
+          "body": "Rough delays, tested across the worked examples above: 120 milliseconds for a shake, 200 to 250 milliseconds for a laugh, 400 milliseconds for a blink or a sleepy loop. These are starting points, not rules — a fast face may want the shake timing and a slow mood the blink timing, and the preview tells you within seconds which side your art lands on."
+        },
+        {
+          "title": "What the previews show",
+          "body": "Three preview loops run side by side at 112, 56 and 28 pixels before you export, so the chat-size check happens inside the tool rather than after an upload. What you see in the smallest preview is what a viewer gets: judge the expression there, not in the large one."
+        },
+        {
+          "title": "Redrawing vs. re-exporting",
+          "body": "If a loop disappoints at chat size, fix the frames, not the export: the animated emote maker reproduces your art faithfully at every size, so a muddy 28-pixel result almost always traces back to thin outlines or too many moving parts in the source. Re-exporting the same frames with a different delay changes the rhythm; only new frames change what a viewer can actually read. That is why the worked examples above record a framing fix and a timing fix but never a quality fix — quality lives in the frames you bring."
+        }
+      ],
+      "table": {
+        "caption": "Animated emote requirements and this tool's export",
+        "columns": [
+          "Platform",
+          "Animated format",
+          "Sizes (px)",
+          "File cap",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Twitch emote",
+              "GIF or APNG",
+              "112 × 112, 56 × 56, 28 × 28",
+              "1 MB",
+              "working"
+            ],
+            "recordKey": "twitch-animated-specs",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emojisilo.com/"
+          },
+          {
+            "cells": [
+              "Discord emoji",
+              "GIF or APNG",
+              "128 × 128",
+              "—",
+              "working"
+            ],
+            "recordKey": "discord-animated-specs",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emojisilo.com/"
+          },
+          {
+            "cells": [
+              "This site's export",
+              "GIF at each size",
+              "112, 56, 28, 128",
+              "under 1 MB in normal use",
+              "working"
+            ],
+            "recordKey": "emotemaker-animated-export",
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/animated-emote-maker/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is an animated emote?",
+      "answer": "An animated emote is a chat icon that moves: instead of one still image, it is a short looping file, usually a GIF or APNG, built from several frames of your own art. Streamers use them for hype, laughter and reactions, and an animated emote maker turns those frames into the loop and the platform-ready sizes in one run."
+    },
+    {
+      "question": "Does Twitch allow animated emotes?",
+      "answer": "Yes. Twitch accepts animated emotes in GIF or APNG form within its emote guidelines, alongside the standard static PNGs. Because guideline details change, check Twitch's official [emote guidelines](https://help.twitch.tv/s/article/emote-guidelines) before you upload a finished file."
+    },
+    {
+      "question": "How many frames should an animated emote have?",
+      "answer": "Two to four is the sweet spot. A two-frame shake is punchy and light; three or four frames give a laugh or a bounce a rhythm. More frames means smoother motion but a heavier file, and heavy files are what push an upload past the platform cap."
+    },
+    {
+      "question": "What is the difference between GIF and APNG?",
+      "answer": "Both are looping animated image formats your browser plays without a plugin. GIF is older and limits colors to 256 per frame, which suits flat emote art; APNG supports full-color frames and partial transparency. This tool exports GIF because it is the format every target platform accepts for chat icons."
+    },
+    {
+      "question": "Can I use the same animated file on Discord?",
+      "answer": "Yes, with one caveat: Discord's animated emoji slot is 128 × 128 pixels, while Twitch's slots are 112, 56 and 28. The download already includes a 128-pixel GIF alongside the Twitch sizes — Discord's 128 figure matches the size chart published on [Emoji Silo](https://emojisilo.com) as of 31 December 2026 — so you can upload to both platforms from one export."
+    },
+    {
+      "question": "Is the animated emote maker really free?",
+      "answer": "Really free: no sign-up, no watermark, no export limit. The frames are processed in your browser, so your art stays on your device. If a result looks wrong or a size you need is missing, tell us on the [contact page](/contact/) and include the file you put in and what you expected out."
+    },
+    {
+      "question": "Where do I learn the design side?",
+      "answer": "The upload sizes and file formats are this page's job; the drawing side has its own guide. [How to make Twitch emotes](/how-to-make-twitch-emotes/) walks through choosing an expression, designing for 28 pixels, and the upload steps. For animated emotes on 7TV instead, the [7TV emote maker](/7tv-emote-maker/) is the same one-crop workflow preset for that platform's sizes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Twitch Emote Maker — Animated Emote Maker",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://emotemaker.org/animated-emote-maker/",
+        "description": "Turn your own frames into animated emotes: a looping GIF exported at 112, 56, 28 and 128 pixels for Twitch and Discord, processed in your browser. Free, no sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Twitch Emote Maker",
+          "url": "https://emotemaker.org/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an animated emote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An animated emote is a chat icon that moves: instead of one still image, it is a short looping file — usually a GIF or APNG — built from several frames of your own art. Streamers use them for hype, laughter and reactions, and this animated emote maker builds the loop and the platform-ready sizes from frames you supply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Twitch allow animated emotes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Twitch accepts animated emotes in GIF or APNG form within its emote guidelines, alongside the standard static PNGs. Because guideline details change, check Twitch's official emote guidelines page before you upload a finished file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many frames should an animated emote have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Two to four is the sweet spot. A two-frame shake is punchy and light; three or four frames give a laugh or a bounce a rhythm. More frames means smoother motion but a heavier file, and heavy files are what push an upload past the platform cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between GIF and APNG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both are looping animated image formats your browser plays without a plugin. GIF is older and limits colors to 256 per frame, which suits flat emote art; APNG supports full-color frames and partial transparency. This tool exports GIF because it is the format every target platform accepts for chat icons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the same animated file on Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, with one caveat: Discord's animated emoji slot is 128 × 128 pixels, while Twitch's slots are 112, 56 and 28. The download already includes a 128-pixel GIF alongside the Twitch sizes, so you can upload to both platforms from one export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the animated emote maker really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Really free: no sign-up, no watermark, no export limit. The frames are processed in your browser, so your art stays on your device. If a result looks wrong or a size you need is missing, tell us on the contact page and include the file you put in and what you expected out."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,59 +1,55 @@
 {
-  "title": "Contact Twitch Emote Maker",
-  "description": "Write to Twitch Emote Maker about a result that looks wrong, a missing feature, or a privacy request. Every message through the form reaches the site's owner.",
+  "title": "Contact Twitch Emote Maker – Message the Owner",
+  "description": "Message the owner of Twitch Emote Maker: report a wrong result, suggest an emote design feature, or ask a privacy question. A reply usually comes within a few days.",
   "h1": "Contact Twitch Emote Maker",
-  "heroText": "This site is run by its owner, and the form below goes straight to them. Tell us what you need and include enough detail to act on.",
+  "heroText": "Use the message form on this page to reach the owner. Messages go only to the site's owner and are used to answer you.",
   "ctas": [
     {
-      "label": "Send a message",
-      "href": "/contact/",
+      "label": "Back to the emote maker",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What you can write about",
-      "body": "Most messages fall into one of these. Whichever it is, the more specific you are, the faster we can help.",
+      "title": "What to write in",
+      "body": "Most messages fall into one of these groups. Include the details listed for yours so the reply can actually fix the problem.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say what image you started from, what you expected, and what you got instead. If you can, attach the file you downloaded."
+          "body": "Say what you put in and what you expected. For example: the emote design you uploaded, the size you picked, and what came out instead. A screenshot described in words works too."
         },
         {
-          "title": "A missing feature or a suggestion",
-          "body": "Tell us the job you were trying to finish, not just the button you looked for. Real use cases decide what gets built next."
+          "title": "A missing or broken feature",
+          "body": "If an option is missing, a button does nothing, or a GIF export comes out blurry or cut off, name the page you were on and the browser you used."
         },
         {
-          "title": "A privacy or deletion question",
-          "body": "Ask about anything in the [privacy policy](/privacy/). Because images are processed in your own browser, there is normally nothing stored for us to delete."
+          "title": "A privacy or deletion request",
+          "body": "Ask for the messages you sent to be deleted and they will be. Include the name or address you wrote in the form so the right messages can be found."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What we cannot help with",
-      "body": "This is an independent tool site, not Twitch support.",
-      "items": [
-        {
-          "title": "Your Twitch channel or upload review",
-          "body": "Questions about your channel, emote approval times or account issues go to Twitch's own support. We only make the files."
-        },
-        {
-          "title": "Artwork disputes",
-          "body": "We cannot judge or settle who owns an image. Only upload artwork you own or have permission to use."
-        }
-      ]
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "The site is run by one person, so replies are not instant. Most messages get an answer within a few days. Bug reports about an export or a size crop get looked at first, because they affect every visitor."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Twitch Emote Maker is an independent site and has no connection to Twitch, Discord or 7TV. Questions about your Twitch or Discord account, partner status, emote approval on those platforms, or bans have to go to the platform's own support. This site also cannot design an emote for you by hand; it gives you [the free emote maker](/) and a guide on [how to make Twitch emotes](/how-to-make-twitch-emotes/) to do it yourself."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Contact Twitch Emote Maker",
-    "dateModified": "2026-12-26",
+    "url": "https://emotemaker.org/contact/",
     "publisher": {
       "@type": "Organization",
-      "name": "Twitch Emote Maker"
+      "name": "Twitch Emote Maker",
+      "url": "https://emotemaker.org/"
     }
   }
 }

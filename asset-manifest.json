@@ -1,6 +1,23 @@
 {
   "available": [
-    "/images/entities/twitch-static-emote-specs.svg"
+    "/images/entities/twitch-static-emote-sizes.svg",
+    "/images/entities/twitch-animated-specs.svg",
+    "/images/entities/discord-animated-specs.svg",
+    "/images/entities/emotemaker-animated-export.svg",
+    "/images/entities/7tv-input-formats.svg",
+    "/images/entities/7tv-one-crop.svg",
+    "/images/entities/7tv-output-files.svg",
+    "/images/entities/7tv-browser-processing.svg",
+    "/images/entities/7tv-64-file.svg",
+    "/images/entities/7tv-256-file.svg",
+    "/images/entities/size-7tv.svg",
+    "/images/entities/size-twitch.svg",
+    "/images/entities/size-discord.svg",
+    "/images/entities/size-slack.svg",
+    "/images/entities/size-badges.svg",
+    "/images/entities/twitch-emote-size-112.svg",
+    "/images/entities/twitch-emote-size-56.svg",
+    "/images/entities/twitch-emote-size-28.svg"
   ],
   "missing": []
 }

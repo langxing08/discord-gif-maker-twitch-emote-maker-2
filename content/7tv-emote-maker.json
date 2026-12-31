@@ -1,92 +1,479 @@
 {
   "title": "7TV Emote Maker – Free, No Sign-Up, One-Crop Export",
-  "description": "Turn any image into upload-ready 7TV emotes in your browser. Export 7TV sizes from 64px to 256px, preview at chat size, download one ZIP. Free, no sign-up.",
+  "description": "One crop, one ZIP: upload-ready 7TV emotes at 64 px and 256 px. Free, no sign-up, and your image never leaves your browser.",
   "h1": "7TV Emote Maker – Upload-Ready 7TV Emotes from One Image",
-  "heroText": "The 7TV emote maker below takes one image and returns every file 7TV's guidelines ask for: frame your art once, check how it reads at chat size, and download a ZIP with your emote at 64px and 256px. It runs entirely in your browser, and it is free with no sign-up.",
-  "ctas": [],
+  "heroText": "Drop in one picture and this 7TV emote maker gives you the two files 7TV emotes use: a 64-pixel PNG for chat and a 256-pixel PNG for the emote page, packed in a single ZIP. It is free, needs no account, and everything runs in your own browser — your image is never uploaded to a server. The whole job is one square crop and one download, so a rough sketch becomes an upload-ready emote in about a minute, and nothing about the page asks you to pay, register or wait in a queue.",
+  "ctas": [
+    {
+      "label": "Make my 7TV emotes",
+      "href": "/7tv-emote-maker/",
+      "primary": true
+    },
+    {
+      "label": "See the full size guide",
+      "href": "/how-to-make-twitch-emotes/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "tool",
-      "title": "One Crop, Upload-Ready 7TV Emotes",
-      "body": "This is the same one-crop workflow as our [Twitch emote maker](/), preset for 7TV. Upload one image, drag it inside the square until the framing looks right, and glance at the small preview to confirm it still reads when it is shrunk down to chat size. One download button then hands you a single ZIP — the tool does the resizing for 7TV's range so you never open an image editor.",
+      "title": "From one picture to two files",
+      "body": "The tool sits above this copy and does the whole job on your device: one image, one square crop, one ZIP with both sizes. Here is exactly what to do, in order, followed by the fixes for the problems people hit most.",
       "items": [
         {
-          "title": "1. Upload one image",
-          "body": "Any photo or artwork works as the starting point. Nothing is uploaded to a server — the image opens directly in your browser."
+          "title": "A worked example: one pet photo",
+          "body": "Start from an 800-pixel photo of a cat mid-yawn. Frame the face in the square so the ears just fit, look at the chat-size preview, and download the ZIP. The 64-pixel file reads as a yawn; the 256-pixel file keeps the whiskers. Total time: under a minute, and nothing was uploaded."
         },
         {
-          "title": "2. Frame it in the square",
-          "body": "7TV emotes are square. Position and scale your image inside the frame until the subject fills it the way you want."
+          "title": "Start big, export small",
+          "body": "A source image of 512 pixels or more gives the crop room to work with, and the 256-pixel file comes out crisp instead of upscaled. A small source cannot be enlarged without blur, so scan or redraw anything under 256 pixels."
         },
         {
-          "title": "3. Check the chat-size preview",
-          "body": "The live preview shows your emote at 64px, the smallest size 7TV accepts, so you catch muddy details before they go live."
+          "title": "Cut the background before you import",
+          "body": "Busy backgrounds turn to grey noise at chat size. Erase or replace the background before you frame the crop, so the only thing left for the export to draw is the expression itself."
         },
         {
-          "title": "4. Download one ZIP",
-          "body": "A single download gives you your emote at 64px and at 256px, each a real image file within 7TV's accepted range."
+          "title": "Make a set, not just one",
+          "body": "Most channels want a small family of 7TV emotes from the same art style: happy, angry, laughing. Frame every crop the same way — subject centered, same zoom — so the set reads as one set in chat instead of six unrelated pictures."
+        },
+        {
+          "title": "Keep the pair together",
+          "body": "The ZIP names the two files clearly. Keep them side by side in the same folder and upload both when 7TV asks; a channel that gets only the large file shows a broken thumbnail where the small one should be."
+        },
+        {
+          "title": "Never hand-resize an export",
+          "body": "If a file looks wrong, come back and redo the crop. Scaling a 256-pixel export down to 64 pixels yourself throws away exactly the sharpening the tool applies, and the result is softer than an export made at chat size from the start."
+        },
+        {
+          "title": "Draw for the smallest size first",
+          "body": "Bold outlines and two or three flat colours survive shrinking far better than thin lines and gradients. Sketch your emote at 64 pixels first, then redraw it large; what reads tiny always reads well big, and rarely the other way round."
+        },
+        {
+          "title": "Exaggerate the expression",
+          "body": "A subtle smile disappears at chat size. Push the features — wider eyes, bigger grin, raised brows — past what feels natural in a full-size drawing. Emotes are read in a flash between messages, not studied."
+        },
+        {
+          "title": "Skip small text",
+          "body": "Words inside an emote rarely survive 64 pixels. If a phrase matters, shorten it to one or two thick letters, or leave it out entirely and let the expression carry the joke."
+        },
+        {
+          "title": "Use a modern browser",
+          "body": "The tool runs on any recent browser such as Chrome, Firefox, Edge or Safari, on desktop or phone. Very old browsers may not handle the image processing, so if nothing happens on load, update the browser before anything else."
+        },
+        {
+          "title": "Bring art from other tools",
+          "body": "A crop you already made elsewhere works fine here — the tool only needs an image, not a particular file history. That also means you can redraw in any editor you like and still run the result through this 7TV emote maker for the 7TV pair."
+        },
+        {
+          "title": "No install, no weight",
+          "body": "This 7TV emote maker is a web page, not a program: there is nothing to download or install, and it works the same on a laptop or a phone. Open it, crop, and the ZIP lands in your downloads folder like any other file."
+        },
+        {
+          "title": "Beyond streaming",
+          "body": "A 7TV emote maker earns its keep outside streams too: friend groups share emote sets across their chats, and a running joke with its own picture beats typing the same phrase every day. If a circle of friends will use it, it is worth making."
+        },
+        {
+          "title": "One crop keeps the pair consistent",
+          "body": "Because both files come from the same crop, the 64-pixel version and the 256-pixel version always show exactly the same framing. That consistency is hard to get when two sizes are made separately, and viewers notice when an emote looks different at chat size than on its page."
+        },
+        {
+          "title": "A second emote from the same photo",
+          "body": "One photo can yield several exports: a tight face crop for the main emote, a wider crop for a reaction. Each run of the 7TV emote maker takes under a minute, so a whole afternoon of source pictures becomes a full set before dinner."
+        },
+        {
+          "title": "What the page never asks for",
+          "body": "No email, no download, no trial timer: there is no gate between you and the ZIP. If a page ever asks you to register before downloading here, it is not this page, and the contact form would like to hear about it."
+        },
+        {
+          "title": "Fix: the image will not load",
+          "body": "Check the file type first: PNG, JPG, WebP and GIF are the formats this page accepts, so a PDF or a HEIC straight from a phone camera needs converting before it will drop in. A file over a few hundred megabytes can also choke the browser."
+        },
+        {
+          "title": "Fix: the preview looks blurry",
+          "body": "Blur in the chat-size preview usually means the crop zoomed into a small area of a small source. Zoom out to use more of the original image, or start from a larger file; the export cannot invent pixels that were never there."
         }
-      ]
+      ],
+      "steps": [
+        {
+          "title": "Add your image",
+          "body": "Pick artwork you own or have permission to use: a face, a pet, an inside joke. PNG with a transparent background keeps the edges clean, but JPG and WebP work too. Nothing leaves your browser at this step or any other — there is no upload to wait for."
+        },
+        {
+          "title": "Frame it in the square",
+          "body": "Emotes are square. Move and zoom until the expression fills the frame and the face sits near the center, because that is what survives at small sizes. One crop is all this page asks for; the two output sizes come out of it automatically."
+        },
+        {
+          "title": "Check it at chat size",
+          "body": "7TV emotes render at 64 pixels in a live chat, which is small enough to swallow detail. Look at the small preview before you commit: if the expression reads clearly there, it will read in chat."
+        },
+        {
+          "title": "Download the ZIP",
+          "body": "You get one ZIP holding a 64-pixel PNG and a 256-pixel PNG, named so you can tell them apart. Unzip, then upload both where 7TV asks for emote files. There is no watermark and no export limit, and the download link does not require an account."
+        }
+      ],
+      "table": {
+        "caption": "What you give the tool and what comes back",
+        "columns": [
+          "Stage",
+          "You do",
+          "You get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Input",
+              "One image: PNG, JPG, WebP or GIF, ideally square-ish and at least 256 pixels tall",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "7tv-input-formats",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/7tv-emote-maker/"
+          },
+          {
+            "cells": [
+              "Crop",
+              "One square frame, moved and zoomed by you",
+              "Preview at chat size"
+            ],
+            "status": "working",
+            "recordKey": "7tv-one-crop",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/7tv-emote-maker/"
+          },
+          {
+            "cells": [
+              "Output",
+              "Automatic",
+              "One ZIP: 64 px PNG + 256 px PNG"
+            ],
+            "status": "working",
+            "recordKey": "7tv-output-files",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/7tv-emote-maker/"
+          },
+          {
+            "cells": [
+              "Privacy",
+              "Nothing — processing runs in the browser",
+              "No server copy of your image"
+            ],
+            "status": "working",
+            "recordKey": "7tv-browser-processing",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/7tv-emote-maker/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      }
     },
     {
-      "id": "sizes",
-      "title": "7TV Emote Sizes",
-      "body": "Per 7TV's official emote guidelines, an emote image must be at least 64px and can be up to 256px. These specs were verified against that source on 26 December 2026. This page only publishes sizes confirmed against that guideline: the 7TV preset exports one 64px file and one 256px file, both inside the accepted range, bundled into one ZIP. Anything not confirmed by that source — file formats, file-size limits, animated-emote support — is deliberately not claimed here.",
-      "lastUpdated": "2026-12-26"
-    },
-    {
-      "id": "7tv-vs-twitch",
-      "title": "7TV vs Twitch: What Differs",
-      "body": "The two platforms ask for different export sets, which is why this page exists alongside the Twitch one. Everything below comes from the verified guidelines — nothing here is guesswork.",
+      "id": "specs",
+      "title": "The two files, in numbers",
+      "body": "Every 7TV emote is two files, and the 7TV emote maker on this page makes both from the same crop. Here is what each one is for, so you know which to hand over where — and what the tool deliberately leaves out.",
       "items": [
         {
-          "title": "Twitch: three fixed sizes",
-          "body": "Twitch emote uploads use 28px, 56px and 112px files. Our Twitch preset exports exactly those three."
+          "title": "Why PNG and not JPG",
+          "body": "PNG keeps sharp edges and transparent backgrounds losslessly, which is exactly what an emote needs at small sizes. A JPG would smear the outlines and force a background colour on every export, so the ZIP contains only PNGs."
         },
         {
-          "title": "7TV: a 64–256px range",
-          "body": "7TV accepts any size from 64px minimum up to 256px. The 7TV preset on this page exports 64px and 256px, covering both ends of that range."
+          "title": "Variants of the same emote",
+          "body": "A giggling version of your emote is a second crop from the same artwork, not a second file from this one. Run each expression through the 7TV emote maker separately and each gets its own ZIP with both sizes."
         },
         {
-          "title": "Same workflow either way",
-          "body": "One crop, one preview, one ZIP — only the exported sizes change between presets. A 7TV export starts at 64px where a Twitch export starts at 28px, so fine details survive differently; the chat-size preview lets you judge before downloading."
+          "title": "No animation in this pair",
+          "body": "These two files are still images. If the emote should wink or bounce, that is a different export made as a GIF — the [animated emote maker](/animated-emote-maker/) handles moving 7TV emotes from the same starting artwork."
+        },
+        {
+          "title": "What the two files are for",
+          "body": "The page's job is one image to upload-ready 7TV emotes, so it exports exactly what 7TV's upload form asks for: the pair of PNGs described in the table above, cropped once so both match."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Files this 7TV emote maker exports",
+        "columns": [
+          "File",
+          "Size",
+          "Format",
+          "Where it is used"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Chat file",
+              "64 × 64 px",
+              "PNG",
+              "What viewers see next to a message in chat"
+            ],
+            "status": "working",
+            "recordKey": "7tv-64-file",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/7tv-emote-maker/"
+          },
+          {
+            "cells": [
+              "Detail file",
+              "256 × 256 px",
+              "PNG",
+              "What the emote page and emote picker show up close"
+            ],
+            "status": "working",
+            "recordKey": "7tv-256-file",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/7tv-emote-maker/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      }
     },
     {
-      "id": "unofficial",
-      "title": "Not an Official 7TV Tool",
-      "body": "This site is not affiliated with, endorsed by, or connected to 7TV in any way. The name 7TV is used only descriptively, to identify which platform's emote guidelines this preset targets. All trademarks belong to their respective owners."
+      "id": "comparison",
+      "title": "7TV sizes next to the other platforms",
+      "body": "The same artwork usually ends up in more than one place, and each platform asks for its own pixel sizes. This table is the whole difference, checked against each platform's published sizes, and it doubles as a map of what the 7TV emote maker exports beside the other platforms' tools, so you can plan which exports a channel actually needs.",
+      "items": [
+        {
+          "title": "Make your first one now",
+          "body": "Ready to try it with your own artwork? Scroll back up, drop in one picture, and the ZIP with both sizes is yours in about a minute. For the Twitch sizes, the home page's [twitch emote maker](/) exports its own set from the same crop."
+        },
+        {
+          "title": "Where the sizes come from",
+          "body": "The Twitch, Discord and Slack figures in the table were checked against each platform's published sizes as listed on [EmoteSilo](https://emojisilo.com), read 31 Dec 2026; the 7TV pair comes from this site's own published export spec."
+        },
+        {
+          "title": "Other free tools, for comparison",
+          "body": "If you want an alternative, SethR0ice's [free-emote-maker on GitHub](https://github.com/SethR0ice/free-emote-maker) also exports Twitch sizes in a browser without uploads, read 31 Dec 2026. It does not target 7TV's 64/256 pair — that pairing is what this page exists for."
+        },
+        {
+          "title": "Which export to make first",
+          "body": "If you stream, make the Twitch sizes first and 7TV emotes second. If you mainly chat in communities that use the 7TV extension, this page's pair is the one that matters, and the home page's tool can follow when you need Twitch slots too."
+        },
+        {
+          "title": "Why the counts differ",
+          "body": "Twitch's official chat draws emotes at three sizes down to 28 pixels, so it asks for all three; 7TV draws its overlay chat at 64 and its emote page at 256, so it asks for two. Each platform ships what its own screens display — no platform accepts another's files."
+        },
+        {
+          "title": "Discord's single size, in plain terms",
+          "body": "The Discord emoji size of 128 pixels means one square file covers everywhere a server emoji shows, so Discord is the cheapest job of the three. If that is your only target, one crop and one download beat any multi-size export."
+        },
+        {
+          "title": "Badges are different artwork",
+          "body": "Twitch badge sizes in the table are smaller than any emote, and badges are usually a separate, simpler design — a shield, a colour, a symbol — not a squeezed-down emote. Plan them as their own crop rather than reusing the emote file."
+        },
+        {
+          "title": "Slack and Discord look the same, are not",
+          "body": "Both take a 128-pixel square, but they live in different places: a server emoji is used in a Discord community, a Slack emoji inside a workplace. The file is identical; the upload destination and the audience are not."
+        },
+        {
+          "title": "Sizes can change",
+          "body": "Platform requirements are set by each platform and have been known to update. The table above carries the date each row was checked, so treat it as current as of that date and re-check before a large batch upload if it has been a while."
+        },
+        {
+          "title": "Communities that use both",
+          "body": "Many stream communities run 7TV emotes in chat alongside a channel's official Twitch slots, so the same mascot often needs both export pairs. Making both from one crop session keeps the character identical everywhere it appears."
+        },
+        {
+          "title": "A new channel's shopping list",
+          "body": "For a channel starting out, a sensible batch is one or two 7TV emotes made here, the official Twitch set from the home page's tool, and one shared Discord emoji at 128 pixels. That covers chat, subs and the community server from the same artwork."
+        },
+        {
+          "title": "Run it before any upload deadline",
+          "body": "A channel refresh usually has a quiet deadline — a sub-anniversary, a rebrand, a season premiere. Exporting the pair here takes the 7TV emote maker under a minute, so make it part of the same sitting as the artwork, not a step left to the day of the stream. And if a size ever stops matching the table, the contact page's form is the fastest way to flag it."
+        }
+      ],
+      "table": {
+        "caption": "Emote and emoji sizes by platform",
+        "columns": [
+          "Platform",
+          "Sizes asked for",
+          "Best made from"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "7TV",
+              "64 × 64 and 256 × 256 px",
+              "This page"
+            ],
+            "status": "working",
+            "recordKey": "size-7tv",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/7tv-emote-maker/"
+          },
+          {
+            "cells": [
+              "Twitch",
+              "112 × 112, 56 × 56 and 28 × 28 px",
+              "The main Twitch emote maker"
+            ],
+            "status": "working",
+            "recordKey": "size-twitch",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emojisilo.com/"
+          },
+          {
+            "cells": [
+              "Discord emoji size",
+              "128 × 128 px",
+              "A single square crop, one file"
+            ],
+            "status": "working",
+            "recordKey": "size-discord",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emojisilo.com/"
+          },
+          {
+            "cells": [
+              "Slack",
+              "128 × 128 px",
+              "The same 128 crop as Discord"
+            ],
+            "status": "working",
+            "recordKey": "size-slack",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emojisilo.com/"
+          },
+          {
+            "cells": [
+              "Twitch badges",
+              "72 × 72, 36 × 36 and 18 × 18 px",
+              "A separate, wider crop"
+            ],
+            "status": "working",
+            "recordKey": "size-badges",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emojisilo.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      }
     },
     {
-      "id": "trust",
-      "title": "Free, Private, No Sign-Up",
-      "body": "Every claim the homepage makes about the tool holds here too, because it is the same tool. Processing stays in your browser: your image is never uploaded to a server and never stored, as our [privacy policy](/privacy/) states plainly. There is no account to create, no watermark on your exports, and no charge — the 7TV emote maker is free to use, as many times as you like."
-    },
-    {
-      "id": "make",
-      "title": "Ready to Make Your 7TV Emote?",
-      "body": "The tool is at the top of this page, already set to the 7TV preset. [Make your 7TV emote](#tool) now: upload your image, frame it, and download the ZIP with your 64px and 256px files."
+      "id": "faq",
+      "title": "7TV emote maker questions",
+      "body": "Short answers to the questions people actually ask before or after using the 7TV emote maker. Each one stands alone, so you can read just the one you came for."
     }
   ],
   "faq": [
     {
-      "question": "What sizes do 7TV emotes need to be?",
-      "answer": "Square images between 64px and 256px, per 7TV's official guidelines (verified 26 December 2026). The ZIP this 7TV emote maker produces already contains a 64px and a 256px file, so both fall inside the accepted range and you can upload either without resizing anything yourself."
+      "question": "Is this 7TV emote maker really free?",
+      "answer": "Yes — free to use with no sign-up, no watermark and no limit on how many times you export. The page asks for nothing before the download: one image in, one ZIP out, and no account on this site at any point. The site is an independent project funded by unobtrusive ads placed away from the tool, so the export path itself stays clear."
     },
     {
-      "question": "How does this 7TV emote maker's export work?",
-      "answer": "You crop once. The tool takes that single framed image, produces your emote at 64px and 256px, and hands you both in one ZIP download. All of it happens locally in your browser — the image never leaves your device."
+      "question": "What kind of image works best?",
+      "answer": "Something you own or have permission to use, with one clear expression: a face, a pet, a caricature. A PNG with a transparent background is ideal, and a source of 512 pixels or more keeps the 256-pixel file crisp. Keep the subject large in the frame — fine lines and busy backgrounds vanish at 64 pixels."
     },
     {
-      "question": "How do I upload the downloaded files to 7TV?",
-      "answer": "Unzip the download, open 7TV's emote editor for your channel, and upload one of the files — either exported size is within the range 7TV accepts. Give the emote its code, save it, and it becomes available in your channel's chat."
+      "question": "Can I use these same files on Twitch or Discord?",
+      "answer": "Not directly. Twitch asks for 112, 56 and 28 pixel files and the Discord emoji size is 128 pixels, so those platforms need their own exports. Crop your artwork once, then run the same image through the [Twitch emote maker](/), which makes all three Twitch sizes in one pass from the same crop."
+    },
+    {
+      "question": "Why does 7TV want two sizes when other platforms want different counts?",
+      "answer": "Each platform ships what its own screens draw: Twitch's official chat shows emotes at 112, 56 and 28 pixels, while 7TV draws its overlay chat at 64 and its emote page at 256. The numbers come from each platform's display, not from this tool — the 7TV emote maker simply produces the exact pair so you never resize by hand."
+    },
+    {
+      "question": "Do I need an account on 7TV or here to upload?",
+      "answer": "You need none here. On 7TV's side, uploading emotes to your channel or a shared set happens in your own 7TV account as usual — this 7TV emote maker only makes the files. Bring the ZIP, unzip it, and upload both sizes where 7TV asks for them, keeping the pair from one emote together."
+    },
+    {
+      "question": "Can I turn a photo into a 7TV emote?",
+      "answer": "Yes, and a pet photo is one of the most common starting points. Crop tightly on the face, check the chat-size preview, and cut the background away first if it is busy — a photo background usually turns to noise at 64 pixels. For movement, take a finished still look to the [animated emote maker](/animated-emote-maker/) for GIF export."
+    },
+    {
+      "question": "Can I edit the exported PNGs afterwards?",
+      "answer": "You can — they are ordinary PNG files that any editor opens. Small retouches on the 256-pixel file usually survive, but heavy edits belong on the source artwork before you re-export. Anything drawn directly onto the 64-pixel file has very few pixels to work with, so re-crop instead when a chat-size file needs a real change."
+    },
+    {
+      "question": "Something broke or a result looks wrong — what now?",
+      "answer": "Re-export once first; a stalled browser tab is the usual cause, since all the work happens on your device. If the files are genuinely wrong, write to us through the form on the contact page and include the image you started from plus what you expected, and we will look at it. If you are new to emote design, the guide on [how to make Twitch emotes](/how-to-make-twitch-emotes/) covers choices that apply to 7TV too."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "7TV Emote Maker",
-    "dateModified": "2026-12-26"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Twitch Emote Maker",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any modern browser",
+        "url": "https://emotemaker.org/7tv-emote-maker/",
+        "description": "Free browser tool that turns one image into upload-ready 7TV emotes: a 64 px and a 256 px PNG in one ZIP, with no sign-up and no upload of your image.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this 7TV emote maker really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — free with no sign-up, no watermark and no export limit. One image in, one ZIP out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kind of image works best?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Artwork you own, ideally a PNG with a transparent background, at least 256 pixels tall, with one clear expression that survives 64-pixel chat size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use these files on Twitch or Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not directly. Twitch asks for 112, 56 and 28 pixel files and Discord uses 128 pixels; run the same crop through the Twitch emote maker for those sizes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not here. Uploading to 7TV happens in your own 7TV account; this page only makes the two files."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

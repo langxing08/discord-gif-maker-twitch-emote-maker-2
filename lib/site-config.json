@@ -1,279 +1,419 @@
 {
-  "title": "Twitch Emote Maker – Free Browser Emote Creator",
-  "description": "Turn any image into upload-ready Twitch, Discord and 7TV emotes in your browser. All sizes at once, free, no account, no watermark, nothing uploaded.",
+  "title": "Twitch Emote Maker – Free Online Emote Maker",
+  "description": "Turn any image into upload-ready Twitch emotes: 28, 56 and 112 px transparent PNGs in one ZIP. Free, no sign-up, runs in your own browser.",
   "brandName": "Twitch Emote Maker",
   "domain": "emotemaker.org",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Twitch Emote Maker – Free, No Sign-Up, All Sizes at Once",
-      "description": "Turn any image into upload-ready Twitch emotes in your browser. All three required sizes in one ZIP download. Free, no sign-up, no watermark.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Emote Maker",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:400c594b133fc21cecc12619cde9216781dd359b504e5ff072ba303ebd8884e2",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Twitch Emote Maker",
-      "description": "Write to Twitch Emote Maker about a result that looks wrong, a missing feature, or a privacy request. Every message through the form reaches the site's owner.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "42b01c40a16965e52e9127484d43329bc8eb80807b04eb95032bf034f3052fe0",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:fd139d08e36dffd14e8170aa3e85be51c01e89293122cb403e3d347e120d5b2c",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Twitch Emote Maker",
-      "description": "Privacy Policy for Twitch Emote Maker: data practices, commitments, and how to reach the operator.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "2015b05737b709d8961c822070b698c1ea186d2ca592dbfa61b16a2dd6817e6d",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:21f679d4b9b0525fef96e4a327ded994d82757e183b0a1fd38a2d72f128e90ed",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use – Twitch Emote Maker",
-      "description": "The rules for using Twitch Emote Maker: acceptable use, what the tool does not promise, and the limits of our liability.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms of Use",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "dec3e6a21bfec692e0979bc283de508f5b34ac0dedbc7af141e3365e2ab49995",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4d992996b7aeea674ac60caf1165138b59fafe796b37cbce0fa51696ca191ae7",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy — Twitch Emote Maker",
-      "description": "Cookie Policy for Twitch Emote Maker: data practices, commitments, and how to reach the operator.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookie Policy",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "557163d95cfa1ca7c34716825cacbd640c5a313faebd09a0345a29b3cf2af1bf",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:8c254d7fabff8cc18843dc00b9ef80642cbadf917636069873d17d5fb31f255c",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
-    },
-    {
-      "path": "/7tv-emote-maker/",
-      "contentKey": "7tv-emote-maker",
-      "role": "tool_variant",
-      "title": "7TV Emote Maker – Free, No Sign-Up, One-Crop Export",
-      "description": "Turn any image into upload-ready 7TV emotes in your browser. Export 7TV sizes from 64px to 256px, preview at chat size, download one ZIP. Free, no sign-up.",
-      "index": true,
-      "navLabel": "7TV Emote Maker",
-      "lastModified": "2026-12-29",
-      "canonical": "/7tv-emote-maker/"
-    },
-    {
-      "path": "/how-to-make-twitch-emotes/",
-      "contentKey": "how-to-make-twitch-emotes",
-      "role": "guide",
-      "title": "How to Make Twitch Emotes: Sizes, Design & Upload",
-      "description": "Learn how to make Twitch emotes: the 112/56/28 px PNG sizes, a simple design workflow, upload rules, and how to export all three sizes in one ZIP.",
-      "index": true,
-      "navLabel": "Make Twitch emotes",
-      "lastModified": "2026-12-30",
-      "canonical": "/how-to-make-twitch-emotes/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Twitch Emote Maker – Free, No Sign-Up, All Sizes at Once",
+    "description": "Turn any image into upload-ready Twitch emotes: 28, 56 and 112 px transparent PNGs in one ZIP. Free, no sign-up, runs in your own browser.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Twitch Emote Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:0d3861e52680c8bbe1f13f33f4e478b7a4b89368be6c3f2fd1bfe356d6a2278b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/animated-emote-maker/",
+    "contentKey": "animated-emote-maker",
+    "title": "Animated Emote Maker – Free GIF Export, Twitch & Discord",
+    "description": "Turn your own frames into animated emotes in the format each platform asks for. Free, no sign-up, processed in your browser — every size in one download.",
+    "index": true,
+    "canonical": "/animated-emote-maker/",
+    "navLabel": "Animated Emote Maker",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/animated-emote-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f0b3cddde72d0cec4dbab88b9f31c4fb4aec9c08f6c15b1a3415e825c8de191d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:112dfb0cdb608254d263d321e3ab426771e05e89cb1117a15ae9a42b0d521895",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/7tv-emote-maker/",
+    "contentKey": "7tv-emote-maker",
+    "title": "7TV Emote Maker – Free, No Sign-Up, One-Crop Export",
+    "description": "One crop, one ZIP: upload-ready 7TV emotes at 64 px and 256 px. Free, no sign-up, and your image never leaves your browser.",
+    "index": true,
+    "canonical": "/7tv-emote-maker/",
+    "navLabel": "7TV Emote Maker",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/7tv-emote-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ad9fb9ca3c00ebf353b5adeea815ad1cfc3bd9a76f039fdb216cf5ec38ea93d0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:34939d5e050a031c05ee12a5be68d6cd553959c6a3a0aaf328c07cb0eee45ae7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/how-to-make-twitch-emotes/",
+    "contentKey": "how-to-make-twitch-emotes",
+    "title": "How to Make Twitch Emotes: Sizes, Design & Upload",
+    "description": "The full path to your first Twitch emote: required sizes, a five-step design workflow that reads at 28 px, and how uploading works.",
+    "index": true,
+    "canonical": "/how-to-make-twitch-emotes/",
+    "navLabel": "Emote Guide",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-to-make-twitch-emotes/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "faedac6d0b13b10ff0deb43d1c775ae4fdeaf0a6c305e0f87ef8c5e2187cad97",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:a109f83e5470a0a393b34fa5034d8d7c9d7007949c3115bef943701a56294f34",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Twitch Emote Maker – Message the Owner",
+    "description": "Message the owner of Twitch Emote Maker: report a wrong result, suggest an emote design feature, or ask a privacy question. A reply usually comes within a few days.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "875223fe09359cb4f7d5c6f7aa728fdcec93e474ca3e82ee45c7c51540f07ddc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4146296a2501768f9f47dcce81e1ab5504e72bac8a461d2a7027dd2a9ca5e6f3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Twitch Emote Maker",
+    "description": "The terms of use for Twitch Emote Maker: what you may do with the free tools, who owns the emotes you make, and what the site does not promise.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0631b4d02357435b1e025f12e4d6786f3e75b0cfd476f6571a1fe564de7e4570",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Twitch Emote Maker",
+    "description": "What Twitch Emote Maker collects: your images stay in your browser, the site keeps no account data, and form messages are used only to reply.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d9eb52b92fca46c766cd14c59bb5b5d8f01463ad53012d0b2d2dc9b5575f2093",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – Twitch Emote Maker",
+    "description": "The cookies Twitch Emote Maker uses: anonymous analytics and the identifiers ads may set, plus how to block or delete them in your browser.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:fcb1cf5cbe0100a6d150b1adf85e40ea63ebcadfac1b8d510bf667329ff4fa83",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  }
+],
   "nav": [
-    {
-      "label": "Emote Maker",
-      "href": "/"
-    },
-    {
-      "label": "7TV Emote Maker",
-      "href": "/7tv-emote-maker/"
-    },
-    {
-      "label": "Make Twitch emotes",
-      "href": "/how-to-make-twitch-emotes/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Twitch Emote Maker",
+    "href": "/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Animated Emote Maker",
+        "href": "/animated-emote-maker/"
+      },
+      {
+        "label": "7TV Emote Maker",
+        "href": "/7tv-emote-maker/"
+      },
+      {
+        "label": "Emote Guide",
+        "href": "/how-to-make-twitch-emotes/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
+  "background": "#fff9f4",
+  "surface": "#ffffff",
+  "text": "#241a1e",
+  "accent": "#d6246e",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "worked-examples",
+    "sizes",
+    "faq",
+    "closing-action-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
     "background": "#fff9f4",
     "surface": "#ffffff",
-    "text": "#33241d",
+    "text": "#241a1e",
     "accent": "#d6246e",
-    "font": "system-ui, sans-serif"
+    "secondary": "#5d4a50",
+    "gradient": {
+      "angle": 150,
+      "from": "#fadfe4",
+      "to": "#f3b9cc"
+    },
+    "font": "'Karla',system-ui,sans-serif",
+    "headingFont": "'Fredoka','Karla',system-ui,sans-serif"
   },
-  "visual": {
-    "layoutArchetype": "one workbench: the tool owns the first screen everywhere; re",
-    "navigationModel": "header carries the mark, the tool link and Contact grouped l",
-    "heroComposition": "one compact H1 line, then the workbench card filling the wid",
-    "radiusFamily": "one family: 10px on controls and inputs, 14px on the workben",
-    "buttonGeometry": "flat magenta fill, white label, 48px minimum height; pressed",
-    "surfaceTreatment": "surfaces are white or one warm tone step from the paper grou",
-    "backgroundTexture": "the transparency checkerboard, at 12% strength inside the wo",
-    "dataDisplay": "the size ladder drawn in code as squares at true relative sc",
-    "iconLanguage": "rounded pixel-block marks: squares and one dot, drawn in the",
-    "sectionSequence": [
-      "tool-first-screen",
-      "how-it-works",
-      "the-three-sizes",
-      "privacy",
-      "back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "the preview checkerboard drifts while the tool works",
-      "the three size tiles rise into place when the result lands",
-      "controls answer in 200ms ease"
-    ],
-    "typeScale": 1.36,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#fff9f4",
-      "surface": "#ffffff",
-      "text": "#33241d",
-      "accent": "#d6246e",
-      "secondary": "#1f7a6d",
-      "gradient": {
-        "angle": 150,
-        "from": "#fadfe4",
-        "to": "#f3b9cc"
-      },
-      "font": "Karla,'Segoe UI',sans-serif",
-      "headingFont": "Fredoka,'Trebuchet MS',sans-serif"
-    },
-    "variantDefaults": {
-      "hero": "H1 alone above the tool; no eyebrow, badge, picture or parag",
-      "tool": "one bounded workbench card; input side left, 28px chat previ",
-      "faq": "single-column questions that open to answers"
-    },
-    "aestheticDirection": "checker workbench",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.2
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1,
-      "textureOpacity": 0.12,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "One image in, every emote out.",
-      "lede": "Drop a picture and get upload-ready Twitch emotes in all three sizes, right in your browser."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "faq": "",
+    "upload": "",
+    "primary": ""
   },
+  "aestheticDirection": "ladder & checkerboard",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.2,
+      "section": 1.4
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.22,1,0.36,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Every size, one drop.",
+    "lede": "Drop one image and download upload-ready Twitch emotes at 112, 56 and 28 px in a single ZIP — free, no sign-up, in your own browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "H1 独行居中，读作工具名，其上无眉题、徽章或段落",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "一张全宽工作卡：左侧拖放区与主按钮同体，右侧结果区为棋盘格上的三枚尺寸预览阶梯；More options 折叠预设",
+        "source": "tool",
+        "capability": "emote-export"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "实例段配代码绘制的三尺寸阶梯图，栏宽",
+                "source": "worked-examples",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "dataGrid",
+                "variant": "尺寸/格式/上限的标签值成对表，行卡式，手机转标签行",
+                "source": "sizes",
+                "mobilePresentation": "cards"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "单列问题点开显答案",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "收尾一个动作，用工具自己的动词 Download your emotes，锚回 #tool",
+        "source": "faq",
+        "motion": "无"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/animated-emote-maker/": {
     "root": {
       "type": "shell",
       "children": [
@@ -282,46 +422,47 @@
         },
         {
           "type": "hero",
-          "variant": "one compact line naming the tool, nothing above the tool",
+          "variant": "H1 独行，读作 Animated Emote Maker",
           "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "one bounded workbench card on a faint checkerboard texture:",
-          "capability": "emote-export",
-          "motion": "the preview stage's checkerboard drifts softly while working"
+          "variant": "同一套工作卡预设为动画变体：帧拖放区与主按钮同体，右侧棋盘格上的动画预览阶梯与 Play/Pause 切换",
+          "source": "tool",
+          "capability": "emote-export"
         },
         {
-          "type": "prose",
-          "source": "how-it-works",
-          "emphasis": "normal"
-        },
-        {
-          "type": "group",
-          "variant": "reading column with the size ladder drawn as nested code-dra",
+          "type": "row",
           "children": [
             {
-              "type": "dataGrid",
-              "variant": "code-drawn ladder: 28, 56 and 112 px squares at true relativ",
-              "source": "emote-sizes",
-              "mobilePresentation": "cards"
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "worked-examples",
+                  "emphasis": "lead"
+                }
+              ]
             },
             {
-              "type": "media",
-              "variant": "wide attributed figure of the original checker-and-squares a",
-              "source": "how-it-works"
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "各平台动画规格标签值表",
+                  "source": "specs",
+                  "mobilePresentation": "cards"
+                }
+              ]
             }
           ]
         },
         {
-          "type": "prose",
-          "source": "privacy",
-          "emphasis": "quiet"
-        },
-        {
           "type": "actions",
-          "variant": "one closing action in the tool's own verb, linking back to t",
-          "source": "get-started"
+          "variant": "收尾一个动作，用工具自己的动词 Make your animated emote，锚回 #tool",
+          "source": "specs"
         },
         {
           "type": "footer"
@@ -329,295 +470,700 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact line naming the contact page",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "what-to-write",
-            "emphasis": "normal"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-cannot-help",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-handle"
-          },
-          {
-            "type": "prose",
-            "source": "cookies"
-          },
-          {
-            "type": "prose",
-            "source": "your-rights"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "warranty-and-liability"
-          },
-          {
-            "type": "prose",
-            "source": "termination"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "cookie-categories"
-          },
-          {
-            "type": "prose",
-            "source": "withdrawal"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "emote-export",
-      "title": "Emote maker",
-      "summary": "Turn one image into upload-ready emotes in the browser: 28/56/112 px PNGs, previewed in a 28px chat line, exported as one ZIP. All processing on the visitor's device.",
-      "operation": "file-transform",
-      "params": {
-        "targetMimeType": "image/png",
-        "targetExtension": "png",
-        "maxInputBytes": 26214400
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Your image never leaves your browser.",
-      "inputs": [
+  "/7tv-emote-maker/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "image",
-          "kind": "file",
-          "label": "Your image",
-          "required": true,
-          "accept": [
-            "image/png",
-            "image/jpeg",
-            "image/webp"
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "H1 独行，读作 7TV Emote Maker",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "同一工作卡预设为 7TV 64/256 单裁单包导出",
+          "source": "tool",
+          "capability": "emote-export"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "7TV 规格标签值表",
+                  "source": "specs",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "comparison",
+                  "emphasis": "normal"
+                }
+              ]
+            }
           ]
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "file",
-          "label": "Emotes ZIP — 28, 56 & 112 px",
-          "downloadName": "{name}-emotes.zip",
-          "mimeType": "application/zip"
         },
         {
-          "kind": "value",
-          "label": "28 px chat preview"
-        }
-      ],
-      "states": {
-        "idle": "dropzone invites an image; the preview stage shows its empty checkerboard, no pl",
-        "working": "the image name shows in the dropzone, the preview fills as soon as 28 px is read",
-        "success": "the 28px chat line shows the emote in place, the three size tiles sit under it,",
-        "error": "a plain line by the input names what went wrong (unreadable file, wrong type); the image and settings stay loaded for a",
-        "empty": "no input yet: the preview stage shows nothing standing in for a result"
-      },
-      "validation": [
-        {
-          "id": "file-type",
-          "rule": "file must be PNG, JPEG or WebP",
-          "message": "Choose a PNG, JPEG or WebP image"
+          "type": "faq",
+          "source": "faq"
         },
         {
-          "id": "file-size",
-          "rule": "file must be 10 MB or smaller",
-          "message": "That image is over 10 MB — choose a smaller one"
+          "type": "actions",
+          "variant": "收尾一个动作，用工具自己的动词 Make your 7TV emotes，锚回 #tool",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
         }
-      ],
-      "limits": {
-        "maxInputBytes": 10485760,
-        "notes": "everything runs in the visitor's browser; no upload, no queue"
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete",
-        "export",
-        "export-error"
       ]
     }
-  ],
-  "toolSpecs": [],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "file-transform"
-    ],
-    "requiresAuth": false,
-    "requiresBilling": false
   },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "37b7a503a9751b3aa1e28bb23fe8fabcf14d0ce4ec6f5c0fd014a620cc82f4ec",
-  "assetPlan": [
-    {
-      "path": "/images/entities/twitch-static-emote-specs.svg",
-      "subject": "Static emote (manual upload)",
-      "purpose": "",
-      "alt": "Static emote (manual upload)",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "twitch-static-emote-specs",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
+  "/how-to-make-twitch-emotes/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "指南标题独行，配一行导语与页内目录",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "阅读栏宽度，尺寸梯图形随文",
+                  "source": "sizes",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "steps",
+                  "variant": "平实编号五步，每步配代码绘制的小图形",
+                  "source": "workflow"
+                },
+                {
+                  "type": "media",
+                  "variant": "栏目宽归属插图：主播深夜做表情的实拍，带摄影师署名",
+                  "source": "workflow"
+                },
+                {
+                  "type": "prose",
+                  "source": "upload",
+                  "emphasis": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "收尾一个动作，用工具自己的动词 Make your emotes now，链到首页工具",
+          "source": "upload"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
-  ],
-  "recipeCss": ":root{--background:#FFF9F4;--surface:#FFFFFF;--surface-alt:#F6EEE6;--text:#33241D;--accent:#D6246E;--on-accent:#FFFFFF;--secondary:#1F7A6D;--line:#E5D6C8;--radius:14px;--radius-small:10px;--checker-a:#F1E7DC;--checker-b:#FAF3EB}body{background:var(--background);color:var(--text);font-family:Karla,'Segoe UI',sans-serif;line-height:1.6}h1,h2,h3{font-family:Fredoka,'Trebuchet MS',sans-serif;font-weight:600;letter-spacing:-0.01em}.ss-tool{background:var(--surface);border-radius:var(--radius);background-image:repeating-conic-gradient(var(--checker-a) 0% 25%,var(--checker-b) 0% 50%);background-size:28px 28px;background-blend-mode:soft-light}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-small);min-height:48px;font-family:Fredoka,sans-serif}.ss-primary:hover{background:#B91B5C}.ss-primary:active{background:#A3154F}.ss-primary[aria-disabled='true']{background:#E999BE;color:#7A1B49;cursor:not-allowed}.ss-secondary{text-decoration:underline;color:var(--secondary)}.ss-drop{border:2px dashed var(--accent);border-radius:var(--radius-small);background:rgba(255,255,255,.85)}.ss-drop:hover,.ss-drop.dragover{border-style:solid;background:#fff}a,button,input,select,textarea{transition:background-color .2s ease,border-color .2s ease,color .2s ease}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:var(--radius-small);min-height:44px}@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}",
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "Contact 标题独行",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write",
+                  "emphasis": "normal"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-expect",
+                  "emphasis": "normal"
+                },
+                {
+                  "type": "prose",
+                  "source": "cannot-help",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "emote-export",
+    "title": "Emote export",
+    "summary": "One image (or a set of animation frames) in, upload-ready emotes out: 112/56/28 px transparent PNGs in one ZIP, or an animated GIF/WebP at the page's preset — processed entirely in the visitor's browser.",
+    "operation": "file-transform",
+    "params": {
+      "targetMimeType": "image/png",
+      "targetExtension": "png",
+      "maxInputBytes": 20971520,
+      "acceptMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+      ]
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Your image never leaves your browser — there is no upload and no account.",
+    "inputs": [
+      {
+        "id": "image",
+        "kind": "file",
+        "label": "Your image",
+        "required": true,
+        "accept": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "file",
+        "label": "ZIP with 112, 56 and 28 px transparent PNGs (animated preset: the animated emote",
+        "downloadName": "{name}-twitch-emotes.zip",
+        "mimeType": "application/zip"
+      }
+    ],
+    "states": {
+      "idle": "Empty drop zone with a Choose file button; the result ladder waits for the visit",
+      "working": "The visitor's image sits in the zone, a named step and a progress bar show the t",
+      "success": "The three previews sit on the checkerboard ladder and a real Download ZIP button",
+      "error": "The rejected file type or size is named next to the zone with a Try another image line",
+      "empty": "No placeholder result before any input"
+    },
+    "validation": [
+      {
+        "id": "type",
+        "rule": "file is PNG, JPG or WebP",
+        "message": "That file type isn't supported — use a PNG, JPG or WebP."
+      },
+      {
+        "id": "size",
+        "rule": "file is 20 MB or smaller",
+        "message": "That file is over 20 MB — save it smaller and try again."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20971520,
+      "notes": "The animated page presets this same tool for frame input and GIF/WebP output. Runs on the visitor's device; decoding and export keep working when the tab is backgrounded (worker, P24); settings set be"
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete",
+      "export",
+      "tool-error"
+    ]
+  },
+  {
+    "id": "emote-message",
+    "title": "Contact message",
+    "summary": "The contact page's working message form; the message reaches the owner and the page states what happens next.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Form messages are used only to reply to you.",
+    "inputs": [
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Sent confirmation shown in the form's status line"
+      }
+    ],
+    "states": {
+      "idle": "Form with empty fields and a quiet Send button",
+      "working": "Send shows it is waiting",
+      "success": "The status line says the message was sent",
+      "error": "The status line names what failed and what to do",
+      "empty": "No fake confirmation before sending"
+    },
+    "validation": [
+      {
+        "id": "email",
+        "rule": "email is a valid address",
+        "message": "Enter an email address so a reply can reach you."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "Platform contact form (data-shipsite-contact) carries the submission; the binding covers the visible states."
+    },
+    "telemetry": [
+      "task-complete"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "ba253186c961fb01a6b7b4d43c9328a9dfe4cee37e57ccac099a134ecf8369ff",
+  "assetPlan": [
+  {
+    "path": "/images/entities/twitch-static-emote-sizes.svg",
+    "subject": "Static emote (manual upload)",
+    "purpose": "",
+    "alt": "Static emote (manual upload)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "twitch-static-emote-sizes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/twitch-animated-specs.svg",
+    "subject": "Twitch emote",
+    "purpose": "",
+    "alt": "Twitch emote",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "twitch-animated-specs",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/discord-animated-specs.svg",
+    "subject": "Discord emoji",
+    "purpose": "",
+    "alt": "Discord emoji",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "discord-animated-specs",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/emotemaker-animated-export.svg",
+    "subject": "This site's export",
+    "purpose": "",
+    "alt": "This site's export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "emotemaker-animated-export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/7tv-input-formats.svg",
+    "subject": "Input",
+    "purpose": "",
+    "alt": "Input",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "7tv-input-formats",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/7tv-one-crop.svg",
+    "subject": "Crop",
+    "purpose": "",
+    "alt": "Crop",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "7tv-one-crop",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/7tv-output-files.svg",
+    "subject": "Output",
+    "purpose": "",
+    "alt": "Output",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "7tv-output-files",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/7tv-browser-processing.svg",
+    "subject": "Privacy",
+    "purpose": "",
+    "alt": "Privacy",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "7tv-browser-processing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/7tv-64-file.svg",
+    "subject": "Chat file",
+    "purpose": "",
+    "alt": "Chat file",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "7tv-64-file",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/7tv-256-file.svg",
+    "subject": "Detail file",
+    "purpose": "",
+    "alt": "Detail file",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "7tv-256-file",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/size-7tv.svg",
+    "subject": "7TV",
+    "purpose": "",
+    "alt": "7TV",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "size-7tv",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/size-twitch.svg",
+    "subject": "Twitch",
+    "purpose": "",
+    "alt": "Twitch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "size-twitch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/size-discord.svg",
+    "subject": "Discord emoji size",
+    "purpose": "",
+    "alt": "Discord emoji size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "size-discord",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/size-slack.svg",
+    "subject": "Slack",
+    "purpose": "",
+    "alt": "Slack",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "size-slack",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/size-badges.svg",
+    "subject": "Twitch badges",
+    "purpose": "",
+    "alt": "Twitch badges",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "size-badges",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/twitch-emote-size-112.svg",
+    "subject": "112 × 112 px",
+    "purpose": "",
+    "alt": "112 × 112 px",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "twitch-emote-size-112",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/twitch-emote-size-56.svg",
+    "subject": "56 × 56 px",
+    "purpose": "",
+    "alt": "56 × 56 px",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "twitch-emote-size-56",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/twitch-emote-size-28.svg",
+    "subject": "28 × 28 px",
+    "purpose": "",
+    "alt": "28 × 28 px",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "twitch-emote-size-28",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#FFF9F4;--surface:#FFFFFF;--surface-alt:#F7EDE6;--text:#241A1E;--text-quiet:#5D4A50;--accent:#D6246E;--on-accent:#FFFFFF;--line:#E8D8D2;--radius-s:10px;--radius-m:16px;--radius-l:20px;font-family:'Karla',system-ui,sans-serif;color:var(--text);background:var(--background)}h1,h2,h3,.ss-hero-head h1{font-family:'Fredoka','Karla',sans-serif;font-weight:600;letter-spacing:-0.01em}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}button.ss-primary,[data-shipsite-primary]{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-s);font-weight:700;transition:filter .2s ease-out-quart,transform .2s ease-out-quart}button.ss-primary:hover{filter:brightness(1.08)}button.ss-primary:active{filter:brightness(.92);transform:translateY(1px)}button.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}footer :where(a,button):focus-visible{outline-color:var(--text)}::selection{background:var(--accent);color:var(--on-accent)}.checkerboard{background-image:conic-gradient(var(--line) 25%,#fff 0 50%,var(--line) 0 75%,#fff 0);background-size:16px 16px}@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "emote-export"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "emote-export",
+    "emote-message"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Tool",
-      "links": [
-        {
-          "label": "Twitch Emote Maker",
-          "href": "/"
-        },
-        {
-          "label": "7TV Emote Maker",
-          "href": "/7tv-emote-maker/"
-        },
-        {
-          "label": "Make Twitch emotes",
-          "href": "/how-to-make-twitch-emotes/"
-        }
-      ]
-    },
-    {
-      "title": "Help",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Use",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Twitch Emote Maker is an independent tool, not affiliated with Twitch, Discord or 7TV. Emote requirements follow each platform's published specifications. Your images are processed in your own browser and never uploaded.",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-9KK0EX6TF3",
-    "clarity": "zzmvermsns",
-    "gtm": "GTM-PHXR8ZMC",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "emotemaker.org"
-    }
+  {
+    "title": "Tools",
+    "links": [
+      {
+        "label": "Twitch Emote Maker",
+        "href": "/"
+      },
+      {
+        "label": "Animated Emote Maker",
+        "href": "/animated-emote-maker/"
+      },
+      {
+        "label": "7TV Emote Maker",
+        "href": "/7tv-emote-maker/"
+      }
+    ]
   },
-  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
+  {
+    "title": "Learn",
+    "links": [
+      {
+        "label": "Emote Guide",
+        "href": "/how-to-make-twitch-emotes/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Twitch Emote Maker is an independent site run by its owner and is not affiliated with Twitch, Discord or 7TV. Your images are processed in your own browser and never uploaded."
 }

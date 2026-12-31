@@ -1,7 +1,7 @@
 {
   "name": "Twitch Emote Maker",
   "short_name": "Twitch Emote Maker",
-  "description": "Turn any image into upload-ready Twitch, Discord and 7TV emotes in your browser. All sizes at once, free, no account, no watermark, nothing uploaded.",
+  "description": "Turn any image into upload-ready Twitch emotes: 28, 56 and 112 px transparent PNGs in one ZIP. Free, no sign-up, runs in your own browser.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#fff9f4",

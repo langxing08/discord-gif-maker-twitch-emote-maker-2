@@ -1,25 +1,41 @@
 {
-  "title": "Cookie Policy — Twitch Emote Maker",
-  "description": "Cookie Policy for Twitch Emote Maker: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy – Twitch Emote Maker",
+  "description": "The cookies Twitch Emote Maker uses: anonymous analytics and the identifiers ads may set, plus how to block or delete them in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Twitch Emote Maker. Practices change only after this page is updated.",
+  "heroText": "Twitch Emote Maker uses as few cookies as it can: none are needed to make emotes. Ads and anonymous analytics may set the ones described here.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-this-site-sets",
+      "title": "What this site sets",
+      "body": "The tools themselves set no cookies: an export works the same with cookies blocked. The site's anonymous analytics may set a small identifier to count visits per tool without recording who the visitor is."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "ad-cookies",
+      "title": "Ads",
+      "body": "Third-party ads shown away from the tool may set their own cookies or similar identifiers to measure and limit how often an ad appears. The site does not control those identifiers; their use follows the ad providers' own policies."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Your browser's settings let you block or delete cookies for this site or all sites, and every major browser has a clear-cookies option under its privacy settings. Blocking them does not remove any tool feature: sizes, GIF export and the rest work regardless.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "Questions about this policy go through the [contact form](/contact/). The data behind these identifiers is described in the [privacy policy](/privacy/)."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-26"
+    "@type": "Article",
+    "name": "Cookie Policy – Twitch Emote Maker",
+    "url": "https://emotemaker.org/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Twitch Emote Maker",
+      "url": "https://emotemaker.org/"
+    }
   }
 }
