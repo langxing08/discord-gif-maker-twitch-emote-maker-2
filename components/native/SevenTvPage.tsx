@@ -64,6 +64,14 @@ export default function SevenTvPage({ content, config }: NativeRouteProps) {
       <main id="main">
         <EmoteTool ui={t} sampleSrc="/samples/emote-sample.png" defaultPreset="7tv" title={content.h1} intro={content.heroText} />
         {flow.map(renderSection)}
+        <Section id="related-guide" title="New to emote design?">
+          <p>
+            If you have not drawn an emote before, the step-by-step guide{" "}
+            <a href="/how-to-make-twitch-emotes/">how to make Twitch emotes</a> walks through
+            the 112/56/28 px sizes, a simple design workflow, Twitch's upload rules and how to
+            export every size at once.
+          </p>
+        </Section>
         {faq.length ? (
           <Section id="faq" title={t.faqTitle}>
             <Faq items={faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />

@@ -165,12 +165,33 @@
       "navLabel": "7TV Emote Maker",
       "lastModified": "2026-12-29",
       "canonical": "/7tv-emote-maker/"
+    },
+    {
+      "path": "/how-to-make-twitch-emotes/",
+      "contentKey": "how-to-make-twitch-emotes",
+      "role": "guide",
+      "title": "How to Make Twitch Emotes: Sizes, Design & Upload",
+      "description": "Learn how to make Twitch emotes: the 112/56/28 px PNG sizes, a simple design workflow, upload rules, and how to export all three sizes in one ZIP.",
+      "index": true,
+      "navLabel": "Make Twitch emotes",
+      "lastModified": "2026-12-30",
+      "canonical": "/how-to-make-twitch-emotes/"
     }
   ],
   "nav": [
-      { "label": "Emote Maker", "href": "/" },
-      { "label": "7TV Emote Maker", "href": "/7tv-emote-maker/" }
-    ],
+    {
+      "label": "Emote Maker",
+      "href": "/"
+    },
+    {
+      "label": "7TV Emote Maker",
+      "href": "/7tv-emote-maker/"
+    },
+    {
+      "label": "Make Twitch emotes",
+      "href": "/how-to-make-twitch-emotes/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -553,6 +574,10 @@
         {
           "label": "7TV Emote Maker",
           "href": "/7tv-emote-maker/"
+        },
+        {
+          "label": "Make Twitch emotes",
+          "href": "/how-to-make-twitch-emotes/"
         }
       ]
     },
