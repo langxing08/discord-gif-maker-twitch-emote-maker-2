@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-31 · 保持免费，等市场机会验证后再收费；高级功能先做 waiting list — owner's words: "好的，我已经按照你的建议点击改成免费版了，但你要记住市场机会验证后再收费" — examples, not rules: GIF 导出做成 waiting list — why: 站长定下收费原则：先免费攒用户，验证需求后才收费 (from dijiang:turn_43175af974a045749a80)
 
 ## Never do
 _(none yet)_
@@ -20,5 +20,7 @@ _(none yet)_
 - 2026-12-27 · QA keeps finding: route-1:jtbd-e2e-failed:file-transform:emote-export:tool_primary_action_no_terminal_state: after clicking this surface's primary action its data-state stayed "(none)" for 11.5s (expected "success" or "e — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_a386c69d-d59-infra-qa)
 
 ## Lessons
+- 2026-12-31 · Nested-composition trap: any block that nests kit Sections inside a non-.ss-lines wrapper (the em-guide-grid on /how-to-make-twitch-emotes/, the em-duo on /7tv-emote-maker/) must give each nested section's container `gri — why: Build check 2026-12-31 flagged div.em-guide-grid text at x=156 vs the shared x=120 edge; Playwright on the rebuilt dist showed guide h2s/paragraphs at 156 until the guide rule gained grid-column: full, mirroring the em-duo rule already shipped for the 7tv page (from run_aeccbe2e-1c0)
+- 2026-12-31 · todo 的 items 必须一行一条、不要整段引号包裹；含「deferred: <原因>」时也要单独成行，否则整段被当成一个未完成任务，finish 会被拦。 — why: turn 1 的 finish 连续两次被 1 open item 拦下，turn 2 改为一行一条后 todo 判 0 open。 (from run_435c934d-983-design)
 - 2026-12-27 · The platform re-check quoted a sentence ("The square-crop engine on this page is preset for Discord's emoji spec…") and a route (/discord-emoji-maker/) that do not exist in this site's source or any commit; do not hunt f — why: git log --all -S on "square-crop engine" and "discord-emoji-maker" is empty and site-config declares only /, /contact/, /privacy/, /terms/, /cookies/; the site's only processing claim is the consistent in-browser fact (hero, privacy section, privacyNote, foote (from run_90d02913-c0a)
 - 2026-12-26 · 本站视觉方向定为「Ladder & Checkerboard」：28/56/112 尺寸梯与透明棋盘格（代码绘制）是唯一母题，暖纸底 #FFF9F4 + 洋红 #D6246E，Fredoka/Karla；不要换成深底霓虹或平台徽章行。 — why: check_design 通过的契约以此为系统；近期站点已有酸 lime、深底等 9 种底色，撞型会被判模板。 (from run_dc991223-c66-design)

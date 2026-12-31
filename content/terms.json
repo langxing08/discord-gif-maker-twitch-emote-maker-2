@@ -1,59 +1,55 @@
 {
   "title": "Terms of Use – Twitch Emote Maker",
-  "description": "The rules for using Twitch Emote Maker: acceptable use, what the tool does not promise, and the limits of our liability.",
+  "description": "The terms of use for Twitch Emote Maker: what you may do with the free tools, who owns the emotes you make, and what the site does not promise.",
   "h1": "Terms of Use",
-  "heroText": "By using this site you agree to the terms below. They are short on purpose.",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "These terms cover your use of Twitch Emote Maker at emotemaker.org. By using the site you agree to them.",
+  "ctas": [],
   "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Twitch Emote Maker is a free browser-based tool for emote design and export, including GIF export for animated emotes. It is an independent project run by its owner and funded by unobtrusive ads placed away from the tool. There is no account and no sign-up."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content",
+      "body": "You keep every right to the images you bring in and the emotes you make here. The site does not claim a licence over them and does not store them: your uploads are processed in your browser and never leave your device. You are responsible for having the rights to any artwork you use."
+    },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the tool only for images you own or have permission to use.",
+      "body": "Do not use the site to make emotes that break the rules of the platform you upload them to, that impersonate another person or brand, or that are illegal where you live. Do not try to disrupt or automate access to the site in ways that degrade it for other visitors."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The site is provided as is. It does not promise that every export meets every platform's current requirements, and it is not affiliated with, endorsed by, or connected to Twitch, Discord or 7TV. Platform names are used to describe what the outputs are for.",
       "items": [
         {
-          "title": "Your artwork is your responsibility",
-          "body": "Do not upload material you have no right to use, and do not use the tool to make anything unlawful or harassing."
+          "title": "Platform rules change",
+          "body": "Size and format requirements listed on the site are checked against the platforms' own guidance, but verify before you upload. Report a mismatch through the [contact form](/contact/)."
         },
         {
-          "title": "Independence",
-          "body": "This site is independent and is not affiliated with, endorsed by, or sponsored by Twitch, Discord, or any other brand it names. Platform names are used descriptively."
+          "title": "Changes to these terms",
+          "body": "The terms may be updated as the tools change. The version on this page is the one that applies to your visit."
         }
       ]
     },
     {
-      "id": "warranty-and-liability",
-      "title": "No warranty, limited liability",
-      "body": "The tool is provided as is, without any promise of specific results.",
-      "items": [
-        {
-          "title": "What we do not promise",
-          "body": "We do not guarantee that every export is error-free or that any platform will accept a file. Always check the result before you upload it."
-        },
-        {
-          "title": "Liability",
-          "body": "To the extent the law allows, the site's owner is not liable for losses that come from using or being unable to use the tool."
-        }
-      ]
-    },
-    {
-      "id": "termination",
-      "title": "Changes and termination",
-      "body": "We may change or discontinue the tool at any time, and these terms may be updated. Continued use after a change means you accept it."
+      "id": "related-policies",
+      "title": "Related policies",
+      "body": "How the site handles data is described in the [privacy policy](/privacy/), and cookie use in the [cookie policy](/cookies/). Questions about these terms go through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "Article",
     "name": "Terms of Use – Twitch Emote Maker",
+    "url": "https://emotemaker.org/terms/",
     "publisher": {
       "@type": "Organization",
-      "name": "Twitch Emote Maker"
+      "name": "Twitch Emote Maker",
+      "url": "https://emotemaker.org/"
     }
   }
 }

@@ -1,34 +1,39 @@
 {
-  "title": "Privacy Policy — Twitch Emote Maker",
-  "description": "Privacy Policy for Twitch Emote Maker: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy – Twitch Emote Maker",
+  "description": "What Twitch Emote Maker collects: your images stay in your browser, the site keeps no account data, and form messages are used only to reply.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Twitch Emote Maker. Practices change only after this page is updated.",
+  "heroText": "Twitch Emote Maker collects as little as a free tool can. Your images never leave your browser, and there are no accounts.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "your-images",
+      "title": "Your images",
+      "body": "The emote maker runs in your browser. Images you drop in are processed on your device and are not uploaded to the site or anyone else, so there is nothing about them for the site to store, share or sell."
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser, on the visitor's device. No other party receives it."
+      "id": "what-is-collected",
+      "title": "What the site collects",
+      "body": "Two things only. Anonymous usage counts, which record how often tools are used but not who used them, so the owner knows what to fix and build. And the messages you send through the [contact form](/contact/), which are kept so they can be answered, and deleted on request.",
+      "items": [
+        {
+          "title": "No accounts, no sign-up",
+          "body": "The tools work without an account, so there is no profile, no password and no email on file unless you write in yourself."
+        },
+        {
+          "title": "No sale of data",
+          "body": "Nothing collected here is sold or shared for advertising profiles."
+        }
+      ]
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+      "id": "ads-and-analytics",
+      "title": "Ads and analytics",
+      "body": "The site is funded by unobtrusive ads placed away from the tool. Ads and anonymous analytics may set cookies or use similar identifiers; what they are and how to control them is in the [cookie policy](/cookies/)."
     },
     {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "changes-and-contact",
+      "title": "Changes and contact",
+      "body": "This policy may be updated as the site changes; the version on this page applies to your visit. Privacy questions and deletion requests go through the [contact page](/contact/), and are answered within a few days."
     },
     {
       "id": "your-files",
@@ -38,8 +43,13 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-26"
+    "@type": "Article",
+    "name": "Privacy Policy – Twitch Emote Maker",
+    "url": "https://emotemaker.org/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Twitch Emote Maker",
+      "url": "https://emotemaker.org/"
+    }
   }
 }

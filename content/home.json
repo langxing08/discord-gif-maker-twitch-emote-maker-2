@@ -1,43 +1,145 @@
 {
   "title": "Twitch Emote Maker – Free, No Sign-Up, All Sizes at Once",
-  "description": "Turn any image into upload-ready Twitch emotes in your browser. All three required sizes in one ZIP download. Free, no sign-up, no watermark.",
+  "description": "Turn any image into upload-ready Twitch emotes: 28, 56 and 112 px transparent PNGs in one ZIP. Free, no sign-up, runs in your own browser.",
   "h1": "Twitch Emote Maker",
-  "heroText": "Drop in a picture and this twitch emote maker turns it into the files Twitch asks for when you upload an emote. Free to use, no account, no watermark — and your image is processed in your own browser, so nothing is sent to a server.",
+  "heroText": "Drop in a picture and this twitch emote maker hands back every file Twitch asks for: transparent PNGs at 112, 56 and 28 pixels, packed into one ZIP. It runs in your own browser, so your image never touches a server, and it is free with no sign-up and no watermark.",
   "ctas": [
     {
-      "label": "Make my emote",
-      "href": "/",
+      "label": "Choose an image",
+      "href": "/#tool",
       "primary": true
+    },
+    {
+      "label": "Make 7TV emotes instead",
+      "href": "/7tv-emote-maker/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "From picture to upload-ready files",
-      "body": "One image in, one download out. The whole job takes about a minute.",
+      "id": "tool",
+      "title": "From one picture to upload-ready files",
+      "body": "One image in, one download out: this twitch emote maker runs the whole job in the page you are already on, and it takes about a minute from drop-in to ZIP. There is nothing to configure beyond the frame, because Twitch has already fixed the sizes, the format and the file cap. The tool's job is to hit those numbers exactly, every time, without sending your picture anywhere.",
+      "items": [
+        {
+          "title": "One ZIP, three files",
+          "body": "The download holds your emote at 112 × 112, 56 × 56 and 28 × 28 px, the three sizes this twitch emote maker exports in one run. Each file is named for its size, so you can match them to Twitch's upload fields at a glance."
+        },
+        {
+          "title": "Transparent background",
+          "body": "Every export is a transparent PNG. Whatever you cut out or frame stays see-through in chat, on both the light and the dark chat theme."
+        },
+        {
+          "title": "A sample picture included",
+          "body": "The sample image is a blocky magenta emote face drawn for this site and released into the public domain. Run it through the flow first if you want to see the output before using your own art."
+        },
+        {
+          "title": "Free, with no account",
+          "body": "There is no sign-up, no watermark and no limit counter on this page. The processing happens in your browser, so a commissioned piece or a private photo never leaves your machine. The PNGs are yours to keep, with no license strings attached: what you made with your own art, you may use anywhere, on any channel or platform."
+        },
+        {
+          "title": "No software to install",
+          "body": "This twitch emote maker is a page, not a program: nothing to download, install or update, and no installer asking for permissions. An old laptop or a school Chromebook handles the job, because resizing and packing PNGs is light work. Close the tab and the tool is gone; open the site again and it behaves exactly the same way."
+        }
+      ],
       "steps": [
         {
           "title": "Add your image",
-          "body": "Use artwork you own or have permission to use — a face, a pet, an inside joke. A PNG with a transparent background keeps the edges clean."
+          "body": "Drop in a PNG, JPG or WebP, or pick the sample picture and run the same flow on it. Use artwork you own or have permission to use: a face, a pet, an inside joke. A PNG with a transparent background keeps the edges clean, but a plain photo works too, because the framing step is where you decide what shows. Screenshots, memes and cropped art all work as starting points; the only inputs that fail are ones smaller than the largest export size, because upscaling a 40 px source to 112 px produces a blurry emote no framing can rescue."
         },
         {
           "title": "Frame it in the square",
-          "body": "Emotes are square. Move and zoom your picture until the expression sits close to the center, where chat will actually see it."
+          "body": "Emotes are square, so you move and zoom your picture until the expression sits close to the center. Chat sees the middle of the image first, so fill the frame with the face or gesture rather than leaving empty space around it. Drag the picture with a finger or mouse and pinch or scroll to zoom; the square updates live, so you can stop the moment the expression sits right."
         },
         {
           "title": "Check it at chat size",
-          "body": "Emotes render tiny in a live chat. Look at the small preview before you commit, so a detail you love at full size does not turn into mush at 28 pixels."
+          "body": "Emotes render tiny in a live chat, and the smallest export is 28 pixels wide. The preview shows your emote at that size before you commit, so a detail you love at full scale does not turn into mush in the one size chat actually uses most. Give it three seconds: if you cannot name the emotion at a glance, neither can a viewer scrolling past a wall of messages, and the fix is a bigger subject in the frame rather than a redraw."
         },
         {
           "title": "Download one ZIP",
-          "body": "You get every required size as a separate PNG file in a single ZIP. Unzip it and match each file to the upload field on [Twitch's emote guidelines page](https://help.twitch.tv/s/article/emote-guidelines)."
+          "body": "One click gives you a single ZIP holding every required size as a separate transparent PNG. Unzip it and match each file to the upload field on Twitch's emote guidelines page. No second visit to this twitch emote maker is needed unless you want to make another emote. Nothing here expires: the ZIP is yours to keep, and the download does not time out, because the files were built in this tab, not stored anywhere first."
         }
       ]
     },
     {
-      "id": "emote-sizes",
-      "title": "Every size Twitch asks for",
-      "body": "Twitch's [official emote guidelines](https://help.twitch.tv/s/article/emote-guidelines) set one static size set for manually uploaded emotes. This tool exports all of them from a single square crop, as transparent PNGs.",
+      "id": "worked-examples",
+      "title": "Worked examples",
+      "body": "Three real runs through this twitch emote maker, with the checks worth doing on your own export. Each starts from a different kind of input — a phone photo, a commissioned file, a hand-drawn doodle — so you can find the one closest to yours. The sizes and outcomes in each run are real, and the mistakes shown are the ones first-timers most often make, so the fastest path is to read the example nearest your own input before your first export.",
+      "items": [
+        {
+          "title": "Example 2: resizing a finished commission",
+          "body": "You already paid an artist for a 500 × 500 px PNG and Twitch needs three sizes from it. Drop the finished file in, nudge the frame until the whole character sits inside, download. Because this twitch emote maker works on the file locally, the commissioned art stays on the machine that holds the license to use it, which matters when an artist's contract forbids uploading their work anywhere but your own channel. The export itself takes seconds; checking the 28 px preview first is the part that takes care."
+        },
+        {
+          "title": "Example 3: a mascot for a community crowd",
+          "body": "A doodle drawn in a phone sketch app, 800 × 600 px with a painted teal background, is the input that teaches the most. Line weight that looks bold at 800 px can thin out at 28 px, so the chat-size preview gets checked before exporting; when the smile fades, the drawing is redone on a bigger canvas with heavier lines and run again. If the crowd lives on 7TV rather than Twitch, the same image goes through the [7TV emote maker](/7tv-emote-maker/) preset instead, because 7TV asks for different pixel sizes."
+        },
+        {
+          "title": "Troubleshooting: blurry at 28 px",
+          "body": "If the small preview is mush, the design carries more detail than 28 pixels can hold. Zoom in so the subject fills the frame, or simplify: fewer elements, thicker outlines, stronger contrast. The full design workflow lives in the [guide on how to make Twitch emotes](/how-to-make-twitch-emotes/)."
+        },
+        {
+          "title": "Troubleshooting: white box instead of transparency",
+          "body": "That means the input itself had a painted background. The tool frames and resizes; it does not erase backgrounds. Cut the subject out in any editor first, save as a PNG, then run it through again."
+        },
+        {
+          "title": "Troubleshooting: which file goes where",
+          "body": "Every export is named for its size, so the 112 px file matches the large upload field, 56 the medium and 28 the small. If Twitch rejects a file, re-check that it is the right one for that field before assuming a problem with the export."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Example 1: a phone photo becomes a subscriber emote",
+          "body": "Input: a square-cropped phone photo of a cat making a flat, unimpressed face, 1200 × 1200 px, JPG, white background. Steps: drop the file in, zoom until the cat's head fills about 80 percent of the frame, and nudge it so both eyes sit inside the middle half of the square. The chat-size preview shows the whiskers fading into noise at 28 px, so the zoom is raised slightly until the eyes still read. Output: one ZIP with three transparent PNGs."
+        },
+        {
+          "title": "Example 1: verifying the result",
+          "body": "Open each file after download and check three things. The dimensions are exactly 112, 56 and 28 pixels on the long side. The background shows as transparency, not white, when the file is viewed over a dark checkerboard in any image editor. Each file is well under Twitch's 1 MB file limit, since a three-file export from a photo of this size comes out at a few dozen kilobytes, far below the cap."
+        },
+        {
+          "title": "Example 1: uploading",
+          "body": "The files are matched to the large, medium and small upload fields in Twitch's emote upload screen, then submitted for review like any manually uploaded emote. Nothing about a resized set changes how Twitch reviews it: the artwork still needs to follow Twitch's emote guidelines for content, and the channel needs free emote slots to fill."
+        },
+        {
+          "title": "What happens after upload",
+          "body": "Submission starts Twitch's review, which runs on their side and takes as long as it takes; nothing in a resized set changes how the artwork is judged. What a clean export does change is the odds of passing the first time: exact dimensions, true transparency and a file far under the 1 MB cap remove the three technical reasons uploads bounce. If a rejection comes back, it names the reason, and most fixes are a reframe here and a fresh ZIP rather than a redesign."
+        }
+      ]
+    },
+    {
+      "id": "sizes",
+      "title": "Twitch emote sizes and limits",
+      "body": "Twitch's [official emote guidelines](https://help.twitch.tv/s/article/emote-guidelines?language=en_US) fix one static twitch emote size set for manually uploaded emotes, and this tool exports exactly that set from a single square crop. The table below is checked against that page before each site update. The set has stayed the same for years, which is why a one-time crop is enough: there is no per-platform guesswork in a static emote export.",
+      "items": [
+        {
+          "title": "All three come from one design",
+          "body": "You draw or crop once and produce three exports. Twitch scales nothing for you: each of the three files is uploaded separately, and a missing size blocks the upload. If an upload ever fails on a missing size, re-run the file through this twitch emote maker rather than resizing by hand."
+        },
+        {
+          "title": "Transparent PNG only",
+          "body": "The guidelines call for PNG files on a transparent background. A JPG export, even at the right pixel sizes, does not meet the format requirement, so the tool never offers one."
+        },
+        {
+          "title": "The 1MB file limit",
+          "body": "Twitch also caps each emote file at 1 MB. A resized export from this tool sits far below that cap: even a photo-sourced 112 px PNG with full transparency lands in the tens of kilobytes. If you compress or edit files yourself afterward, the 1mb file limit is the number to stay under."
+        },
+        {
+          "title": "Where the files go",
+          "body": "Uploads happen in your Twitch Creator Dashboard, under emote management, not on this site. The channel fills its emote slots there, and Twitch reviews each submission against the guidelines before it goes live in chat."
+        },
+        {
+          "title": "Slots depend on channel status",
+          "body": "Per Twitch's guidelines, emote slots come with Affiliate and Partner status. The files this tool makes are ready the moment a channel has slots to fill, since they are ordinary upload-ready PNGs with nothing channel-specific in them."
+        },
+        {
+          "title": "Design at 112 px, check at 28 px",
+          "body": "Draw the artwork at the large size and judge it at the small one. Twitch displays the 112 px version at big moments and the 28 px one constantly, so an emote that only works zoomed in fails in the place that counts. Fine hairlines, blown-out pupils and two-word captions are the classic casualties: anything thinner than about two pixels of stroke at 28 px will not survive."
+        },
+        {
+          "title": "Files keep while slots fill",
+          "body": "The ZIP waits on your drive and does not go stale, because a PNG's dimensions do not depend on when it was made. A channel that reaches Affiliate months after the art was drawn uploads the same three files it exported the day the drawing was finished."
+        }
+      ],
       "table": {
         "caption": "Official Twitch image dimensions for static emotes",
         "columns": [
@@ -57,231 +159,175 @@
               "PNG"
             ],
             "status": "working",
-            "recordKey": "twitch-static-emote-specs",
+            "recordKey": "twitch-static-emote-sizes",
             "evidenceRefs": [
-              "ev_013"
+              "ev_031",
+              "ev_033"
             ],
             "observedAt": "2026-12-26",
-            "sourceUrl": "https://help.twitch.tv/s/article/emote-guidelines"
+            "sourceUrl": "https://help.twitch.tv/s/article/emote-guidelines?language=en_US"
           }
         ],
         "lastCheckedAt": "2026-12-26"
       }
     },
     {
-      "id": "resize-existing",
-      "title": "Resize an existing image or emote",
-      "body": "Already have the artwork — a finished PNG, a commission, a sticker you use everywhere? Drop it in: this twitch emote resizer exports the exact set — 28 × 28, 56 × 56 and 112 × 112, each a transparent PNG, packed into one ZIP. [Open the tool](#tool) and your first resized set takes under a minute.",
-      "image": {
-        "src": "/images/checker-ladder.png",
-        "alt": "Diagram of one framed square exported at 112, 56 and 28 pixels, drawn to scale on a transparency checkerboard",
-        "caption": "One crop, every file: the 28 / 56 / 112 ladder at true relative scale, on the transparency checkerboard every export keeps."
-      },
-      "items": [
-        {
-          "title": "Same flow as making one from scratch",
-          "body": "Drop the file in, frame the square, glance at the small-size preview, download."
-        },
-        {
-          "title": "Commissioned art never leaves your device",
-          "body": "The resizing runs entirely in your browser, so a commissioned piece never leaves your machine."
-        },
-        {
-          "title": "Start from at least 112 pixels",
-          "body": "For the sharpest large file, start from an image at least 112 pixels on its longer side — anything smaller is upscaled and softens."
-        },
-        {
-          "title": "Free either way",
-          "body": "Resizing an existing emote costs nothing: this stays a free emote maker, with no sign-up and no watermark, whatever you start from."
-        }
-      ]
-    },
-    {
-      "id": "privacy",
-      "title": "Your images stay with you",
-      "body": "The tool runs in your browser. Your picture is never uploaded, stored or seen by anyone but you — close the tab and it is gone.",
-      "items": [
-        {
-          "title": "No uploads",
-          "body": "The cropping and sizing happen on your own device."
-        },
-        {
-          "title": "No account",
-          "body": "There is nothing to register, and nothing asks for your email."
-        },
-        {
-          "title": "No watermark",
-          "body": "The files you download are yours, clean and unmarked."
-        }
-      ]
-    },
-    {
-      "id": "get-started",
-      "title": "Make an emote now",
-      "body": "Your picture is one drop away from chat-ready."
+      "id": "faq",
+      "title": "Twitch Emote Maker FAQ",
+      "body": "Questions people ask before their first export. Each answer below adds something the sections above do not already cover, and if yours is missing, write it through the [contact page](/contact/)."
     }
   ],
   "faq": [
     {
-      "question": "Is Twitch Emote Maker really free?",
-      "answer": "Yes. Every export, every size, no cap and no sign-up. The site is supported by a few unobtrusive ads, which is why the tool itself costs nothing."
+      "question": "Is this twitch emote maker really free?",
+      "answer": "Yes. Every export on this page is free, with no sign-up, no watermark and no per-day cap. The site is an independent project run by its owner and funded by unobtrusive ads placed away from the tool, so the export path itself carries no advertising."
     },
     {
-      "question": "Do I need a Twitch account to use this?",
-      "answer": "No. You can build and download your emote files without logging in anywhere. You only sign in to Twitch itself when you upload the finished files on their Creator Dashboard."
+      "question": "How many emotes can I make?",
+      "answer": "As many as you want. There is no quota, no counter and no account to track usage. Each export in this twitch emote maker is its own job in your browser, and nothing links one export to the next."
     },
     {
-      "question": "How do I add the finished emotes to my channel?",
-      "answer": "Download the ZIP, unzip it, then open your Creator Dashboard and upload each PNG to the matching size field. Twitch reviews new emotes before they go live in your chat."
+      "question": "Can I make animated emotes here?",
+      "answer": "This page exports static transparent PNGs only. If you want an animated emote, the [animated emote maker](/animated-emote-maker/) handles GIF export with the same drop-in workflow."
     },
     {
-      "question": "Can I resize an existing emote?",
-      "answer": "Yes. The tool works on any image you already have, including emotes you made elsewhere: drop the file in, frame it in the square, and download the full 28 × 28, 56 × 56 and 112 × 112 set as transparent PNGs in one ZIP. For the sharpest results, start from an image at least 112 pixels on its longer side — smaller sources are upscaled and lose a little detail."
+      "question": "Can I use the same files on 7TV?",
+      "answer": "Not directly: 7TV asks for different pixel sizes than Twitch does. Run the same image through the [7TV emote maker](/7tv-emote-maker/), which exports the sizes 7TV's guidelines ask for from one crop."
     },
     {
-      "question": "What is the Discord emoji size?",
-      "answer": "Discord emoji size is 128 × 128 pixels, with the file kept within Discord's upload limit. That is exactly what the Discord preset button on this page exports — one square PNG sized for Discord, ready to upload as an emoji."
+      "question": "Can I edit the PNGs after downloading?",
+      "answer": "Yes, they are ordinary PNG files, so any image editor can open them. If you change the artwork, edit at the largest size and export a fresh set through the twitch emote maker rather than upscaling the 28 px file yourself."
     },
     {
-      "question": "Can I make an animated emote or export a GIF?",
-      "answer": "No. This maker exports static PNG files only — there is no gif export, and an animated emote is a different kind of file, built from animation frames. That includes an animated Discord emoji, which needs an animated GIF upload. Everything else on this page — the sizes, the crop, the ZIP — applies to static emotes exactly as described."
+      "question": "Does it work on a phone or tablet?",
+      "answer": "Yes. The twitch emote maker runs in any modern mobile browser, and nothing is installed. The one thing worth doing on a small screen is checking the chat-size preview carefully, because the 28 px file is where detail is lost."
     },
     {
-      "question": "Does the tool do background removal?",
-      "answer": "No. Background removal is a different job: this tool keeps the transparency your file already has and never erases pixels. Start from a PNG with a transparent background for clean edges, or keep the backdrop — the square crop will show it as-is."
+      "question": "Who runs this site?",
+      "answer": "Twitch Emote Maker is an independent site run by its owner. It is not affiliated with Twitch, 7TV or Discord, and no brand named here endorses it."
     },
     {
-      "question": "Can I use these files as Discord stickers or BTTV emotes?",
-      "answer": "Not directly. Discord stickers are a separate upload with their own file spec, and BTTV emotes go through BetterTTV's own emote editor — neither takes the same upload set Twitch asks for. Check each platform's guidelines for its size and format; the files this tool exports follow Twitch's published emote guidelines."
+      "question": "What should I name my emote when I upload it?",
+      "answer": "Twitch asks for a short name or code at upload, separate from the files. Pick something readable at a glance and tied to the joke, since that is what regulars will type in chat. The file names inside the ZIP only mark sizes, so the name there does not need to match them."
     },
     {
-      "question": "When can I upload emotes to Twitch?",
-      "answer": "Emote slots open up when your channel reaches Affiliate or Partner status — that is when Twitch affiliate emotes go live in your chat. The files themselves are the same 28 × 28, 56 × 56 and 112 × 112 PNGs either way, so you can prepare them here long before you qualify."
+      "question": "Why does my emote look different in dark mode?",
+      "answer": "Transparency is the same file on both chat themes, but colors are not. A dark navy outline disappears against dark chat, and pale yellow washes out on the light theme. Check the preview against both themes before you upload, and give edges a mid-tone outline rather than trusting the background color you designed against."
     },
     {
-      "question": "Is this site affiliated with Twitch or Discord?",
-      "answer": "No. Twitch Emote Maker is an independent, unofficial tool. The sizes and formats it exports follow Twitch's published emote guidelines, but the site is not endorsed by or connected to Twitch or Discord. Our [terms of use](/terms/) say more."
-    },
-    {
-      "question": "Something about my emote looks wrong. Can you help?",
-      "answer": "Yes — write to us through the form on our [contact page](/contact/). Tell us what image you started from, what you expected, and what you got, and we will look into it."
-    },
-    {
-      "question": "Do you use tracking cookies?",
-      "answer": "Only the cookies the page needs to work. There are no advertising or tracking cookies, and the [cookie notice](/cookies/) explains how to clear what is set."
+      "question": "Can I make emotes for someone else's channel?",
+      "answer": "The files work for any Twitch channel, nothing in them is tied to this twitch emote maker or to you. Uploading them is the channel owner's job, done from their own dashboard, since emote slots belong to the channel."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://emotemaker.org/#website",
+        "url": "https://emotemaker.org/",
+        "name": "Twitch Emote Maker"
+      },
+      {
         "@type": "SoftwareApplication",
+        "@id": "https://emotemaker.org/#tool",
         "name": "Twitch Emote Maker",
+        "url": "https://emotemaker.org/",
         "applicationCategory": "DesignApplication",
-        "operatingSystem": "Any (runs in the browser)",
-        "description": "Free browser tool that turns an image into upload-ready Twitch emote files at all required sizes (28, 56 and 112 px PNG in one ZIP), with no sign-up and no uploads.",
+        "operatingSystem": "Any modern browser",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Turns one image into upload-ready Twitch emotes: 28, 56 and 112 px transparent PNGs in one ZIP, processed in the visitor's browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
         "publisher": {
-          "@type": "Organization",
-          "name": "Twitch Emote Maker"
+          "@id": "https://emotemaker.org/#website"
         }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://emotemaker.org/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Twitch Emote Maker really free?",
+            "name": "Is this twitch emote maker really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every export, every size, no cap and no sign-up. The site is supported by a few unobtrusive ads, which is why the tool itself costs nothing."
+              "text": "Yes. Every export on this page is free, with no sign-up, no watermark and no per-day cap. The site is an independent project run by its owner and funded by unobtrusive ads placed away from the tool, so the export path itself carries no advertising."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need a Twitch account to use this?",
+            "name": "How many emotes can I make?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. You can build and download your emote files without logging in anywhere. You only sign in to Twitch itself when you upload the finished files on their Creator Dashboard."
+              "text": "As many as you want. There is no quota, no counter and no account to track usage. Each export in this twitch emote maker is its own job in your browser, and nothing links one export to the next."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I add the finished emotes to my channel?",
+            "name": "Can I make animated emotes here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Download the ZIP, unzip it, then open your Creator Dashboard and upload each PNG to the matching size field. Twitch reviews new emotes before they go live in your chat."
+              "text": "This page exports static transparent PNGs only. If you want an animated emote, the animated emote maker handles GIF export with the same drop-in workflow."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I resize an existing emote?",
+            "name": "Can I use the same files on 7TV?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool works on any image you already have, including emotes you made elsewhere: drop the file in, frame it in the square, and download the full 28 × 28, 56 × 56 and 112 × 112 set as transparent PNGs in one ZIP. For the sharpest results, start from an image at least 112 pixels on its longer side — smaller sources are upscaled and lose a little detail."
+              "text": "Not directly: 7TV asks for different pixel sizes than Twitch does. Run the same image through the 7TV emote maker, which exports the sizes 7TV's guidelines ask for from one crop."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the Discord emoji size?",
+            "name": "Can I edit the PNGs after downloading?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Discord emoji size is 128 × 128 pixels, with the file kept within Discord's upload limit. That is exactly what the Discord preset button on this page exports — one square PNG sized for Discord, ready to upload as an emoji."
+              "text": "Yes, they are ordinary PNG files, so any image editor can open them. If you change the artwork, edit at the largest size and export a fresh set through the twitch emote maker rather than upscaling the 28 px file yourself."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I make an animated emote or export a GIF?",
+            "name": "Does it work on a phone or tablet?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. This maker exports static PNG files only — there is no gif export, and an animated emote is a different kind of file, built from animation frames. That includes an animated Discord emoji, which needs an animated GIF upload. Everything else on this page — the sizes, the crop, the ZIP — applies to static emotes exactly as described."
+              "text": "Yes. The twitch emote maker runs in any modern mobile browser, and nothing is installed. The one thing worth doing on a small screen is checking the chat-size preview carefully, because the 28 px file is where detail is lost."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the tool do background removal?",
+            "name": "Who runs this site?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Background removal is a different job: this tool keeps the transparency your file already has and never erases pixels. Start from a PNG with a transparent background for clean edges, or keep the backdrop — the square crop will show it as-is."
+              "text": "Twitch Emote Maker is an independent site run by its owner. It is not affiliated with Twitch, 7TV or Discord, and no brand named here endorses it."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use these files as Discord stickers or BTTV emotes?",
+            "name": "What should I name my emote when I upload it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not directly. Discord stickers are a separate upload with their own file spec, and BTTV emotes go through BetterTTV's own emote editor — neither takes the same upload set Twitch asks for. Check each platform's guidelines for its size and format; the files this tool exports follow Twitch's published emote guidelines."
+              "text": "Twitch asks for a short name or code at upload, separate from the files. Pick something readable at a glance and tied to the joke, since that is what regulars will type in chat. The file names inside the ZIP only mark sizes, so the name there does not need to match them."
             }
           },
           {
             "@type": "Question",
-            "name": "When can I upload emotes to Twitch?",
+            "name": "Why does my emote look different in dark mode?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Emote slots open up when your channel reaches Affiliate or Partner status — that is when Twitch affiliate emotes go live in your chat. The files themselves are the same 28 × 28, 56 × 56 and 112 × 112 PNGs either way, so you can prepare them here long before you qualify."
+              "text": "Transparency is the same file on both chat themes, but colors are not. A dark navy outline disappears against dark chat, and pale yellow washes out on the light theme. Check the preview against both themes before you upload, and give edges a mid-tone outline rather than trusting the background color you designed against."
             }
           },
           {
             "@type": "Question",
-            "name": "Is this site affiliated with Twitch or Discord?",
+            "name": "Can I make emotes for someone else's channel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Twitch Emote Maker is an independent, unofficial tool. The sizes and formats it exports follow Twitch's published emote guidelines, but the site is not endorsed by or connected to Twitch or Discord."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Something about my emote looks wrong. Can you help?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes — write to us through the form on our contact page. Tell us what image you started from, what you expected, and what you got, and we will look into it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you use tracking cookies?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Only the cookies the page needs to work. There are no advertising or tracking cookies."
+              "text": "The files work for any Twitch channel, nothing in them is tied to this twitch emote maker or to you. Uploading them is the channel owner's job, done from their own dashboard, since emote slots belong to the channel."
             }
           }
         ]

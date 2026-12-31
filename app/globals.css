@@ -4,9 +4,9 @@
 /* Twitch Emote Maker — "Checker Workbench".
    The design's tokens and control colours live in the recipe sheet
    (components/native/recipe-styles.ts, linked by PageRenderer into every
-   page's head): warm paper #FFF9F4, magenta #D6246E, teal #1F7A6D, Fredoka
-   headings, Karla body, radius 14/10, and the .ss-primary / .ss-secondary /
-   .ss-drop / .ss-tool base looks with their states.
+   page's head): warm paper #FFF9F4, magenta #D6246E, quiet plum ink #5D4A50,
+   Fredoka headings, Karla body, radius 20/16/10, and the .ss-primary /
+   .ss-secondary / .ss-drop / .ss-tool base looks with their states.
    This sheet carries everything the recipe does not own: the site's chrome,
    the tool's furniture (stage, tiles, chat line, progress, ladder), the
    section pieces this site adds, the legal document and the contact form.
@@ -75,7 +75,7 @@
   font-size: 1rem;
   letter-spacing: 0.01em;
 }
-.ss-footer-small a { color: var(--secondary); }
+.ss-footer-small a { color: var(--text); }
 
 /* ------------------------------------------------- the tool's furniture */
 
@@ -95,7 +95,7 @@ section.ss-tool[data-state="working"] { animation: em-drift 1.3s linear infinite
   background: var(--em-checker);
   background-size: 12px 12px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-s);
 }
 
 /* The choose-file label is the upload control: on warm paper the kit's quiet
@@ -114,12 +114,12 @@ label.ss-file.ss-secondary {
 label.ss-file .ss-file-btn {
   display: inline-block;
   padding: 6px 14px;
-  border-radius: var(--radius-small);
-  background: var(--secondary);
+  border-radius: var(--radius-s);
+  background: var(--text-quiet);
   color: #fff;
   font-weight: 700;
 }
-label.ss-file:hover .ss-file-btn { background: #17604F; }
+label.ss-file:hover .ss-file-btn { background: #463840; }
 
 /* The stage (result side): source framing before a run, files after it. */
 .em-stage { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
@@ -151,10 +151,10 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
   gap: 8px;
   min-height: 44px;
   padding: 8px 16px;
-  border: 2px solid var(--secondary);
-  border-radius: var(--radius-small);
+  border: 2px solid var(--text-quiet);
+  border-radius: var(--radius-s);
   background: var(--surface);
-  color: var(--secondary);
+  color: var(--text-quiet);
   text-decoration: none;
   font-weight: 700;
   cursor: pointer;
@@ -169,7 +169,7 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
   gap: 8px;
   margin-block: 0;
   font-weight: 700;
-  color: var(--secondary);
+  color: var(--accent);
 }
 .em-done::before { content: "✓"; font-family: Fredoka, "Trebuchet MS", sans-serif; }
 .em-discord {
@@ -179,7 +179,7 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
   gap: 8px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-s);
   background: var(--surface);
 }
 
@@ -231,14 +231,14 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--secondary);
+  background: var(--text-quiet);
   color: #ffffff;
   display: grid;
   place-items: center;
   font: 700 13px/1 var(--font-body, Karla, sans-serif);
 }
 .em-chat-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-inline-size: 0; }
-.em-chat-handle { color: var(--secondary); font-weight: 700; }
+.em-chat-handle { color: var(--text-quiet); font-weight: 700; }
 .em-chat-emote { width: 28px; height: 28px; image-rendering: pixelated; display: inline-block; }
 
 /* Working state: a readable progress bar under the input. */
@@ -300,6 +300,31 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
 .em-section-figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line, #E2D4C8); border-radius: 10px; background: #fff; }
 .em-ladder figcaption { margin-block: 8px 0; color: var(--em-muted); font-size: var(--step--1, 14px); }
 
+/* ---- Guide page (/how-to-make-twitch-emotes/): reading column + step rail ---- */
+.em-guide-grid { display: grid; gap: 36px; align-items: start; max-inline-size: 1024px; }
+.em-guide-main { min-width: 0; }
+.em-guide-main section[id] { scroll-margin-top: 84px; }
+.em-guide-rail { order: -1; border: 1px solid var(--line, #E2D4C8); background: #fff; border-radius: 12px; padding: 10px; font-size: 14px; }
+.em-guide-rail > p { margin: 6px 10px 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--em-muted); }
+.em-guide-rail ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.em-guide-rail a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 8px; color: #33241D; text-decoration: none; }
+.em-guide-rail a:hover { background: rgba(214, 36, 110, 0.08); }
+.em-guide-rail .em-rail-n { color: #D6246E; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 1.2em; }
+.em-steps { list-style: none; margin: 0; padding: 0; }
+.em-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--line, #E2D4C8); }
+.em-step:first-child { border-top: 0; padding-top: 4px; }
+.em-step-glyph { width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--line, #E2D4C8); background: repeating-conic-gradient(#ffffff 0% 25%, #f1e4da 0% 50%) 0 0 / 14px 14px; display: grid; place-items: center; color: #33241D; }
+.em-step-glyph svg { width: 34px; height: 34px; }
+.em-step-copy h3 { margin: 0 0 4px; }
+.em-step-copy p { margin: 0; color: var(--em-muted); }
+.em-stages { margin-block: 8px 0; }
+.em-stages svg { width: 100%; height: auto; display: block; }
+.em-stages figcaption { margin-block: 8px 0; color: var(--em-muted); font-size: var(--step--1, 14px); }
+@media (min-width: 940px) {
+  .em-guide-grid { grid-template-columns: minmax(0, 1fr) 232px; gap: 48px; }
+  .em-guide-rail { order: 0; position: sticky; top: 24px; }
+}
+
 /* The sample figure under the tool: original input, honest caption. */
 .em-sample { margin-block: 0; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .em-sample-src { flex: none; width: 96px; height: 96px; padding: 6px; }
@@ -313,7 +338,102 @@ label.ss-file:hover .ss-file-btn { background: #17604F; }
    heading, prose, table, questions and closing share one line. Prose and
    lists inside stay capped at the kit's reading measure. */
 main > .ss-section > .ss-container { grid-column: feature; inline-size: auto; margin-inline: 0; }
+/* The kit wraps any div that directly holds a Section in the full-bleed track
+   (:has(> .ss-lines)); this site's worked-examples/specs pair is a content row,
+   so it stays on the container edge and its halves sit flush on their columns. */
+main > .em-duo { grid-column: feature; }
+.em-duo > .ss-section > .ss-container { grid-column: full; inline-size: auto; margin-inline: 0; }
+/* The guide page's reading-column + rail pair is the same content-row shape as
+   .em-duo: it goes back on the feature track and its sections lose the
+   container's width cap and centring, so text reads from the one left edge. */
+main > .em-guide-grid { grid-column: feature; margin-inline: 0; }
+.em-guide-grid > .em-guide-main > .ss-section > .ss-container { grid-column: full; inline-size: auto; margin-inline: 0; }
+/* The kit centres plain explanations below a tool on its own 64rem reading
+   edge; every section box on this site reads from the one left edge instead.
+   Same selector as the kit's, later sheet — only the centring is undone. */
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+)):has(> .ss-head > h2 + .ss-lead) {
+  inline-size: auto;
+  margin-inline: 0;
+}
 main > .ss-section .ss-flow > .ss-faq { max-inline-size: 40rem; }
+
+/* ------------------------------------- the animated tool's furniture */
+/* The frame strip: the loop's order, one card per frame. */
+.em-frames { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; width: 100%; }
+.em-frame { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.em-frame-thumb { width: 64px; height: 64px; padding: 4px; display: grid; place-items: center; }
+.em-frame-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.em-frame-no { font-size: var(--step--1, 14px); color: var(--em-muted); font-variant-numeric: tabular-nums; }
+.em-frame-btns { display: flex; gap: 4px; }
+.em-frame-btns button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.em-frame-btns button:hover:not(:disabled) { background: var(--surface-alt); }
+.em-frame-btns button:disabled { opacity: 0.4; cursor: default; }
+/* File pickers the page re-opens itself stay in the tab order, out of sight. */
+.em-file-input, label.ss-file input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The animated preview ladder: one canvas per size on the checkerboard. */
+.em-anim { display: flex; align-items: flex-end; justify-content: center; gap: clamp(12px, 3vw, 22px); flex-wrap: wrap; width: 100%; }
+.em-anim-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.em-anim-cell canvas { display: block; image-rendering: pixelated; }
+.em-anim-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.em-anim-controls .ss-secondary { min-height: 44px; }
+/* The sample figure for the frame strip runs wider than the single image. */
+.em-sample-src.em-sample-wide { width: 272px; height: 80px; }
+/* The spec grid: label–value rows a phone can stack into cards. */
+.em-specgrid { margin-block: 0; display: grid; gap: 10px; max-inline-size: none; }
+.em-specgrid > div { display: grid; grid-template-columns: minmax(110px, 40%) 1fr; gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface); }
+.em-specgrid dt { font-family: Fredoka, "Trebuchet MS", sans-serif; font-weight: 600; margin: 0; }
+.em-specgrid dd { margin: 0; }
+.em-specs-aside table { font-size: 14px; }
+.em-specs-aside th, .em-specs-aside td { padding: 8px 8px; }
+/* The duo band: long prose left (7), the spec table right (5); phones stack. */
+.em-duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 56px; align-items: start; }
+.em-duo > .ss-section + .ss-section { border-inline-start: 1px solid var(--line); padding-inline-start: 32px; }
+.em-duo > .em-specs-items { grid-column: 1 / -1; }
+  .em-datagrid { display: grid; gap: 12px; margin-block: 14px 0; }
+  .em-datagrid-caption { margin-block: 0; font-weight: 700; }
+  .em-datacard { background: var(--surface, #fff); border: 1px solid var(--line, #E2D4C8); border-radius: var(--radius, 12px); padding: 14px 16px 12px; }
+  .em-datacard-name { margin-block: 0 8px; font-weight: 700; }
+  .em-pairs { margin: 0; }
+  .em-pair { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 6px; border-block-end: 1px dashed var(--line, #E2D4C8); }
+  .em-pair:last-child { border-block-end: 0; padding-block-end: 0; }
+  .em-pair dt { color: var(--em-muted, #6B5A50); }
+  .em-pair dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: end; }
+  .em-closing-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.em-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 14px 0; }
+.em-hero-ctas .ss-secondary { min-height: 44px; display: inline-flex; align-items: center; }
+.em-hero-lead { font-size: 1.08rem; }
+/* A size-cap warning: the export worked; the platform may still refuse the file. */
+.em-warn { margin-block: 6px 0; font-weight: 600; color: var(--text); background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 10px 12px; }
+@media (max-width: 940px) {
+  .em-duo { grid-template-columns: 1fr; }
+  .em-duo > .ss-section + .ss-section { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 20px; }
+  .em-duo-half > .ss-section + .em-contact-side { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 20px; }
+}
+/* The contact row: two equal halves; the cannot-help list sits quiet. */
+.em-duo-half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.em-duo-half > .ss-section + .em-contact-side { border-inline-start: 1px solid var(--line); padding-inline-start: 32px; }
+.em-contact-side { display: grid; gap: 28px; align-content: start; }
+.em-quiet-section, .em-quiet-section h2 { color: var(--em-muted); }
+.em-quiet-section { font-size: 0.95em; }
+@media (max-width: 720px) {
+  .em-specgrid > div { grid-template-columns: 1fr; }
+  .em-frame-btns button { min-width: 36px; min-height: 36px; }
+}
 
 /* -------------------------------------------------------- legal pages */
 .em-legal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-inline-size: 40rem; }
@@ -329,7 +449,7 @@ form[data-shipsite-contact] label { font-weight: 600; }
 .em-optional { color: var(--em-muted); font-weight: 400; }
 form[data-shipsite-contact] button.ss-primary { border: 0; }
 .em-status { margin-block: 0; font-weight: 600; min-height: 1.3em; }
-.em-status[data-ok="true"] { color: var(--secondary); }
+.em-status[data-ok="true"] { color: var(--text-quiet); }
 .em-status[data-ok="false"] { color: var(--em-error); }
 .ss-primary:disabled, .ss-primary[aria-busy="true"] { cursor: progress; }
 .ss-primary:disabled { opacity: 0.85; }

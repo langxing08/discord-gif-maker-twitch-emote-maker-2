@@ -41,6 +41,9 @@ export function SiteHeader({
           {config.nav.map((item) => (
             <a key={item.href} href={item.href} aria-current={isCurrent(item.href, path) ? "page" : undefined}>{item.label}</a>
           ))}
+          {(config.navGroups ?? []).flatMap((group) => group.items).map((item) => (
+            <a key={item.href} href={item.href} aria-current={isCurrent(item.href, path) ? "page" : undefined}>{item.label}</a>
+          ))}
           <a href="/contact/" aria-current={isCurrent("/contact/", path) ? "page" : undefined}>{t.navContact}</a>
         </>}
         actions={<a className="ss-primary em-header-cta" href="/#tool">{t.headerCta}</a>}

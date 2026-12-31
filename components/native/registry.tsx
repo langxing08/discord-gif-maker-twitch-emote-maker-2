@@ -5,12 +5,13 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import SevenTvPage from "./SevenTvPage";
+import AnimatedPage from "./AnimatedPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import HowToMakeTwitchEmotesPage from "./HowToMakeTwitchEmotesPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
-import SevenTvPage from "./SevenTvPage";
-import HowToMakeTwitchEmotesPage from "./HowToMakeTwitchEmotesPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -24,11 +25,12 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/7tv-emote-maker/": SevenTvPage,
+  "/animated-emote-maker/": AnimatedPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/how-to-make-twitch-emotes/": HowToMakeTwitchEmotesPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
-  "/7tv-emote-maker/": SevenTvPage,
-  "/how-to-make-twitch-emotes/": HowToMakeTwitchEmotesPage,
 };
 
