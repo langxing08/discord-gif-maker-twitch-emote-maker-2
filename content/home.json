@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "One ZIP, three files",
-          "body": "The download holds your emote at 112 × 112, 56 × 56 and 28 × 28 px. Each file is named for its size, so you can match them to Twitch's upload fields at a glance."
+          "body": "The download holds your emote at 112 × 112, 56 × 56 and 28 × 28 px, the three sizes this twitch emote maker exports in one run. Each file is named for its size, so you can match them to Twitch's upload fields at a glance."
         },
         {
           "title": "Transparent background",
@@ -113,7 +113,7 @@
       "items": [
         {
           "title": "All three come from one design",
-          "body": "You draw or crop once and produce three exports. Twitch scales nothing for you: each of the three files is uploaded separately, and a missing size blocks the upload."
+          "body": "You draw or crop once and produce three exports. Twitch scales nothing for you: each of the three files is uploaded separately, and a missing size blocks the upload. If an upload ever fails on a missing size, re-run the file through this twitch emote maker rather than resizing by hand."
         },
         {
           "title": "Transparent PNG only",
@@ -184,7 +184,7 @@
     },
     {
       "question": "How many emotes can I make?",
-      "answer": "As many as you want. There is no quota, no counter and no account to track usage. Each export is its own job in your browser, and nothing links one export to the next."
+      "answer": "As many as you want. There is no quota, no counter and no account to track usage. Each export in this twitch emote maker is its own job in your browser, and nothing links one export to the next."
     },
     {
       "question": "Can I make animated emotes here?",
@@ -196,11 +196,11 @@
     },
     {
       "question": "Can I edit the PNGs after downloading?",
-      "answer": "Yes, they are ordinary PNG files, so any image editor can open them. If you change the artwork, edit at the largest size and export a fresh set through the tool rather than upscaling the 28 px file yourself."
+      "answer": "Yes, they are ordinary PNG files, so any image editor can open them. If you change the artwork, edit at the largest size and export a fresh set through the twitch emote maker rather than upscaling the 28 px file yourself."
     },
     {
       "question": "Does it work on a phone or tablet?",
-      "answer": "Yes. The tool runs in any modern mobile browser, and nothing is installed. The one thing worth doing on a small screen is checking the chat-size preview carefully, because the 28 px file is where detail is lost."
+      "answer": "Yes. The twitch emote maker runs in any modern mobile browser, and nothing is installed. The one thing worth doing on a small screen is checking the chat-size preview carefully, because the 28 px file is where detail is lost."
     },
     {
       "question": "Who runs this site?",
@@ -216,7 +216,7 @@
     },
     {
       "question": "Can I make emotes for someone else's channel?",
-      "answer": "The files work for any Twitch channel, nothing in them is tied to this site or to you. Uploading them is the channel owner's job, done from their own dashboard, since emote slots belong to the channel."
+      "answer": "The files work for any Twitch channel, nothing in them is tied to this twitch emote maker or to you. Uploading them is the channel owner's job, done from their own dashboard, since emote slots belong to the channel."
     }
   ],
   "schema": {
@@ -263,7 +263,7 @@
             "name": "How many emotes can I make?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "As many as you want. There is no quota, no counter and no account to track usage. Each export is its own job in your browser, and nothing links one export to the next."
+              "text": "As many as you want. There is no quota, no counter and no account to track usage. Each export in this twitch emote maker is its own job in your browser, and nothing links one export to the next."
             }
           },
           {
@@ -287,7 +287,7 @@
             "name": "Can I edit the PNGs after downloading?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, they are ordinary PNG files, so any image editor can open them. If you change the artwork, edit at the largest size and export a fresh set through the tool rather than upscaling the 28 px file yourself."
+              "text": "Yes, they are ordinary PNG files, so any image editor can open them. If you change the artwork, edit at the largest size and export a fresh set through the twitch emote maker rather than upscaling the 28 px file yourself."
             }
           },
           {
@@ -295,7 +295,7 @@
             "name": "Does it work on a phone or tablet?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool runs in any modern mobile browser, and nothing is installed. The one thing worth doing on a small screen is checking the chat-size preview carefully, because the 28 px file is where detail is lost."
+              "text": "Yes. The twitch emote maker runs in any modern mobile browser, and nothing is installed. The one thing worth doing on a small screen is checking the chat-size preview carefully, because the 28 px file is where detail is lost."
             }
           },
           {
@@ -327,7 +327,7 @@
             "name": "Can I make emotes for someone else's channel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The files work for any Twitch channel, nothing in them is tied to this site or to you. Uploading them is the channel owner's job, done from their own dashboard, since emote slots belong to the channel."
+              "text": "The files work for any Twitch channel, nothing in them is tied to this twitch emote maker or to you. Uploading them is the channel owner's job, done from their own dashboard, since emote slots belong to the channel."
             }
           }
         ]

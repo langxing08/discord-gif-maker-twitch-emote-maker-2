@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Section, Points, Faq, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -190,7 +191,13 @@ function StepsList({ steps }: { steps: NonNullable<PageSection["steps"]> }) {
 
 /** The size table with its source line and the date the numbers were checked. */
 function TableBlock({ table, t }: { table: NonNullable<PageSection["table"]>; t: UiStrings }) {
-  const sourceUrl = table.rows.find((row) => row.sourceUrl)?.sourceUrl ?? TWITCH_EMOTE_GUIDELINES;
+  const rowSources: { cells: string[]; sourceUrl: string }[] = [];
+  for (const row of table.rows) {
+    if (typeof row.sourceUrl === "string") rowSources.push({ cells: row.cells, sourceUrl: row.sourceUrl });
+  }
+  const uniqueSources = [...new Set(rowSources.map((row) => row.sourceUrl))];
+  const sourceUrl = uniqueSources[0] ?? TWITCH_EMOTE_GUIDELINES;
+  const multiSource = uniqueSources.length > 1;
   return (
     <>
       <div className="ss-scroll">
@@ -216,10 +223,15 @@ function TableBlock({ table, t }: { table: NonNullable<PageSection["table"]>; t:
       </div>
       <p className="em-table-note">
         {table.lastCheckedAt ? (
-          <>
-            <time dateTime={table.lastCheckedAt}>{formatMessage(t.sizesCheckedOn, { date: table.lastCheckedAt })}</time>{" "}
-            <a href={sourceUrl} target="_blank" rel="noreferrer">{t.sizesSourceLabel}</a>
-          </>
+          <time dateTime={table.lastCheckedAt}>{formatMessage(t.sizesCheckedOn, { date: table.lastCheckedAt })}</time>
+        ) : null}{" "}
+        {multiSource ? (
+          rowSources.map((row, index) => (
+            <Fragment key={row.sourceUrl}>
+              {index > 0 ? ", " : ""}
+              <a href={row.sourceUrl} target="_blank" rel="noreferrer">{row.cells[0]}</a>
+            </Fragment>
+          ))
         ) : (
           <a href={sourceUrl} target="_blank" rel="noreferrer">{t.sizesSourceLabel}</a>
         )}
@@ -247,7 +259,7 @@ export default function HowToMakeTwitchEmotesPage({ content, config }: NativeRou
       <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="em-guide-section">
         {section.table ? (
           <>
-            <GuideLadder caption={t.guideLadderCaption} />
+            {section.id === "sizes" ? <GuideLadder caption={t.guideLadderCaption} /> : null}
             <TableBlock table={section.table} t={t} />
           </>
         ) : null}

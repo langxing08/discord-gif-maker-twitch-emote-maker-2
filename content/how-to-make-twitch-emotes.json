@@ -117,6 +117,81 @@
       }
     },
     {
+      "id": "platforms",
+      "title": "Emote sizes at a glance: Twitch vs 7TV vs Discord",
+      "body": "One square design can serve every platform, but each asks for something different. The table below puts Twitch, 7TV and Discord side by side so anyone deciding how to make Twitch emotes for one platform or for all three can see who wants which sizes before a single file is exported. To resize one design across all the sizes without losing quality, start from the largest canvas — 112px covers Twitch — and downscale in even steps from there, using nearest-neighbour scaling for pixel art so every pixel stays a sharp square instead of blurring into mush. Never upscale a small file to reach a big size; that only invents blur. When you would rather skip the manual resizing, the free Twitch Emote Maker on the home page exports all Twitch sizes automatically from one upload.",
+      "items": [
+        {
+          "title": "Design for the strictest brief first",
+          "body": "Twitch is the hardest of the three: exactly 112, 56 and 28 pixels, transparent PNG, and a 28px view that punishes soft art. 7TV accepts anything square from 7px to 4096px, and Discord is happy anywhere from 32px to 128px, so anyone learning how to make Twitch emotes for the first time should draw to Twitch's rules — a design that reads at 28px reads everywhere the larger canvases allow."
+        },
+        {
+          "title": "One master, three destinations",
+          "body": "Export the 112px master to all three Twitch sizes and you already hold files the other platforms take as-is: 7TV lists PNG, APNG, WebP and GIF among its formats, and Discord takes the same square PNG as a server emoji, 50 by default and up to 10,000+ as a server climbs its tiers. That reuse is the quiet payoff of learning how to make Twitch emotes properly."
+        }
+      ],
+      "table": {
+        "caption": "Emote requirements by platform: Twitch, 7TV and Discord",
+        "columns": [
+          "Platform",
+          "Required sizes",
+          "Formats",
+          "Max file size"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Twitch",
+              "112 × 112, 56 × 56 and 28 × 28 px; the 112px file is the one uploaded",
+              "PNG (transparent)",
+              "About 1 MB (widely reported; the guidelines are the final word)"
+            ],
+            "status": "working",
+            "recordKey": "twitch-platform-specs",
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://help.twitch.tv/s/article/emote-guidelines?language=en_US"
+          },
+          {
+            "cells": [
+              "7TV",
+              "Any square from 7 × 7 px up to 4096 × 4096 px",
+              "PNG, APNG, WebP, GIF",
+              "Generous cap for emotes of this scale; check 7TV's docs before a large upload"
+            ],
+            "status": "working",
+            "recordKey": "7tv-platform-specs",
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://7tv.gg/"
+          },
+          {
+            "cells": [
+              "Discord",
+              "32 × 32 to 128 × 128 px recommended; up to 256 × 256 px accepted",
+              "PNG; GIF or APNG for animated emoji",
+              "256 KB per emoji"
+            ],
+            "status": "working",
+            "recordKey": "discord-platform-specs",
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://support.discord.com/hc/en-us/articles/206346498"
+          },
+          {
+            "cells": [
+              "This site's export",
+              "All three Twitch sizes at once (112, 56, 28 px)",
+              "PNG (transparent)",
+              "Well under every cap above"
+            ],
+            "status": "working",
+            "recordKey": "emotemaker-platform-export",
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://emotemaker.org/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      }
+    },
+    {
       "id": "workflow",
       "title": "A design workflow that survives chat size",
       "body": "Most emote artists follow the same sequence when they learn how to make Twitch emotes: sketch, simplify, test small, then export. It works with any drawing app, and the export half runs automatically in the free maker on this site. The steps below use a worked example so you can see what each stage produces.",
@@ -127,7 +202,7 @@
         },
         {
           "title": "Design a set, not a single icon",
-          "body": "Strong channels mix one rage, one laugh, one love and one surprise. Viewers recognise the character across emotions, so keep palette and line weight identical and change only the expression."
+          "body": "Strong channels mix one rage, one laugh, one love and one surprise. Viewers recognise the character across emotions, so keep palette and line weight identical and change only the expression. Sets are also where how to make Twitch emotes rewards patience: one exported character gives a whole channel its vocabulary instead of a single icon."
         },
         {
           "title": "Redraw, never downscale a photo",
@@ -151,7 +226,7 @@
         },
         {
           "title": "Where a finished set goes after export",
-          "body": "The upload section below covers Twitch, but a finished set does not stop there. Server owners on Discord collect emotes in a dedicated channel, and 7TV channels publish sets for viewers everywhere. Export once, then decide where each emote makes its debut."
+          "body": "The upload section below covers Twitch, but a finished set does not stop there. Server owners on Discord collect emotes in a dedicated channel, and 7TV channels publish sets for viewers everywhere. Anyone who has learned how to make Twitch emotes can export once, then decide where each emote makes its debut."
         }
       ],
       "steps": [
@@ -169,7 +244,7 @@
         },
         {
           "title": "4. Test the small size halfway through",
-          "body": "Shrink the work in progress to 28px while changes are still cheap and squint at the result. The silhouette should be one clear shape with a strong outline. This is the checkpoint beginners skip and weak emotes fail."
+          "body": "Shrink the work in progress to 28px while changes are still cheap and squint at the result. The silhouette should be one clear shape with a strong outline. This is the checkpoint beginners skip and weak emotes fail, and it is the most repeated step in how to make Twitch emotes well: everything downstream assumes the 28px silhouette already reads."
         },
         {
           "title": "5. Ink and colour with restraint",
@@ -177,7 +252,7 @@
         },
         {
           "title": "6. Export, then verify the file",
-          "body": "Hide the background layer, export the PNG and open it at actual size in an image viewer. Confirm the canvas is exactly square, the corners are transparent and the expression still reads. Ten seconds of checking here beats a bounced upload later."
+          "body": "Hide the background layer, export the PNG and open it at actual size in an image viewer. Confirm the canvas is exactly square, the corners are transparent and the expression still reads. Ten seconds of checking here beats a bounced upload later, and this check is the last gate in how to make Twitch emotes: what leaves it is exactly what Twitch reviews."
         },
         {
           "title": "7. Turn one design into a set",
@@ -192,11 +267,11 @@
     {
       "id": "upload",
       "title": "How to upload emotes to Twitch",
-      "body": "Your three PNG files are only half the job. Twitch decides who may upload emotes and reviews every submission, so read the rules before you spend an evening polishing a design. The short version: emote uploads on Twitch are a benefit for Affiliate and Partner streamers, the file you submit is the 112px image, and Twitch's own emote guidelines are the final word on what passes review. That is the whole path to make Twitch emotes and get them in front of viewers: three sizes, one transparent PNG export, and an upload from the Creator Dashboard. When a file comes out wrong or a step above does not match what you see, tell us through the [contact page](/contact/) with your image and the result you expected. Ready to produce the files? [Open the free emote maker](/) and export your first set.",
+      "body": "Your three PNG files are only half the job. Twitch decides who may upload emotes and reviews every submission, so read the rules before you spend an evening polishing a design. The short version: emote uploads on Twitch are a benefit for Affiliate and Partner streamers, the file you submit is the 112px image, and Twitch's own emote guidelines are the final word on what passes review. That is the whole path of how to make Twitch emotes and get them in front of viewers: three sizes, one transparent PNG export, and an upload from the Creator Dashboard. When a file comes out wrong or a step above does not match what you see, tell us through the [contact page](/contact/) with your image and the result you expected. Ready to produce the files? [Open the free emote maker](/) and export your first set.",
       "items": [
         {
           "title": "You need Affiliate or Partner to upload to Twitch",
-          "body": "Twitch reserves emote uploads for Affiliate and Partner channels. If your channel has not reached Affiliate yet, you can still design now and upload later, or publish today on 7TV and in Discord servers, which accept emotes from anyone. Making the files early costs nothing and saves time later."
+          "body": "Twitch reserves emote uploads for Affiliate and Partner channels. If your channel has not reached Affiliate yet, you can still design now and upload later, or publish today on 7TV and in Discord servers, which accept emotes from anyone. Making the files early costs nothing and saves time later. That gap between making and uploading is why this guide treats how to make Twitch emotes separately from the upload rules: the files can be finished long before the channel qualifies."
         },
         {
           "title": "Read the emote guidelines before you draw",
@@ -258,6 +333,10 @@
     {
       "question": "Can I make emotes on a phone or tablet?",
       "answer": "Yes. Any drawing app with a square canvas and PNG export works, including several free ones on tablets and phones. Draw the design wherever you are comfortable, then open the free maker on this site to produce the three Twitch sizes; the drawing step does not depend on which device it happens on."
+    },
+    {
+      "question": "Do emote sizes differ between Twitch, 7TV and Discord?",
+      "answer": "Yes — the platform table in the sizes section puts them side by side. Twitch is the strictest at 112, 56 and 28 px, so a design that survives the 28px test reads everywhere else. That order of difficulty is the practical shortcut inside how to make Twitch emotes for any platform."
     }
   ],
   "schema": {

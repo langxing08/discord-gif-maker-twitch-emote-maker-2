@@ -107,7 +107,7 @@
     {
       "id": "specs",
       "title": "Sizes, formats and limits",
-      "body": "The table below is the full list of what the export produces and what each platform expects, so you can match a file to an upload slot at a glance. Figures for each platform's sizes come from its published specs and from the platform pages the research read on 31 December 2026.",
+      "body": "The table below is the full list of what the animated emote maker's export produces and what each platform expects, so you can match a file to an upload slot at a glance. Figures for each platform's sizes come from its published specs and from the platform pages the research read on 31 December 2026.",
       "items": [
         {
           "title": "What a download contains",
@@ -119,7 +119,7 @@
         },
         {
           "title": "What it does not do",
-          "body": "It does not draw or animate art for you: the frames are yours. It also does not upload anything — moving the files into Twitch or Discord stays your step."
+          "body": "It does not draw or animate art for you: the frames are yours. It also does not upload anything — moving files out of this animated emote maker into Twitch or Discord stays your step."
         },
         {
           "title": "Reading the 1 MB figure",
@@ -210,7 +210,7 @@
   "faq": [
     {
       "question": "What is an animated emote?",
-      "answer": "An animated emote is a chat icon that moves: instead of one still image, it is a short looping file, usually a GIF or APNG, built from several frames of your own art. Streamers use them for hype, laughter and reactions, and an animated emote maker turns those frames into the loop and the platform-ready sizes in one run."
+      "answer": "An animated emote is a chat icon that moves: instead of one still image, it is a short looping file — usually a GIF or APNG — built from several frames of your own art. Streamers use them for hype, laughter and reactions, and this animated emote maker builds the loop and the platform-ready sizes from frames you supply."
     },
     {
       "question": "Does Twitch allow animated emotes?",
@@ -222,7 +222,7 @@
     },
     {
       "question": "What is the difference between GIF and APNG?",
-      "answer": "Both are looping animated image formats your browser plays without a plugin. GIF is older and limits colors to 256 per frame, which suits flat emote art; APNG supports full-color frames and partial transparency. This tool exports GIF because it is the format every target platform accepts for chat icons."
+      "answer": "Both are looping animated image formats your browser plays without a plugin. GIF is older and limits colors to 256 per frame, which suits flat emote art; APNG supports full-color frames and partial transparency. This animated emote maker exports GIF because it is the format every target platform accepts for chat icons."
     },
     {
       "question": "Can I use the same animated file on Discord?",
@@ -235,6 +235,10 @@
     {
       "question": "Where do I learn the design side?",
       "answer": "The upload sizes and file formats are this page's job; the drawing side has its own guide. [How to make Twitch emotes](/how-to-make-twitch-emotes/) walks through choosing an expression, designing for 28 pixels, and the upload steps. For animated emotes on 7TV instead, the [7TV emote maker](/7tv-emote-maker/) is the same one-crop workflow preset for that platform's sizes."
+    },
+    {
+      "question": "Which sizes does this animated emote maker export?",
+      "answer": "One ZIP holds the loop as a GIF in every size chat uses: 112, 56 and 28 pixels for Twitch plus 128 pixels for Discord, so this animated emote maker covers both platforms in a single download."
     }
   ],
   "schema": {
@@ -290,7 +294,7 @@
             "name": "What is the difference between GIF and APNG?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Both are looping animated image formats your browser plays without a plugin. GIF is older and limits colors to 256 per frame, which suits flat emote art; APNG supports full-color frames and partial transparency. This tool exports GIF because it is the format every target platform accepts for chat icons."
+              "text": "Both are looping animated image formats your browser plays without a plugin. GIF is older and limits colors to 256 per frame, which suits flat emote art; APNG supports full-color frames and partial transparency. This animated emote maker exports GIF because it is the format every target platform accepts for chat icons."
             }
           },
           {
@@ -307,6 +311,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Really free: no sign-up, no watermark, no export limit. The frames are processed in your browser, so your art stays on your device. If a result looks wrong or a size you need is missing, tell us on the contact page and include the file you put in and what you expected out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do I learn the design side?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The upload sizes and file formats are this page's job; the drawing side has its own guide. How to make Twitch emotes walks through choosing an expression, designing for 28 pixels, and the upload steps. For animated emotes on 7TV instead, the 7TV emote maker is the same one-crop workflow preset for that platform's sizes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which sizes does this animated emote maker export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One ZIP holds the loop as a GIF in every size chat uses: 112, 56 and 28 pixels for Twitch plus 128 pixels for Discord, so this animated emote maker covers both platforms in a single download."
             }
           }
         ]
