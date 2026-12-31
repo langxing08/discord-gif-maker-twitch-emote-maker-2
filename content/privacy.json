@@ -11,11 +11,6 @@
       "body": "The emote maker runs in your browser. Images you drop in are processed on your device and are not uploaded to the site or anyone else, so there is nothing about them for the site to store, share or sell."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (which tool ran, the output size and how long it took), so usage can be counted without any copy of your image ever leaving the browser."
-    },
-    {
       "id": "what-is-collected",
       "title": "What the site collects",
       "body": "Two things only. Anonymous usage counts, which record how often tools are used but not who used them, so the owner knows what to fix and build. And the messages you send through the [contact form](/contact/), which are kept so they can be answered, and deleted on request.",
@@ -39,6 +34,11 @@
       "id": "changes-and-contact",
       "title": "Changes and contact",
       "body": "This policy may be updated as the site changes; the version on this page applies to your visit. Privacy questions and deletion requests go through the [contact page](/contact/), and are answered within a few days."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

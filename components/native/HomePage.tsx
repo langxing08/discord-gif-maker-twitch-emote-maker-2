@@ -1,16 +1,15 @@
-import { Section, Points, Faq, Closing, inline } from "@/components/Layout";
+import { Section, Points, Faq, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import EmoteTool from "@/components/native/EmoteTool";
-import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
+import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 import type { PageSection } from "@/lib/content";
 
-/** The one outside source the size table cites; its label comes from ui-strings. */
+/** The one outside source the size table cites; its visible label comes from ui-strings. */
 const TWITCH_EMOTE_GUIDELINES = "https://help.twitch.tv/s/article/emote-guidelines?language=en_US";
 
 /**
- * The three Twitch emote sizes at their true relative scale, sitting on one
- * baseline over the transparency checkerboard — the drawing that proves the
+ * The three sizes drawn to scale on the transparency checkerboard — the drawing that proves the
  * page's whole point: one picture in, 112 / 56 / 28 px out.
  */
 function LadderFigure({ caption }: { caption: string }) {
@@ -37,67 +36,84 @@ function LadderFigure({ caption }: { caption: string }) {
   );
 }
 
-/** Sections render in the content array's order; each one's shape picks its presentation. */
-type SectionImage = { src: string; alt: string; caption?: string };
-
-function HomeSection({ section, t }: { section: PageSection; t: ReturnType<typeof uiStringsFor> }) {
-  if (section.steps?.length) {
-    return (
-      <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-        <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
-      </Section>
-    );
-  }
-  if (section.table) {
-    return (
-      <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={<LadderFigure caption={t.ladderCaption} />}>
-        <div className="ss-scroll">
-          <table>
-            {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-            <thead>
-              <tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
-            </thead>
-            <tbody>
-              {section.table.rows.map((row, rowIndex) => (
-                <tr key={rowIndex}>
-                  {row.cells.map((cell, cellIndex) => cellIndex === 0
-                    ? <th key={cellIndex} scope="row">{inline(cell)}</th>
-                    : <td key={cellIndex}>{inline(cell)}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {section.table.lastCheckedAt ? (
-          <p className="em-table-note">
-            <time dateTime={section.table.lastCheckedAt}>{formatMessage(t.sizesCheckedOn, { date: section.table.lastCheckedAt })}</time>{" "}
-            <a href={TWITCH_EMOTE_GUIDELINES} target="_blank" rel="noreferrer">{t.sizesSourceLabel}</a>
-          </p>
-        ) : null}
-        <p className="em-table-note">
-          {t.need7tv}{" "}
-          <a href="/7tv-emote-maker/">{t.open7tv}</a>
-        </p>
-      </Section>
-    );
-  }
-  if (section.items?.length) {
-    const image = (section as PageSection & { image?: SectionImage }).image;
-    return (
-      <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-        <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
-        {image ? (
-          <figure className="em-ladder em-section-figure">
-            <img src={image.src} alt={image.alt} width={1200} height={640} loading="lazy" decoding="async" />
-            {image.caption ? <figcaption>{image.caption}</figcaption> : null}
-          </figure>
-        ) : null}
-      </Section>
-    );
-  }
+/** The size spec as label-value pairs on row cards (the drawing's dataGrid; phone turns each pair into a labeled row). */
+function SizesGrid({ table, t }: { table: NonNullable<PageSection["table"]>; t: UiStrings }) {
+  const columns = table.columns.slice(1);
+  const sourceUrl = table.rows.find((row) => row.sourceUrl)?.sourceUrl ?? TWITCH_EMOTE_GUIDELINES;
   return (
-    <Section key={section.id} id={section.id} title={section.title}>
-      <p>{inline(section.body)}</p>
+    <div className="em-datagrid">
+      {table.caption ? <p className="em-datagrid-caption">{table.caption}</p> : null}
+      {table.rows.map((row, index) => (
+        <div key={index} className="em-datacard">
+          <p className="em-datacard-name">{row.cells[0]}</p>
+          <dl className="em-pairs">
+            {columns.map((column, c) => (
+              <div key={column} className="em-pair">
+                <dt>{column}</dt>
+                <dd>{row.cells[c + 1]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+      <p className="em-table-note">
+        {table.lastCheckedAt ? (
+          <>
+            <time dateTime={table.lastCheckedAt}>{formatMessage(t.sizesCheckedOn, { date: table.lastCheckedAt })}</time>{" "}
+            <a href={sourceUrl} target="_blank" rel="noreferrer">{t.sizesSourceLabel}</a>
+          </>
+        ) : (
+          <a href={sourceUrl} target="_blank" rel="noreferrer">{t.sizesSourceLabel}</a>
+        )}
+      </p>
+      <p className="em-table-note">
+        {t.need7tv} <a href="/7tv-emote-maker/">{t.open7tv}</a>
+      </p>
+    </div>
+  );
+}
+
+/** Points helper: the section's steps in order, its items as cards. */
+function SectionPoints({ section }: { section: PageSection }) {
+  return (
+    <>
+      {section.steps?.length ? (
+        <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
+      ) : null}
+      {section.items?.length ? (
+        <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+      ) : null}
+    </>
+  );
+}
+
+/** The drawing's pair: the worked examples read in a wide column beside the size grid (array order kept). */
+function DuoRow({ worked, sizes, t }: { worked?: PageSection; sizes?: PageSection; t: UiStrings }) {
+  if (!worked && !sizes) return null;
+  return (
+    <div className="em-duo em-duo-home">
+      {worked ? (
+        <Section id={worked.id} title={worked.title} lead={worked.body}>
+          <LadderFigure caption={t.ladderCaption} />
+          <SectionPoints section={worked} />
+        </Section>
+      ) : null}
+      {sizes ? (
+        <Section id={sizes.id} title={sizes.title} lead={sizes.body}>
+          {sizes.table ? <SizesGrid table={sizes.table} t={t} /> : null}
+          <SectionPoints section={sizes} />
+        </Section>
+      ) : null}
+    </div>
+  );
+}
+
+/** A section the drawing does not name still renders, in its array slot, from its own fields. */
+function GenericSection({ section, t }: { section: PageSection; t: UiStrings }) {
+  return (
+    <Section id={section.id} title={section.title} lead={section.body}>
+      <SectionPoints section={section} />
+      {section.table ? <SizesGrid table={section.table} t={t} /> : null}
     </Section>
   );
 }
@@ -107,32 +123,50 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
   const ctas = content.ctas ?? [];
-
-  // Sections stay in the content array's order; the last plain section is the
-  // page's one closing action, and the questions sit just before it.
-  const isPlain = (section: PageSection) => !section.items?.length && !section.table && !section.steps?.length;
-  const last = sections[sections.length - 1];
-  const closing = last && isPlain(last) ? last : null;
-  const flow = closing ? sections.slice(0, -1) : sections;
   const cta = ctas.find((entry) => entry.primary) ?? ctas[0];
+  const secondCta = ctas.find((entry) => !entry.primary);
+  const worked = sections.find((section) => section.id === "worked-examples");
 
   return (
     <>
       <SiteHeader config={config} t={t} />
       <main id="main">
+        {/* First screen: the H1 and the tool, nothing above the H1 (EmoteTool renders the HeroTool). */}
         <EmoteTool ui={t} sampleSrc="/samples/emote-sample.png" title={content.h1} intro={content.heroText} />
-        {flow.map((section) => <HomeSection key={section.id} section={section} t={t} />)}
-        {faq.length ? (
-          <Section id="faq" title={t.faqTitle}>
-            <Faq items={faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
-          </Section>
-        ) : null}
-        {closing && cta ? (
+        {sections.map((section) => {
+          if (section.id === "tool") {
+            return (
+              <Section key={section.id} id="how-it-works" title={section.title} lead={section.body}>
+                <SectionPoints section={section} />
+              </Section>
+            );
+          }
+          if (section.id === "worked-examples") {
+            return <DuoRow key="worked-and-sizes" worked={section} sizes={sections.find((s) => s.id === "sizes")} t={t} />;
+          }
+          if (section.id === "sizes") {
+            return worked ? null : <DuoRow key="worked-and-sizes" sizes={section} t={t} />;
+          }
+          if (section.id === "faq") {
+            return faq.length ? (
+              <Section key={section.id} id="faq" title={section.title} lead={section.body}>
+                <Faq items={faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+              </Section>
+            ) : null;
+          }
+          return <GenericSection key={section.id} section={section} t={t} />;
+        })}
+        {cta ? (
           <Closing
-            id={closing.id}
-            title={closing.title}
-            line={closing.body}
-            action={<a className="ss-primary" href="#tool">{cta.label}</a>}
+            id="emote-action"
+            title={t.homeClosingTitle}
+            line={t.homeClosingLine}
+            action={
+              <span className="em-closing-ctas">
+                <a className="ss-primary" href={cta.href}>{cta.label}</a>
+                {secondCta ? <a className="ss-secondary" href={secondCta.href}>{secondCta.label}</a> : null}
+              </span>
+            }
           />
         ) : null}
       </main>
