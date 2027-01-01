@@ -183,6 +183,7 @@ export default function SevenTvPage({ content, config }: NativeRouteProps) {
           action={
             <span className="em-closing-ctas">
               <a className="ss-primary" href="#tool">{t.sevenTvCta}</a>
+              <a className="ss-secondary" href="/discord-emoji-maker/">{t.linkDiscordMaker}</a>
             </span>
           }
         />

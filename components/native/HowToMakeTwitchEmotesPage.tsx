@@ -310,7 +310,12 @@ export default function HowToMakeTwitchEmotesPage({ content, config }: NativeRou
           id="emote-action"
           title={t.guideClosingTitle}
           line={t.guideClosingLine}
-          action={<a className="ss-primary" href="/">{t.guideCta}</a>}
+          action={
+            <span className="em-closing-ctas">
+              <a className="ss-primary" href="/">{t.guideCta}</a>
+              <a className="ss-secondary" href="/discord-emoji-maker/">{t.linkDiscordMaker}</a>
+            </span>
+          }
         />
       </main>
       <SiteFooter config={config} t={t} />

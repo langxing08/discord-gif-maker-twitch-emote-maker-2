@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { zipSync } from "fflate";
 import { HeroTool, ToolFrame, Dropzone, PrimaryAction, Field } from "@/components/Layout";
 import { formatBytes } from "@/lib/capability-runtime";
+import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 /**
@@ -19,7 +20,7 @@ const SIZES = [112, 56, 28] as const;
 /** 7TV accepts 64–256px square emotes; this preset exports both ends of
     the range into one ZIP (chat-size preview at 64px). */
 const SIZES_7TV = [256, 64] as const;
-type Preset = "twitch" | "7tv";
+type Preset = "twitch" | "7tv" | "discord";
 const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPT = "image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp";
 const PREVIEW = 280;
@@ -61,6 +62,76 @@ function decodeImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
+type DecodedFrame = { image: CanvasImageSource; width: number; height: number; delayMs: number };
+
+/** Decode an animated GIF or APNG into its frames where the browser offers
+    WebCodecs' ImageDecoder; without it the export degrades to the still PNG. */
+async function decodeFrames(file: File, maxFrames = 24): Promise<DecodedFrame[]> {
+  type Decoder = {
+    tracks: { selected: { frameCount?: number } };
+    completed: Promise<unknown>;
+    decode(options: { frameIndex: number }): Promise<{ frames: VideoFrame[] }>;
+  };
+  const DecoderCtor = (globalThis as { ImageDecoder?: new (init: { data: ArrayBuffer; type: string }) => Decoder }).ImageDecoder;
+  if (!DecoderCtor) throw new Error("no_decoder");
+  const data = await file.arrayBuffer();
+  const decoder = new DecoderCtor({ data, type: file.type || "image/gif" });
+  const count = Math.min(decoder.tracks.selected.frameCount ?? 0, maxFrames);
+  if (count <= 1) throw new Error("still");
+  const frames: DecodedFrame[] = [];
+  for (let frameIndex = 0; frameIndex < count; frameIndex += 1) {
+    const result = await decoder.decode({ frameIndex });
+    const frame = result.frames[0];
+    const bitmap = await createImageBitmap(frame);
+    frames.push({
+      image: bitmap,
+      width: bitmap.width,
+      height: bitmap.height,
+      delayMs: Math.min(1000, Math.max(20, Math.round((frame.duration ?? 100000) / 1000))),
+    });
+    frame.close();
+  }
+  await decoder.completed.catch(() => {});
+  return frames;
+}
+
+function isAnimatedFile(file: File): boolean {
+  return /gif|apng/.test(file.type) || /\.(gif|apng)$/i.test(file.name);
+}
+
+/** Encode decoded frames into one looping 128px GIF beside the static PNG —
+    the same pipeline the animated emote maker ships: rgba4444 quantization
+    with one-bit alpha, full disposal between frames, endless repeat. */
+function encodeDiscordGif(frames: DecodedFrame[], size: number, zoom: number, offset: { x: number; y: number }): Blob {
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("canvas");
+  const gif = GIFEncoder();
+  frames.forEach((frame, frameNumber) => {
+    const geo = frameInto(frame.width, frame.height, size, zoom, offset);
+    context.clearRect(0, 0, size, size);
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(frame.image, geo.dx, geo.dy, geo.width, geo.height);
+    const { data } = context.getImageData(0, 0, size, size);
+    const palette = quantize(data, 256, { format: "rgba4444", oneBitAlpha: true });
+    const indexArray = applyPalette(data, palette, "rgba4444");
+    const transparentIndex = palette.findIndex((color) => (color[3] ?? 255) === 0);
+    gif.writeFrame(indexArray, size, size, {
+      palette,
+      delay: frame.delayMs,
+      transparent: transparentIndex >= 0,
+      transparentIndex: transparentIndex >= 0 ? transparentIndex : undefined,
+      dispose: 2,
+      ...(frameNumber === 0 ? { repeat: 0 } : {}),
+    });
+  });
+  gif.finish();
+  return new Blob([new Uint8Array(gif.bytes())], { type: "image/gif" });
+}
+
 export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }: {
   ui: UiStrings;
   sampleSrc: string;
@@ -84,12 +155,13 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const [sampleBusy, setSampleBusy] = useState(false);
-  const [discord, setDiscord] = useState<{ url: string; bytes: number; zoom: number; offset: { x: number; y: number } } | null>(null);
+  const [discord, setDiscord] = useState<{ url: string; bytes: number; zoom: number; offset: { x: number; y: number }; pack?: { url: string; name: string; gifBytes: number } } | null>(null);
   const [discordBusy, setDiscordBusy] = useState(false);
-  const [preset, setPreset] = useState<Preset>(defaultPreset === "7tv" ? "7tv" : "twitch");
+  const [preset, setPreset] = useState<Preset>(defaultPreset ?? "twitch");
 
   const inputRef = useRef<HTMLInputElement>(null);
   const sourceRef = useRef<HTMLImageElement | null>(null);
+  const fileRef = useRef<File | null>(null);
   const workingRef = useRef(false);
   const phaseRef = useRef(phase);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -133,8 +205,8 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
 
   /** Load a visitor's (or the sample's) picture: validate, decode, frame it. */
   const loadFile = useCallback((file: File): Promise<HTMLImageElement> => {
-    const looksLikeImage = ["image/png", "image/jpeg", "image/webp"].includes(file.type)
-      || /\.(png|jpe?g|webp)$/i.test(file.name);
+    const looksLikeImage = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/apng"].includes(file.type)
+      || /\.(png|jpe?g|webp|gif|apng)$/i.test(file.name);
     if (!looksLikeImage) {
       setErrorCode("unsupported_format");
       setErrorText(ui.errUnsupported);
@@ -152,6 +224,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
     setErrorCode(null);
     setFileName(file.name);
     setFileSize(file.size);
+    fileRef.current = file;
     const url = URL.createObjectURL(file);
     return decodeImage(url).then((image) => {
       sourceRef.current = image;
@@ -268,6 +341,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
 
   const reset = useCallback(() => {
     sourceRef.current = null;
+    fileRef.current = null;
     setSourceUrl((previous) => {
       if (previous) URL.revokeObjectURL(previous);
       return null;
@@ -389,6 +463,74 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
     }
   }, [drawSquare, offset, trackUrl, ui, zoom]);
 
+  /** The Discord emoji page's export: the 128px PNG through the same drafts
+      compressor, plus the looping GIF when the source itself is animated —
+      both packed into one download. A still source, or a browser without
+      the animated decoder, simply exports the static PNG. */
+  const runDiscordExport = useCallback(async () => {
+    const image = sourceRef.current;
+    if (workingRef.current && phaseRef.current !== "working") workingRef.current = false;
+    if (!image || workingRef.current) {
+      if (!image) inputRef.current?.click();
+      return;
+    }
+    workingRef.current = true;
+    setDiscordBusy(true);
+    setPhase("working");
+    setErrorText(null);
+    setErrorCode(null);
+    try {
+      let png: { url: string; blob: Blob } | null = null;
+      for (const draft of DISCORD_DRAFTS) {
+        const blob = await drawSquare(image, DISCORD_SIZE, zoom, offset, draft);
+        if (blob.size <= DISCORD_MAX) {
+          png = { url: trackUrl(URL.createObjectURL(blob)), blob };
+          break;
+        }
+      }
+      if (!png) {
+        setErrorCode("discord_size");
+        setErrorText(ui.discordFail);
+        setPhase("error");
+        return;
+      }
+      let pack: { url: string; name: string; gifBytes: number } | undefined;
+      const file = fileRef.current;
+      if (file && isAnimatedFile(file)) {
+        try {
+          const frames = await decodeFrames(file);
+          const gif = encodeDiscordGif(frames, DISCORD_SIZE, zoom, offset);
+          if (gif.size <= DISCORD_MAX) {
+            const stem = fileName.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "emote";
+            const archive = zipSync({
+              [`${stem}-discord-128.png`]: new Uint8Array(await png.blob.arrayBuffer()),
+              [`${stem}-discord-128.gif`]: new Uint8Array(await gif.arrayBuffer()),
+            });
+            pack = {
+              url: trackUrl(URL.createObjectURL(new Blob([archive], { type: "application/zip" }))),
+              name: `${stem}-discord-emoji.zip`,
+              gifBytes: gif.size,
+            };
+          }
+        } catch {
+          // No animated decoder, or a frame that would not encode: the
+          // static PNG already succeeded, so the run completes with it.
+        }
+      }
+      setDiscord({ url: png.url, bytes: png.blob.size, zoom, offset, pack });
+      setPhase("success");
+    } catch {
+      // A draw or encode failure is processing, not a bad file: the loaded
+      // picture and the edits stay as they are for an in-place retry.
+      setErrorCode("encode_failed");
+      setErrorText(ui.errEncode);
+      setPhase("error");
+    } finally {
+      workingRef.current = false;
+      setDiscordBusy(false);
+    }
+  }, [drawSquare, fileName, offset, trackUrl, ui, zoom]);
+
   /** Drag the framed picture to move it inside the square. */
   const onPanStart = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     if (!sourceUrl) return;
@@ -477,12 +619,13 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
         <span className="em-preset-label">{ui.presetLabel}</span>
         <button type="button" className={`em-preset-btn${preset === "twitch" ? " is-active" : ""}`} aria-pressed={preset === "twitch"} onClick={() => switchPreset("twitch")}>{ui.presetTwitch}</button>
         <button type="button" className={`em-preset-btn${preset === "7tv" ? " is-active" : ""}`} aria-pressed={preset === "7tv"} onClick={() => switchPreset("7tv")}>{ui.preset7tv}</button>
+        <button type="button" className={`em-preset-btn${preset === "discord" ? " is-active" : ""}`} aria-pressed={preset === "discord"} onClick={() => switchPreset("discord")}>{ui.presetDiscord}</button>
       </div>
       <PrimaryAction
         data-jtbd-action="emote-export"
         data-state={phase}
         aria-busy={phase === "working" || undefined}
-        onClick={() => { void (ready ? runNow() : runSample()).catch(() => {
+        onClick={() => { void (ready ? (preset === "discord" ? runDiscordExport() : runNow()) : runSample()).catch(() => {
           // The action handler never swallows a rejection: a run that throws
           // without setting its own terminal state still lands on "error".
           if (phaseRef.current !== "error") {
@@ -492,7 +635,7 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
           }
         }); }}
       >
-        {phase === "working" ? ui.workingLine : ui.makeEmotes}
+        {phase === "working" ? ui.workingLine : preset === "discord" ? ui.makeDiscord : ui.makeEmotes}
       </PrimaryAction>
       {ready && preset === "twitch" ? (
         <button
@@ -568,6 +711,15 @@ export default function EmoteTool({ ui, sampleSrc, title, intro, defaultPreset }
             data-jtbd-action="discord-download" data-state="success">
             {ui.discordDownload}
           </a>
+          {discord?.pack ? (
+            <>
+              <a className="ss-primary" href={discord.pack.url} download={discord.pack.name}
+                data-jtbd-action="discord-download" data-state="success">
+                {ui.discordPackDownload}
+              </a>
+              <p className="ss-hint">{formatMessage(ui.discordAnimatedNote, { kb: Math.max(1, Math.round(discord.pack.gifBytes / 1024)) })}</p>
+            </>
+          ) : null}
         </div>
       ) : null}
     </div>
