@@ -72,7 +72,7 @@ async function decodeFrames(file: File, maxFrames = 24): Promise<DecodedFrame[]>
     completed: Promise<unknown>;
     decode(options: { frameIndex: number }): Promise<{ frames: VideoFrame[] }>;
   };
-  const DecoderCtor = (globalThis as { ImageDecoder?: new (init: { data: ArrayBuffer; type: string }) => Decoder }).ImageDecoder;
+  const DecoderCtor = (globalThis as unknown as { ImageDecoder?: new (init: { data: ArrayBuffer; type: string }) => Decoder }).ImageDecoder;
   if (!DecoderCtor) throw new Error("no_decoder");
   const data = await file.arrayBuffer();
   const decoder = new DecoderCtor({ data, type: file.type || "image/gif" });
