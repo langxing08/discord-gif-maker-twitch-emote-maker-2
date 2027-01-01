@@ -155,6 +155,8 @@ const primary = {
   guideTocLabel: "On this page",
   guideLadderCaption: "The worked example drawn at 112, 56 and 28 px — one design, three exports.",
   guideStageCaption: "The same frog at its three stages: rough masses, inked flat, then checked at chat size.",
+  guidePhotoAlt: "A creator at a computer desk late at night, working on emote designs.",
+  guidePhotoCredit: "Workspace photo by {artist}, released under a CC0 1.0 licence (no rights reserved) — free to reuse.",
   guideClosingTitle: "Make your emotes now",
   guideClosingLine: "You have the sizes, the steps and the upload rules. What is left is the fun part.",
   guideCta: "Open the free emote maker",

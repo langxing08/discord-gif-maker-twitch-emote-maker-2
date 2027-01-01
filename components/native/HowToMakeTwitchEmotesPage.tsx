@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { Section, Points, Faq, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { imageDerivatives } from "@/lib/images";
 import type { NativeRouteProps } from "@/components/native/registry";
 import type { PageSection } from "@/lib/content";
 
@@ -95,7 +96,48 @@ function GuideStages({ caption }: { caption: string }) {
   );
 }
 
-/** One small code-drawn glyph per step (decorative; the step's words carry the meaning). */
+/** The guide's workspace photo (planned page-media), with photographer credit and licence. */
+const WORKSPACE_PHOTO = {
+  src: "/images/guide-workspace.png",
+  width: 1600,
+  height: 1200,
+  artist: "Saurabh Mention",
+  photoPage: "https://wordpress.org/photos/photo/9776a9aac6/",
+};
+
+function GuidePhoto({ t }: { t: UiStrings }) {
+  const derived = imageDerivatives(WORKSPACE_PHOTO.src);
+  const [creditBefore, creditAfter] = t.guidePhotoCredit.split("{artist}");
+  return (
+    <figure className="em-guide-photo">
+      <picture>
+        {derived?.sources.map((source) => (
+          <source
+            key={source.type}
+            type={source.type}
+            srcSet={source.srcSet}
+            sizes="(min-width: 940px) 560px, 100vw"
+          />
+        ))}
+        <img
+          src={WORKSPACE_PHOTO.src}
+          alt={t.guidePhotoAlt}
+          width={derived?.width ?? WORKSPACE_PHOTO.width}
+          height={derived?.height ?? WORKSPACE_PHOTO.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption className="em-table-note">
+        {creditBefore}
+        <a href={WORKSPACE_PHOTO.photoPage} target="_blank" rel="noreferrer">
+          {WORKSPACE_PHOTO.artist}
+        </a>
+        {creditAfter}
+      </figcaption>
+    </figure>
+  );
+}
 function StepGlyph({ index }: { index: number }) {
   const line = { fill: "none", stroke: "currentColor", strokeWidth: 2.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   const accent = { ...line, stroke: "#D6246E" };
@@ -265,6 +307,7 @@ export default function HowToMakeTwitchEmotesPage({ content, config }: NativeRou
         ) : null}
         {section.steps?.length ? <StepsList steps={section.steps} /> : null}
         {section.steps?.length ? <GuideStages caption={t.guideStageCaption} /> : null}
+        {section.steps?.length ? <GuidePhoto t={t} /> : null}
         {section.items?.length ? (
           <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
         ) : null}

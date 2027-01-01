@@ -24,5 +24,41 @@
         "format": "webp"
       }
     ]
+  },
+  "/images/guide-workspace.png": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/derived/guide-workspace.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/guide-workspace.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/guide-workspace.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/guide-workspace.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/guide-workspace.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/guide-workspace.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
   }
 }
