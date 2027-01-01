@@ -87,11 +87,11 @@ function SectionPoints({ section }: { section: PageSection }) {
   );
 }
 
-/** The drawing's pair: the worked examples read in a wide column beside the size grid (array order kept). */
+/** The drawing's pair: the worked examples and the size grid, array order kept, each reading the container's full width. */
 function DuoRow({ worked, sizes, t }: { worked?: PageSection; sizes?: PageSection; t: UiStrings }) {
   if (!worked && !sizes) return null;
   return (
-    <div className="em-duo em-duo-home">
+    <>
       {worked ? (
         <Section id={worked.id} title={worked.title} lead={worked.body}>
           <LadderFigure caption={t.ladderCaption} />
@@ -104,7 +104,7 @@ function DuoRow({ worked, sizes, t }: { worked?: PageSection; sizes?: PageSectio
           <SectionPoints section={sizes} />
         </Section>
       ) : null}
-    </div>
+    </>
   );
 }
 

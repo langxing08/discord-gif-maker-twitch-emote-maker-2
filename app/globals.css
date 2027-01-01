@@ -293,12 +293,34 @@ label.ss-file:hover .ss-file-btn { background: #463840; }
 .ss-scroll tbody tr:last-child th, .ss-scroll tbody tr:last-child td { border-block-end: 0; }
 .em-table-note { color: var(--em-muted); font-size: var(--step--1, 14px); margin-block: 10px 0; }
 
-/* The size-ladder artwork: one abstract SVG, true relative scale. */
-.em-ladder { margin-block: 0; }
+/* Page length: the kit's default rhythm (72px section edges, 36px groups)
+   let the home run past ten screens at 1440. These site-wide tokens tighten
+   the shared rhythm; type, prose and the reading measure stay as they are. */
+:root {
+  --ss-section: clamp(2.5rem, 1.7rem + 2vw, 3rem);
+  --ss-group: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+}
+
+/* The size-ladder artwork: one abstract SVG, true relative scale. On wide
+   screens it shares one row with the size spec it illustrates. */
+.em-sizepair { display: flex; flex-direction: column; align-items: center; gap: var(--ss-group); }
+.em-sizepair > * { inline-size: 100%; }
+@media (min-width: 64rem) {
+  .em-sizepair { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: var(--ss-gutter, 40px); align-items: start; }
+  .em-sizepair .em-ladder { margin: 0; max-inline-size: none; }
+}
+.em-ladder { margin: 0 auto; max-inline-size: 40rem; }
 .em-ladder svg { width: 100%; height: auto; display: block; }
 .em-section-figure { max-inline-size: 40rem; }
 .em-section-figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line, #E2D4C8); border-radius: 10px; background: #fff; }
 .em-ladder figcaption { margin-block: 8px 0; color: var(--em-muted); font-size: var(--step--1, 14px); }
+/* Points grids size by their own width (frame kit). Past the reading edge the
+   container is wide, so a steps/items grid takes it: the kit's count rule then
+   lays 2–3 columns instead of squeezing ~270px cards a whole screen tall.
+   Reading sections cap their own container, so this changes nothing there. */
+@media (min-width: 64rem) {
+  main > .ss-section .ss-flow .ss-points { max-inline-size: none; }
+}
 
 /* ---- Guide page (/how-to-make-twitch-emotes/): reading column + step rail ---- */
 .em-guide-grid { display: grid; gap: 36px; align-items: start; max-inline-size: 1024px; }
@@ -360,6 +382,12 @@ main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-con
   margin-inline: 0;
 }
 main > .ss-section .ss-flow > .ss-faq { max-inline-size: 40rem; }
+@media (min-width: 64rem) {
+  /* Ten-plus answers in one 40rem column run very tall; on wide screens the
+     questions flow in two columns of the same reading width. */
+  main > .ss-section .ss-flow > .ss-faq { max-inline-size: none; }
+  .ss-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ss-gutter, 40px); align-items: start; }
+}
 
 /* ------------------------------------- the animated tool's furniture */
 /* The frame strip: the loop's order, one card per frame. */
@@ -405,6 +433,9 @@ main > .ss-section .ss-flow > .ss-faq { max-inline-size: 40rem; }
 .em-duo > .ss-section + .ss-section { border-inline-start: 1px solid var(--line); padding-inline-start: 32px; }
 .em-duo > .em-specs-items { grid-column: 1 / -1; }
   .em-datagrid { display: grid; gap: 12px; margin-block: 14px 0; }
+  @media (min-width: 48rem) {
+    .em-datagrid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; }
+  }
   .em-datagrid-caption { margin-block: 0; font-weight: 700; }
   .em-datacard { background: var(--surface, #fff); border: 1px solid var(--line, #E2D4C8); border-radius: var(--radius, 12px); padding: 14px 16px 12px; }
   .em-datacard-name { margin-block: 0 8px; font-weight: 700; }
@@ -483,7 +514,10 @@ main :is(h1, h2, h3, h4) { max-inline-size: 40rem; }
 /* The frame's wide hero-following sections set .ss-head > .ss-lead to
    min(100%, var(--ss-measure), 48rem); re-point the token so those leads take
    the same measure as the rest of the body text. */
-main .ss-head > .ss-lead { --ss-measure: 36rem; }
+/* Leads keep the frame's own wider measure (min(100%, --ss-measure, 48rem)):
+   a section's intro summary reads wider than body prose, and the narrower
+   re-point made every section lead a full column taller. */
+main .ss-head > .ss-lead { --ss-measure: 48rem; }
 /* Same-width headings there too: this mirrors the frame's own wide-section h2
    rule (same specificity, this sheet loads after the frame's) at the shared
    heading measure instead of 100%. */
