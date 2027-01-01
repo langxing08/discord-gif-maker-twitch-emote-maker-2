@@ -17,9 +17,10 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-- 2026-12-27 · QA keeps finding: route-1:jtbd-e2e-failed:file-transform:emote-export:tool_primary_action_no_terminal_state: after clicking this surface's primary action its data-state stayed "(none)" for 11.5s (expected "success" or "e — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_a386c69d-d59-infra-qa)
+_(none yet)_
 
 ## Lessons
+- 2026-12-31 · route-1:jtbd-e2e-failed:file-transform:emote-export terminal-state fix holds: PrimaryAction carries data-state={phase}, every run path (sample/twitch/discord) sets its own terminal phase, and the onClick .catch() forces phase="error" so a throwing run can never leave the button stateless. Verified on built dist 2026-12-31 (idle→success 0.2s, "Download ready", 0 page errors). Any edit to EmoteTool/AnimatedEmoteTool must keep a terminal s — why: this finding blocked 3 QA rounds before the fix. (from run_35b979d7-807)
 - 2026-12-31 · content:search-identity requires keyword density 1–3%: when it flags ~0.9%, the fix is to ADD the page's phrase in new sentences (aim ≥1.1%), never to thin it out — thinning pushes it further below 1%. — why: Round run_aeccbe2e-1c0 QA flagged all three keyword pages at 0.91–0.97% (below 1%); repairs that removed phrase hits measured 0.42–0.51% and would have failed again; adding hits in new sentences measured 1.16–1.36% and the build check passed. (from run_83cab1b9-50e)
 - 2026-12-31 · Nested-composition trap: any block that nests kit Sections inside a non-.ss-lines wrapper (the em-guide-grid on /how-to-make-twitch-emotes/, the em-duo on /7tv-emote-maker/) must give each nested section's container `gri — why: Build check 2026-12-31 flagged div.em-guide-grid text at x=156 vs the shared x=120 edge; Playwright on the rebuilt dist showed guide h2s/paragraphs at 156 until the guide rule gained grid-column: full, mirroring the em-duo rule already shipped for the 7tv page (from run_aeccbe2e-1c0)
 - 2026-12-31 · todo 的 items 必须一行一条、不要整段引号包裹；含「deferred: <原因>」时也要单独成行，否则整段被当成一个未完成任务，finish 会被拦。 — why: turn 1 的 finish 连续两次被 1 open item 拦下，turn 2 改为一行一条后 todo 判 0 open。 (from run_435c934d-983-design)
