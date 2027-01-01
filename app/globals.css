@@ -342,6 +342,9 @@ label.ss-file:hover .ss-file-btn { background: #463840; }
 .em-stages { margin-block: 8px 0; }
 .em-stages svg { width: 100%; height: auto; display: block; }
 .em-stages figcaption { margin-block: 8px 0; color: var(--em-muted); font-size: var(--step--1, 14px); }
+/* The guide's one real photograph: column-wide, credit visible on the page. */
+.em-guide-photo { margin-block: 24px 0; }
+.em-guide-photo img { display: block; inline-size: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line, #E2D4C8); }
 @media (min-width: 940px) {
   .em-guide-grid { grid-template-columns: minmax(0, 1fr) 232px; gap: 48px; }
   .em-guide-rail { order: 0; position: sticky; top: 24px; }
