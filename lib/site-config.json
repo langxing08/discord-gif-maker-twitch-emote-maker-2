@@ -239,6 +239,17 @@
       "copyContractRef": "copy:fcb1cf5cbe0100a6d150b1adf85e40ea63ebcadfac1b8d510bf667329ff4fa83",
       "verdict": "not_applicable",
       "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/discord-emoji-maker/",
+      "contentKey": "discord-emoji-maker",
+      "role": "tool_adjacent",
+      "title": "Discord Emoji Maker – Free 128px & Animated Emoji",
+      "description": "Turn your image into Discord-ready emoji: a 128 × 128 PNG plus an animated version. Free, no sign-up, processed in your own browser.",
+      "index": true,
+      "navLabel": "Discord emoji maker",
+      "lastModified": "2027-01-01",
+      "canonical": "/discord-emoji-maker/"
     }
   ],
   "nav": [
@@ -262,6 +273,10 @@
         {
           "label": "Emote Guide",
           "href": "/how-to-make-twitch-emotes/"
+        },
+        {
+          "label": "Discord emoji maker",
+          "href": "/discord-emoji-maker/"
         }
       ]
     }
@@ -1147,6 +1162,10 @@
         {
           "label": "7TV Emote Maker",
           "href": "/7tv-emote-maker/"
+        },
+        {
+          "label": "Discord emoji maker",
+          "href": "/discord-emoji-maker/"
         }
       ]
     },

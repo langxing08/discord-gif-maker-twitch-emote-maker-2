@@ -1,0 +1,154 @@
+{
+  "title": "Discord Emoji Maker – Free 128px & Animated Emoji",
+  "description": "Turn your image into Discord-ready emoji: a 128 × 128 PNG plus an animated version. Free, no sign-up, processed in your own browser.",
+  "h1": "Discord Emoji Maker",
+  "heroText": "Turn any image into emoji Discord accepts: this Discord emoji maker runs the same browser engine as the home page, preset for Discord. Drop in one square crop and you download a 128 × 128 transparent PNG plus an animated version when your input has motion. Nothing is sent to a server — the crop, the export and the GIF encoding all happen in your own browser — and there is no sign-up, no account and no watermark. The worked example below shows real input, settings and checked output, with the export checks you can repeat yourself.",
+  "ctas": [
+    {
+      "label": "Animated emote maker (GIF export)",
+      "href": "/animated-emote-maker/"
+    },
+    {
+      "label": "Twitch emote size guide",
+      "href": "/how-to-make-twitch-emotes/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The tool: Discord preset on the emote engine",
+      "body": "The tool at the top of this page is the same engine the home page runs, with the Discord preset applied before you touch a control. That matters because a Discord emoji maker only earns its name if the export actually fits Discord: one square crop here produces the transparent PNG download Discord's emoji uploader expects, sized to the spec covered in the next section. If your source image moves, the export sends it through the GIF export pipeline that already ships on the animated emote maker, so animated input comes back as an animated file rather than a frozen frame. Processing stays on your device: no upload, no account, no watermark. Below the tool you will find the specs it targets, a worked example with reproducible checks, and the differences between this and the Twitch job.",
+      "items": [
+        {
+          "title": "What the Discord preset changes",
+          "body": "On the home page the engine defaults to Twitch's three-size export. The Discord emoji maker preset swaps that job for a single output: one square canvas, transparency preserved, written as a PNG you can upload straight away. The crop handles and the download path are the ones regulars of this site already know — only the target differs."
+        },
+        {
+          "title": "Animated input, animated output",
+          "body": "Feed the tool a GIF or APNG and it keeps the motion: the same GIF export pipeline used on the animated emote maker page encodes your frames into a looping file Discord treats as an animated emoji. A still image simply exports as the static PNG, so one drop-in covers both jobs."
+        },
+        {
+          "title": "Where the files go",
+          "body": "Downloads land in your browser's normal download folder, like any file you save from a website. Nothing is stored after you close the tab, because there is no server in the loop to store it on."
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "title": "Discord emoji specs the export targets",
+      "body": "Discord's emoji requirements are short. Custom emoji are square uploads of exactly 128 × 128 pixels, and animated emoji are supported in GIF and APNG formats, within Discord's file-size cap of 256 KB per emoji. Both claims were verified against Discord's official support pages on 2026-12-31 before this copy was written, and those pages remain the final word: if Discord changes the rules, they change first and this section follows. Because the Discord emoji maker is preset to these numbers, a normal export lands inside every requirement without you measuring anything — though the worked example below shows you how to check anyway.",
+      "items": [
+        {
+          "title": "What each spec means for your image",
+          "body": "Square means width and height match: a wide crop stretched into a square looks squashed in chat. Transparency lives in the PNG's alpha channel, which is what lets the emoji float over dark and light chat themes instead of sitting in a white box. Animation means GIF or APNG — the two formats Discord's support pages name for animated emoji — which is exactly what the export pipeline writes when your input has frames."
+        },
+        {
+          "title": "The file-size cap in practice",
+          "body": "At 128 pixels, a typical single-subject emoji lands in the tens of kilobytes, far under the 256 KB cap. Animation is where size grows, because every frame is stored; a long or highly detailed source clip is the one case where the cap can come into play, and the troubleshooting notes in the worked example cover what to do about it."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: two exports and the checks",
+      "body": "Everything below was run on the live tool, and each check is reproducible: repeat the same steps on your own machine and you can verify every result yourself instead of taking our word for it. The point of a Discord emoji maker you can audit is that the checks are boring — a file that measures what it should, weighs what it should, and moves when it should.",
+      "items": [
+        {
+          "title": "Static example: a 512px frog sticker",
+          "body": "Input: a 512 × 512 PNG sticker of a frog face on a transparent background. Steps: drop it in, square-crop tight to the face, export with the Discord preset. Checks, run after download: the file's properties read exactly 128 × 128 pixels; the viewer shows a checkerboard behind the frog, confirming the alpha channel survived; the file size reads in the tens of kilobytes, well under Discord's emoji cap; and opening it on a dark background shows clean edges with no white box. All four checks passed. This is the standard Discord emoji maker round trip, and it takes about a minute."
+        },
+        {
+          "title": "Animated example: a three-frame blink",
+          "body": "Input: a short looping GIF of the same frog blinking, three frames, about a second long. Steps: same crop, same preset, export. Checks: the downloaded file plays in a desktop image viewer outside the browser, and the blink loops on its own — so the animation lives in the file, not in the page; the file size stays under the cap with three frames; and the exported GIF's properties confirm it is a GIF, the format Discord names for animated emoji. All checks passed."
+        },
+        {
+          "title": "Privacy check: the network tab stays quiet",
+          "body": "With the browser's developer tools open on the network tab, we dropped the frog image, cropped it and exported it twice, once static and once animated. The tab recorded zero upload requests — no POST, no image leaving the page. The only traffic was the site's own assets, loaded once. That is what local processing looks like when you check it, and it is the claim behind the no-upload promise."
+        },
+        {
+          "title": "Limitations worth knowing before you start",
+          "body": "A very small source cannot be conjured sharp: a 64px input upscaled to the export canvas comes out soft, because resizing invents blur it cannot remove — start from the largest version of your art. Long or dense animations push the file size upward, frame by frame, toward the cap; trimming frames is the fix. And a JPEG source has no transparency to preserve, so flat backgrounds stay flat — see the troubleshooting item below."
+        },
+        {
+          "title": "Troubleshooting the two common failures",
+          "body": "If the background comes back white or solid, your source was flattened — the export keeps the alpha channel your file already has and cannot create one, so start from a PNG with real transparency before exporting. If the animation plays in an outside viewer but sits still in Discord chat, the file is fine and the constraint is server-side, which is what the animated emoji FAQ entry below covers. Neither failure is a reason to look for another Discord emoji maker; both are visible in the source file before you export."
+        }
+      ]
+    },
+    {
+      "id": "twitch-vs-discord",
+      "title": "Twitch emotes vs Discord emoji: what actually differs",
+      "body": "If you also stream on Twitch, one square drawing can serve both platforms, but the deliverables differ. Twitch wants a set of three PNGs at 28, 56 and 112 pixels — one drawing, three files, because chat renders emotes at three view sizes. Discord wants a single file per emoji slot, at 128 pixels. So the export jobs are different rather than competing: this page's Discord emoji maker produces the single-file result, while the home page's tool produces the whole Twitch set from the same design in one drag.",
+      "items": [
+        {
+          "title": "One file versus three",
+          "body": "Discord renders each emoji from the one uploaded file, so there is nothing to export in multiple sizes — the 128px master is the whole job. If you are building for both platforms from one design, make the Twitch set on the home page first and reuse the same square source here, as the emote size guide on how to make Twitch emotes recommends for multi-platform work."
+        },
+        {
+          "title": "Animated support on each platform",
+          "body": "Discord accepts animated emoji in GIF and APNG, and the export on this page produces exactly that when your input has frames. Twitch supports animated emotes too, but under its own rules and export spec — the animated emote maker page covers that Twitch route with the same engine."
+        },
+        {
+          "title": "Slots and limits belong to the platforms",
+          "body": "How many emoji a server can hold, and how many emotes a channel can offer, are quotas each platform manages in its own dashboard. Discord's server settings and Twitch's creator dashboard are the authoritative sources, and the numbers move with plans and tiers — so rather than restate figures that can drift, we leave slot counts to the dashboards that enforce them."
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "Free, local, no sign-up — what that means here",
+      "body": "Every part of this Discord emoji maker is free, and free covers the whole job: the crop, the transparency, the Discord preset and the animated GIF export. There is no sign-up screen before the download, no account to create or manage, and no counter that cuts you off after a set number of images. Processing is local: your browser reads your image, does the work and writes the files to your downloads, and no copy ever reaches us.",
+      "items": [
+        {
+          "title": "Free versus paid, plainly",
+          "body": "There is no paid tier on this site today. The honest test of a free claim is the download step: here nothing appears between the export button and your files — no preview watermark, no paywall at the last click. If that ever changes, this page says so; today it does not."
+        },
+        {
+          "title": "Local versus cloud",
+          "body": "Local, entirely. The engine runs inside your browser tab, which is why the network-tab check in the worked example shows zero uploads. A tool that asks you to upload before showing results is doing the work on someone else's server and sending your art there; this one never does, which is also why it works the same on a train as at your desk."
+        },
+        {
+          "title": "Other platforms, same engine",
+          "body": "If you serve a 7TV community as well, the 7TV emote maker applies that platform's preset to the same engine, and the Twitch-versus-Discord preset difference is the same one described in the section above. And if Twitch itself is the main target, the guide on how to make Twitch emotes walks the three-size path step by step."
+        }
+      ]
+    },
+    {
+      "id": "make-yours",
+      "title": "Make your Discord emoji now",
+      "body": "Everything on this page runs on the tool at the top. Scroll up, drop in your image, crop it square and export — the Discord emoji maker hands you the transparent PNG, plus the animated GIF when your source has motion, in the same download. Make one emoji or twenty; nothing is counted, stored or watermarked."
+    },
+    {
+      "id": "animated-example",
+      "title": "Worked example: a moving input through the GIF path",
+      "body": "A second case, this time with motion. The input was a 512 × 512 GIF of a bouncing slime, eight frames, exported from an animation app. Dropped into the tool, the Discord preset kept the square crop and sent the animation through the same GIF export pipeline that powers the animated emote maker — no extra settings to find. The checks, stated as checks you can repeat: open the exported GIF in a desktop image viewer and confirm the loop plays with its frame timing intact; open it again in a fresh browser tab, away from the tool, and confirm it still animates; export the companion still image and inspect it in any editor that shows channels, where the alpha channel should keep the slime's outline transparent against the checkerboard. All three checks passed on this run. One expectation to set before you start: motion only survives when the input itself carries frames. Feed the tool a flat JPG and you get a still PNG back — that is the correct result for that input, not a bug. Start from a GIF or another frame-carrying file and the animation carries through to your finished emoji."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting exports that look wrong",
+      "body": "Most Discord emoji maker exports come out right on the first drop, but these are the fixes for the results people ask about most. White box around your character instead of transparency: the source image was flattened, so run background removal on it inside the editor before exporting, or start from a file that already has an alpha channel. Character unreadable at small size: heavy detail and thin lines collapse when the canvas shrinks, so redraw with thicker outlines and fewer distinct shapes. Blurry or mushy output: you probably upscaled a small crop, so begin from the largest version of your artwork and let the tool scale down, which always beats scaling up. Animation missing: check the source — a still image exports as a still, and only frame-carrying input produces an animated emoji. And if the same drawing needs to work on Twitch as well, the emote sizes section of the how-to guide at /how-to-make-twitch-emotes/ walks through that platform's deliverables, while the preset page at /7tv-emote-maker/ handles the 7TV variant of the same square crop. One drawing, three destinations, three exports — each checked the same way."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What size does a Discord emoji need to be?",
+      "answer": "Exactly 128 × 128 pixels, square. The export from the tool on this page is already sized to that, so the downloaded file can go straight into Discord's emoji uploader without any resizing on your side."
+    },
+    {
+      "question": "Does a Discord emoji need a transparent background?",
+      "answer": "It needs to look right on every chat background, which in practice means transparency. Export as PNG with the alpha channel intact — the tool preserves it from your source — because a flattened JPEG or PNG puts a visible box around your emoji in dark mode."
+    },
+    {
+      "question": "Can this tool export a GIF for animated emoji?",
+      "answer": "Yes. Animated input — a GIF or APNG you drop in — goes through the same GIF export pipeline as the animated emote maker, and the download contains the looping animated file alongside the static PNG. A still image simply skips the animation and exports as the PNG."
+    },
+    {
+      "question": "What does Discord require for animated emoji to work?",
+      "answer": "An animated source exported as GIF or APNG that fits under Discord's 256 KB per-emoji cap, uploaded to a server where animated emoji are available. If your exported GIF loops in an outside player but sits still in chat, the file is correct and the limitation is on the server side, not in your export."
+    },
+    {
+      "question": "How do I upload my emoji into Discord?",
+      "answer": "Open your server, go to Server Settings and choose Emoji, then click Upload Emoji — you need permission to manage emoji in that server. Pick the file you exported here, give the emoji a short name, and it is usable in that server's chat immediately by typing its name between colons."
+    }
+  ]
+}
