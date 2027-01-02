@@ -1,0 +1,155 @@
+{
+  "title": "Twitch Emote Resizer – Free 28/56/112px Export, No Sign-Up",
+  "description": "Resize any image into the three Twitch emote sizes — 112, 56 and 28 pixels — in your browser. Free, no sign-up, and your image never leaves your device.",
+  "h1": "Twitch Emote Resizer",
+  "heroText": "This twitch emote resizer takes any image you already have and turns it into the three files Twitch emotes use: 112 × 112, 56 × 56 and 28 × 28 pixels, all square, all transparent PNG, all in one download. It runs entirely in your browser — your picture is never uploaded anywhere — and it is free with no sign-up, no account and no watermark. If you already drew your emote and only need it sized for Twitch, this page is the shortest path from one image to an upload-ready set.",
+  "ctas": [
+    {
+      "label": "Resize my emote now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the full size guide",
+      "href": "/how-to-make-twitch-emotes/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "One image in, three Twitch sizes out",
+      "body": "The resizer at the top of this page is the same free browser engine as the home page's emote maker, opened for the resizing job: drop in any image, frame it in the square crop, and the export writes all three Twitch sizes at once. Nothing is sent to a server — the crop and every resize happen on your own device — and there is no login between you and the download. If you also need to draw or animate, the [full Twitch emote guide](/how-to-make-twitch-emotes/) covers the design side; this page only asks for a finished picture.",
+      "items": [
+        {
+          "title": "What to upload",
+          "body": "Any picture you own or have permission to use: a PNG with transparency is ideal, but JPG, WebP and GIF all drop in fine. Start from the largest version you have — a big source shrinks cleanly to 28 pixels, while a tiny source enlarged upward just invents blur the resizer cannot remove."
+        },
+        {
+          "title": "Why one crop covers all three sizes",
+          "body": "The three Twitch sizes come from the same square frame, so framing the crop once keeps the 112, 56 and 28 pixel files showing exactly the same composition. Resizing each size separately by hand is how an emote ends up looking different in chat than it does in the picker — this export avoids that by construction."
+        },
+        {
+          "title": "What the download contains",
+          "body": "One pass hands you three transparent PNGs, named so you can tell the sizes apart, ready for Twitch's 112px upload slot. Keep them in one folder; if a community or server asks for the files directly, the whole set travels together."
+        }
+      ]
+    },
+    {
+      "id": "sizes",
+      "title": "The three sizes: 112, 56 and 28 pixels",
+      "body": "Twitch emotes are 112 × 112 pixel squares, and chat renders them at three sizes: 112px, 56px and 28px. You upload the 112px file and Twitch derives the smaller views, which is why the resizer writes all three — you can preview each size exactly as chat will draw it. The [size table in the how-to guide](/how-to-make-twitch-emotes/) lists where each size appears; the short version is below.",
+      "items": [
+        {
+          "title": "112 × 112 px — the upload size",
+          "body": "The file Twitch actually accepts in its upload form, and the version shown at full size in the emote picker. It must be exactly square: a 110 × 114 file stretched to fit gets bounced before review. Keep the line work crisp here, because every smaller size inherits its quality."
+        },
+        {
+          "title": "56 × 56 px — the standard chat view",
+          "body": "The size most messages use. At this scale fine details start to vanish, so the resizer's 56px output is the one to inspect for a half-sized face or shape that still reads clearly."
+        },
+        {
+          "title": "28 × 28 px — the smallest view",
+          "body": "Crowded chat and mobile screens render emotes at 28 pixels, where only a clear silhouette survives. Look at this export before you upload: if the expression reads as one shape with thick edges at 28px, the set is ready; if it collapses into a blob, redraw with bolder lines and re-run the resizer."
+        },
+        {
+          "title": "Discord uses a different number: 128px",
+          "body": "Do not send Twitch-sized files to Discord and expect a perfect fit. Discord emoji are a single 128 × 128 file per emoji — bigger than Twitch's 112px master — and animated Discord emoji are a separate export. If Discord is also a target, the [Discord emoji maker](/discord-emoji-maker/) runs the same crop through that platform's preset, so one image can serve both chats with two exports."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: resizing a finished drawing",
+      "body": "The input was a 512 × 512 PNG of a smiling frog on a transparent background, drawn elsewhere and dropped into the resizer as-is. Steps: frame the face in the square crop, check the smallest preview, export. Checks you can repeat after download: the large file's properties read exactly 112 × 112; the middle file reads 56 × 56; the smallest reads 28 × 28 and still shows the smile as a single dark curve; and every file shows a checkerboard behind the frog in an image viewer, confirming the transparency survived. All checks passed, in under a minute, with no upload and no account."
+    },
+    {
+      "id": "free",
+      "title": "Free, no login, local — what that means here",
+      "body": "The twitch emote resizer is free for the whole job: the crop, all three sizes and the download. There is no sign-up screen, no account to create, no export counter and no watermark on the files. Everything runs inside your browser tab — your image is read, resized and written to your downloads locally, and no copy ever reaches a server — which is also why it works the same on a phone as at a desk.",
+      "items": [
+        {
+          "title": "Resizing versus making",
+          "body": "This page assumes the artwork exists. If you are still designing, the guide on [how to make Twitch emotes](/how-to-make-twitch-emotes/) walks the sketch-to-28px workflow, and the home page's maker draws and exports in the same pass. Come back here whenever a finished picture needs Twitch sizing."
+        },
+        {
+          "title": "Other platforms, same engine",
+          "body": "The same browser tool powers the site's other presets: the [Discord emoji maker](/discord-emoji-maker/) exports the 128px single-file format, and the 7TV emote maker handles that platform's 64/256 pair. One image, three destinations, three exports — each sized to the platform that asks for it."
+        }
+      ]
+    },
+    {
+      "id": "resize-now",
+      "title": "Resize your emote now",
+      "body": "Scroll up, drop in your image, frame the square crop and export — the resizer hands back all three Twitch sizes, 112, 56 and 28 pixels, in one download. Free, no login, nothing uploaded; make one set or twenty, nothing is counted or watermarked."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What size does a Twitch emote need to be?",
+      "answer": "112 × 112 pixels, exactly square, as a transparent PNG — that is the file Twitch's upload form accepts. Chat renders emotes at three sizes (112, 56 and 28 pixels), and Twitch derives the smaller views from your upload, which is why the resizer exports all three so you can check each one before uploading."
+    },
+    {
+      "question": "Is this twitch emote resizer free?",
+      "answer": "Yes — free with no sign-up, no account, no watermark and no limit on exports. The whole job runs in your own browser: your image is never uploaded, so the download starts the moment the crop is set."
+    },
+    {
+      "question": "Can I resize one image into all three Twitch sizes at once?",
+      "answer": "That is exactly what this page does. One square crop produces the 112px upload file plus the 56px and 28px chat views, all transparent PNGs in a single download, so you never resize by hand or worry about the sizes drifting apart."
+    },
+    {
+      "question": "Can I use the resized files as Discord emoji?",
+      "answer": "Not directly. Discord emoji are a single 128 × 128 file per emoji — a different size from Twitch's 112px master — and animated Discord emoji need their own export. Run the same crop through the Discord emoji maker for the 128px file; both tools are free and work the same way in your browser."
+    },
+    {
+      "question": "My image looks blurry after resizing — what went wrong?",
+      "answer": "The source was probably small. Resizing down keeps quality but resizing up invents blur, so start from the largest version of your artwork and let the resizer shrink it. If the 28px file is the only weak one, the drawing itself may need thicker outlines — the size guide explains what survives at chat size."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Twitch Emote Resizer",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any modern browser",
+        "url": "https://emotemaker.org/twitch-emote-resizer/",
+        "description": "Free browser resizer that turns any image into the three Twitch emote sizes — 112, 56 and 28 pixels — in one export, with no sign-up and no upload of your image.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What size does a Twitch emote need to be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "112 × 112 pixels, exactly square, as a transparent PNG. Chat renders emotes at 112, 56 and 28 pixels, and Twitch derives the smaller views from your 112px upload."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this twitch emote resizer free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — free with no sign-up, no account, no watermark and no export limit. Everything runs in your browser and your image is never uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the resized files as Discord emoji?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not directly — Discord emoji are a single 128 × 128 file per emoji. Run the same crop through the Discord emoji maker for the 128px export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
