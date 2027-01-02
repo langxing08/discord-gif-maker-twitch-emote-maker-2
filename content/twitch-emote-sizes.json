@@ -99,7 +99,7 @@
     {
       "id": "next",
       "title": "From sizes to finished files",
-      "body": "Still designing? The guide on [how to make Twitch emotes](/how-to-make-twitch-emotes/) covers the sketch-to-28px workflow and the upload steps. Already have the artwork? The [twitch emote resizer](/twitch-emote-resizer/) turns one image into all three twitch emote sizes in one download, and the free [emote maker on the home page](/) draws and exports in the same pass — all in your browser, no account."
+      "body": "Still designing? The guide on [how to make Twitch emotes](/how-to-make-twitch-emotes/) covers the sketch-to-28px workflow and the upload steps. Already have the artwork? The [twitch emote resizer](/twitch-emote-resizer/) turns one image into all three twitch emote sizes in one download, the free [animated emote maker](/animated-emote-maker/) exports the same square as a GIF emote for animated chat use, and the [emote maker on the home page](/) draws and exports in the same pass — all in your browser, no account."
     },
     {
       "id": "sizes-now",
