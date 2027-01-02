@@ -250,6 +250,17 @@
       "navLabel": "Discord emoji maker",
       "lastModified": "2027-01-01",
       "canonical": "/discord-emoji-maker/"
+    },
+    {
+      "path": "/twitch-emote-resizer/",
+      "contentKey": "twitch-emote-resizer",
+      "role": "tool",
+      "title": "Twitch Emote Resizer – Free 28/56/112px Export, No Sign-Up",
+      "description": "Resize any image into the three Twitch emote sizes — 112, 56 and 28 pixels — in your browser. Free, no sign-up, and your image never leaves your device.",
+      "index": true,
+      "navLabel": "Twitch Emote Resizer",
+      "lastModified": "2027-01-01",
+      "canonical": "/twitch-emote-resizer/"
     }
   ],
   "nav": [
@@ -1166,6 +1177,10 @@
         {
           "label": "Discord emoji maker",
           "href": "/discord-emoji-maker/"
+        },
+        {
+          "label": "Twitch Emote Resizer",
+          "href": "/twitch-emote-resizer/"
         }
       ]
     },
