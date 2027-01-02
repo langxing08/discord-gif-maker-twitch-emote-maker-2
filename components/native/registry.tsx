@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import SevenTvPage from "./SevenTvPage";
 import AnimatedPage from "./AnimatedPage";
 import DiscordEmojiMakerPage from "./DiscordEmojiMakerPage";
+import TwitchEmoteResizerPage from "./TwitchEmoteResizerPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import HowToMakeTwitchEmotesPage from "./HowToMakeTwitchEmotesPage";
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/7tv-emote-maker/": SevenTvPage,
   "/animated-emote-maker/": AnimatedPage,
   "/discord-emoji-maker/": DiscordEmojiMakerPage,
+  "/twitch-emote-resizer/": TwitchEmoteResizerPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/how-to-make-twitch-emotes/": HowToMakeTwitchEmotesPage,
