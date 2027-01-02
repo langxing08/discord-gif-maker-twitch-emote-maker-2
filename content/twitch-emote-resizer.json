@@ -53,7 +53,7 @@
         },
         {
           "title": "Discord uses a different number: 128px",
-          "body": "Do not send Twitch-sized files to Discord and expect a perfect fit. Discord emoji are a single 128 × 128 file per emoji — bigger than Twitch's 112px master — and animated Discord emoji are a separate export. If Discord is also a target, the [Discord emoji maker](/discord-emoji-maker/) runs the same crop through that platform's preset, so one image can serve both chats with two exports."
+          "body": "Do not send Twitch-sized files to Discord and expect a perfect fit. Discord emoji are a single 128 × 128 file per emoji — bigger than Twitch's 112px master — and animated Discord emoji are a separate export, which the [animated emote maker](/animated-emote-maker/) handles as a GIF from the same crop. If Discord is also a target, the [Discord emoji maker](/discord-emoji-maker/) runs the same crop through that platform's preset, so one image can serve both chats with two exports."
         }
       ]
     },
