@@ -1,0 +1,180 @@
+{
+  "title": "Twitch Emote Sizes – 112/56/28 px Chart, 7TV & Discord Explained",
+  "description": "Every twitch emote size in one place: the 112, 56 and 28 pixel chart with file caps, how the 7TV and Discord sizes differ, and a free resizer that exports all three.",
+  "h1": "Twitch Emote Sizes: 112, 56 and 28 Pixels",
+  "heroText": "Twitch emotes are one square design served at three sizes: 112 × 112, 56 × 56 and 28 × 28 pixels. You upload the 112px file and Twitch derives the two smaller chat views from it, so the whole twitch emote size question comes down to one master export done right. This page collects the numbers — the three Twitch sizes with their file caps, how the 7TV and Discord sizes differ, and where each size actually appears — then hands you off to the free tools that produce the files.",
+  "ctas": [
+    {
+      "label": "Export all three sizes now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Resize a finished image",
+      "href": "/twitch-emote-resizer/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "sizes",
+      "title": "The three twitch emote sizes",
+      "body": "The twitch emote size rules are short: exactly square, transparent PNG, and one upload file that chat renders at three scales. The 112px master is the only file Twitch's upload form accepts; the 56px and 28px views are generated from it. That is why the [twitch emote resizer](/twitch-emote-resizer/) writes all three sizes in one pass — you can preview each one exactly as chat will draw it before anything is uploaded.",
+      "table": {
+        "caption": "Twitch emote sizes: what each one is for and what the file needs",
+        "columns": [
+          "Size",
+          "Where it shows",
+          "File requirements"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "112 × 112 px",
+              "The upload file, the large emote view and the picker at full size",
+              "Exactly square, transparent PNG (GIF supported), up to 1 MB"
+            ],
+            "sourceUrl": "https://help.twitch.tv/s/article/emote-guidelines?language=en_US"
+          },
+          {
+            "cells": [
+              "56 × 56 px",
+              "The standard emote size for most chat messages",
+              "Derived by Twitch from the 112px master; keep line work crisp enough to halve"
+            ],
+            "sourceUrl": "https://help.twitch.tv/s/article/emote-guidelines?language=en_US"
+          },
+          {
+            "cells": [
+              "28 × 28 px",
+              "Crowded chat and mobile screens, the smallest view",
+              "Derived from the master; a clear silhouette is what survives at this size"
+            ],
+            "sourceUrl": "https://help.twitch.tv/s/article/emote-guidelines?language=en_US"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      },
+      "items": [
+        {
+          "title": "Why one twitch emote size is the upload file",
+          "body": "Twitch stores a single image per emote and generates the smaller renders itself, so quality lives or dies at 112px. A soft or off-square master stays soft at every size — which is also why a file that is not exactly 112 × 112 gets bounced by the upload form before review even starts."
+        },
+        {
+          "title": "What to check at each size",
+          "body": "At 112px, line thickness and fine detail; at 56px, that the face or shape still reads when halved; at 28px, that the expression survives as one silhouette with thick edges. The [how to make Twitch emotes guide](/how-to-make-twitch-emotes/) walks the design side of that shrink test."
+        }
+      ]
+    },
+    {
+      "id": "seven-tv",
+      "title": "7TV emote sizes: no fixed ladder",
+      "body": "7TV does not copy the twitch emote size system. Instead of three mandatory sizes, 7TV accepts one square image — its docs allow anything from a small square up to 4096 × 4096 px — and serves it wherever its chat and emote pages need it. The practical habit most channels follow is to upload a large, crisp square so every render down the chain stays sharp.",
+      "items": [
+        {
+          "title": "What the 7TV emote maker exports",
+          "body": "This site's [7TV emote maker](/7tv-emote-maker/) turns one crop into the pair 7TV pages actually use: a 64px PNG for the chat overlay and a 256px PNG for the emote page — one ZIP, no sign-up, nothing uploaded."
+        },
+        {
+          "title": "7TV sizes next to Twitch sizes",
+          "body": "Twitch fixes all three renders (112, 56 and 28 px) and bounces non-square files; 7TV takes one flexible square. That makes 7TV the easier target — a design that already passes the 28px Twitch check reads fine everywhere 7TV shows it."
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "title": "Discord emoji size: one 128px square",
+      "body": "The Discord emoji size is the simplest of the three platforms on this page: a single 128 × 128 px square per emoji, up to 256 KB, as PNG — or GIF/APNG for animated emoji, which need Nitro to use. There is no size ladder at all, so Discord is the cheapest export to plan for.",
+      "items": [
+        {
+          "title": "Why 128px is not 112px",
+          "body": "Discord's square is bigger than Twitch's 112px master, and Discord accepts files up to 256 × 256 px, so the Twitch export is not the Discord export. Sending Twitch-sized files to a server works in a pinch but wastes the sharpness Discord allows; the [Discord emoji maker](/discord-emoji-maker/) runs the same crop through the 128px preset."
+        },
+        {
+          "title": "One design, three destinations",
+          "body": "Because every platform asks for a square PNG, one master design serves all of them — it just needs its own export per platform. The sizes differ; the artwork does not."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "From sizes to finished files",
+      "body": "Still designing? The guide on [how to make Twitch emotes](/how-to-make-twitch-emotes/) covers the sketch-to-28px workflow and the upload steps. Already have the artwork? The [twitch emote resizer](/twitch-emote-resizer/) turns one image into all three twitch emote sizes in one download, and the free [emote maker on the home page](/) draws and exports in the same pass — all in your browser, no account."
+    },
+    {
+      "id": "sizes-now",
+      "title": "Get your twitch emote sizes right now",
+      "body": "Drop an image into the resizer above the fold of any tool page on this site and export the full 112 / 56 / 28 px set in one pass — free, no sign-up, nothing uploaded, everything in your browser."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What size does a Twitch emote need to be?",
+      "answer": "112 × 112 pixels exactly, square, as a transparent PNG — that is the file Twitch's upload form accepts. Chat then renders the emote at three twitch emote sizes: 112px, 56px and 28px, and Twitch generates the two smaller views from your upload."
+    },
+    {
+      "question": "What are the three twitch emote sizes used for?",
+      "answer": "112 × 112 px is the upload file and the large view; 56 × 56 px is the standard size for most chat messages; 28 × 28 px is the smallest view, used in crowded chat and on mobile. The file caps are 1 MB, 100 KB and 25 KB respectively."
+    },
+    {
+      "question": "Does 7TV use the same emote size as Twitch?",
+      "answer": "No. 7TV takes one square image rather than Twitch's fixed 112/56/28 ladder — its docs accept anything from a small square up to 4096 × 4096 px. The 7TV emote maker exports the practical pair: a 64px chat file and a 256px detail file."
+    },
+    {
+      "question": "What size is a Discord emoji?",
+      "answer": "One 128 × 128 px square per emoji, up to 256 KB, PNG or GIF. It is a different size from Twitch's 112px master, so Discord and Twitch need separate exports from the same artwork."
+    },
+    {
+      "question": "How do I resize an image to all three twitch emote sizes?",
+      "answer": "Use the free twitch emote resizer: drop in your image, frame the square crop, and it writes the 112px, 56px and 28px transparent PNGs in one download — in your browser, with no sign-up and no upload of your picture."
+    },
+    {
+      "question": "Why was my emote file rejected for size?",
+      "answer": "Usually the file was not exactly 112 × 112, was not square, or was a flattened image without transparency. Twitch checks dimensions before review, so verify the pixel size in any image viewer and re-export a square transparent PNG."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Twitch Emote Sizes: 112, 56 and 28 Pixels",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Twitch Emote Maker",
+          "url": "https://emotemaker.org/"
+        },
+        "url": "https://emotemaker.org/twitch-emote-sizes/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What size does a Twitch emote need to be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "112 × 112 pixels exactly, square, as a transparent PNG. Chat renders the emote at 112, 56 and 28 pixels, and Twitch generates the smaller views from your upload."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does 7TV use the same emote size as Twitch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. 7TV takes one square image rather than Twitch's fixed 112/56/28 ladder; the 7TV emote maker exports a 64px chat file and a 256px detail file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size is a Discord emoji?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One 128 × 128 px square per emoji, up to 256 KB, PNG or GIF — a different size from Twitch's 112px master."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
