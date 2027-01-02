@@ -97,6 +97,7 @@ export default function TwitchEmoteResizerPage({ content, config }: NativeRouteP
               {(content.ctas ?? []).map((cta) => (
                 <a key={cta.href} className="ss-secondary" href={cta.href}>{cta.label}</a>
               ))}
+              <a className="ss-secondary" href="/twitch-emote-sizes/">Twitch emote sizes chart</a>
             </span>
           }
         />
