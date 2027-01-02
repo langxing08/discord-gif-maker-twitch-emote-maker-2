@@ -69,6 +69,9 @@ function SizesGrid({ table, t }: { table: NonNullable<PageSection["table"]>; t: 
       <p className="em-table-note">
         {t.need7tv} <a href="/7tv-emote-maker/">{t.open7tv}</a>
       </p>
+      <p className="em-table-note">
+        The full <a href="/twitch-emote-sizes/">twitch emote sizes</a> chart — 7TV and Discord sizes explained.
+      </p>
     </div>
   );
 }

@@ -261,6 +261,17 @@
       "navLabel": "Twitch Emote Resizer",
       "lastModified": "2027-01-01",
       "canonical": "/twitch-emote-resizer/"
+    },
+    {
+      "path": "/twitch-emote-sizes/",
+      "contentKey": "twitch-emote-sizes",
+      "role": "guide",
+      "title": "Twitch Emote Sizes – 112/56/28 px Chart, 7TV & Discord Explained",
+      "description": "Every twitch emote size in one place: the 112, 56 and 28 pixel chart with file caps, how the 7TV and Discord sizes differ, and a free resizer that exports all three.",
+      "index": true,
+      "navLabel": "Emote Sizes",
+      "lastModified": "2027-01-01",
+      "canonical": "/twitch-emote-sizes/"
     }
   ],
   "nav": [
@@ -288,6 +299,10 @@
         {
           "label": "Discord emoji maker",
           "href": "/discord-emoji-maker/"
+        },
+        {
+          "label": "Emote Sizes",
+          "href": "/twitch-emote-sizes/"
         }
       ]
     }
@@ -1190,6 +1205,10 @@
         {
           "label": "Emote Guide",
           "href": "/how-to-make-twitch-emotes/"
+        },
+        {
+          "label": "Emote Sizes",
+          "href": "/twitch-emote-sizes/"
         },
         {
           "label": "Contact",
