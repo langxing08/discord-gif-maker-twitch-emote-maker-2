@@ -127,7 +127,7 @@
         },
         {
           "title": "One master, three destinations",
-          "body": "Export the 112px master to all three Twitch sizes and you already hold files the other platforms take as-is: 7TV lists PNG, APNG, WebP and GIF among its formats, and Discord takes the same square PNG as a server emoji, 50 by default and up to 10,000+ as a server climbs its tiers. That reuse is the quiet payoff of learning how to make Twitch emotes properly."
+          "body": "Export the 112px master to all three Twitch sizes and you already hold files the other platforms take as-is: 7TV lists PNG, APNG, WebP and GIF among its formats, and Discord takes the same square PNG as a server emoji, 50 by default and up to 10,000+ as a server climbs its tiers. For an animated emote, the same square canvas works too — the [animated emote maker](/animated-emote-maker/) exports GIF frames from one design so the APNG and GIF platforms are covered by the same drawing. That reuse is the quiet payoff of learning how to make Twitch emotes properly."
         }
       ],
       "table": {
@@ -320,7 +320,7 @@
     },
     {
       "question": "Can Twitch emotes be animated?",
-      "answer": "Yes. Animated emotes are an APNG file, available to Affiliate and Partner channels, and some slots only accept the static PNG. Export the APNG from the animated emote maker and upload it where Twitch accepts animation; a GIF animation does not count as the APNG format."
+      "answer": "Yes. Animated emotes are an APNG file, available to Affiliate and Partner channels, and some slots only accept the static PNG. Export the APNG with the [animated emote maker](/animated-emote-maker/) and upload it where Twitch accepts animation; a GIF animation does not count as the APNG format."
     },
     {
       "question": "How long does it take to make a Twitch emote?",

@@ -27,7 +27,7 @@
         },
         {
           "title": "Transparent background",
-          "body": "Every export is a transparent PNG. Whatever you cut out or frame stays see-through in chat, on both the light and the dark chat theme."
+          "body": "Every export is a transparent PNG. Whatever you cut out or frame stays see-through in chat, on both the light and the dark chat theme. For an animated version of the same art, the [animated emote maker](/animated-emote-maker/) exports GIFs from the same framed image."
         },
         {
           "title": "A sample picture included",
@@ -133,7 +133,7 @@
         },
         {
           "title": "Design at 112 px, check at 28 px",
-          "body": "Draw the artwork at the large size and judge it at the small one. Twitch displays the 112 px version at big moments and the 28 px one constantly, so an emote that only works zoomed in fails in the place that counts. Fine hairlines, blown-out pupils and two-word captions are the classic casualties: anything thinner than about two pixels of stroke at 28 px will not survive."
+          "body": "Draw the artwork at the large size and judge it at the small one. Twitch displays the 112 px version at big moments and the 28 px one constantly, so an emote that only works zoomed in fails in the place that counts. Fine hairlines, blown-out pupils and two-word captions are the classic casualties: anything thinner than about two pixels of stroke at 28 px will not survive. The [guide on how to make Twitch emotes](/how-to-make-twitch-emotes/) walks through designing for both sizes step by step."
         },
         {
           "title": "Files keep while slots fill",
